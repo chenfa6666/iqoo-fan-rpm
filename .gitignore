@@ -1,0 +1,23 @@
+# 构建产物
+work/
+*.apk
+*.idsig
+*.apk.idsig
+
+# 本地开发
+.vs/
+.vscode/
+*.user
+*.suo
+build/
+.gradle/
+local.properties
+out/
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 日志
+*.log

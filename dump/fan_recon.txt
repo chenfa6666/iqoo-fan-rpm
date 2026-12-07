@@ -1,0 +1,489 @@
+fan_recon start: Mon Dec  7 16:04:14 CST 2026  out=/data/local/tmp/fan_recon.txt
+
+
+============================================================
+## 0. 设备基线
+============================================================
+$ getprop ro.product.model
+V2546A
+$ getprop ro.product.device
+PD2546
+$ getprop ro.board.platform
+canoe
+$ getprop ro.hardware
+qcom
+$ getprop ro.build.version.release
+17
+$ cat /proc/version
+Linux version 6.12.58-android16-6-gdf8d34cadbf7-abogki584560711-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Wed Nov 11 17:26:01 UTC 2026
+$ getenforce
+Enforcing
+$ id
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+
+
+============================================================
+## 1. hwmon 全量转储 -- pwm1=占空比输入, fan*_input=RPM 反馈
+============================================================
+
+--- /sys/class/hwmon/hwmon0  name=qti_btl  real=/sys/devices/platform/soc/c400000.arbiter/spmi-0/0-00/c426000.spmi:pmk8850@0:btl/hwmon/hwmon0
+    name = qti_btl
+
+
+============================================================
+## 1b. hwmon 关键三项速览
+============================================================
+
+
+============================================================
+## 2. thermal cooling_device (风扇常注册为 cooling device)
+============================================================
+  /sys/class/thermal/cooling_device0 type=cpufreq-cpu0 cur_state=0 max_state=27 real=/sys/devices/virtual/thermal/cooling_device0
+  /sys/class/thermal/cooling_device1 type=cpufreq-cpu6 cur_state=0 max_state=28 real=/sys/devices/virtual/thermal/cooling_device1
+  /sys/class/thermal/cooling_device10 type=cpu-hotplug6 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device10
+  /sys/class/thermal/cooling_device11 type=cpu-hotplug7 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device11
+  /sys/class/thermal/cooling_device12 type=pause-cpu0 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device12
+  /sys/class/thermal/cooling_device13 type=thermal-pause-1 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device13
+  /sys/class/thermal/cooling_device14 type=pause-cpu1 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device14
+  /sys/class/thermal/cooling_device15 type=thermal-pause-2 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device15
+  /sys/class/thermal/cooling_device16 type=pause-cpu2 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device16
+  /sys/class/thermal/cooling_device17 type=thermal-pause-3C cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device17
+  /sys/class/thermal/cooling_device18 type=thermal-pause-4 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device18
+  /sys/class/thermal/cooling_device19 type=pause-cpu3 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device19
+  /sys/class/thermal/cooling_device2 type=ufs cur_state=0 max_state=2 real=/sys/devices/virtual/thermal/cooling_device2
+  /sys/class/thermal/cooling_device20 type=thermal-pause-8 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device20
+  /sys/class/thermal/cooling_device21 type=pause-cpu6 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device21
+  /sys/class/thermal/cooling_device22 type=pause-cpu5 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device22
+  /sys/class/thermal/cooling_device23 type=thermal-pause-C0 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device23
+  /sys/class/thermal/cooling_device24 type=thermal-pause-20 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device24
+  /sys/class/thermal/cooling_device25 type=thermal-pause-40 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device25
+  /sys/class/thermal/cooling_device26 type=pause-cpu7 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device26
+  /sys/class/thermal/cooling_device27 type=thermal-pause-80 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device27
+  /sys/class/thermal/cooling_device28 type=pause-cpu4 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device28
+  /sys/class/thermal/cooling_device29 type=thermal-pause-10 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device29
+  /sys/class/thermal/cooling_device3 type=cpu-hotplug0 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device3
+  /sys/class/thermal/cooling_device30 type=display-fps cur_state=0 max_state=16 real=/sys/devices/virtual/thermal/cooling_device30
+  /sys/class/thermal/cooling_device31 type=cpu-cluster0 cur_state=0 max_state=27 real=/sys/devices/virtual/thermal/cooling_device31
+  /sys/class/thermal/cooling_device32 type=cpu-cluster1 cur_state=0 max_state=28 real=/sys/devices/virtual/thermal/cooling_device32
+  /sys/class/thermal/cooling_device33 type=pwm-fan cur_state=0 max_state=0 real=/sys/devices/virtual/thermal/cooling_device33
+  /sys/class/thermal/cooling_device34 type=thermal-pause-3C cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device34
+  /sys/class/thermal/cooling_device35 type=battery cur_state=0 max_state=7 real=/sys/devices/virtual/thermal/cooling_device35
+  /sys/class/thermal/cooling_device36 type=kgsl cur_state=0 max_state=17 real=/sys/devices/virtual/thermal/cooling_device36
+  /sys/class/thermal/cooling_device37 type=gpu cur_state=0 max_state=17 real=/sys/devices/virtual/thermal/cooling_device37
+  /sys/class/thermal/cooling_device38 type=cdsp_hw cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device38
+  /sys/class/thermal/cooling_device39 type=cdsp cur_state=0 max_state=12 real=/sys/devices/virtual/thermal/cooling_device39
+  /sys/class/thermal/cooling_device4 type=cpu-hotplug1 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device4
+  /sys/class/thermal/cooling_device40 type=cdsp_sw_hvx cur_state=0 max_state=11 real=/sys/devices/virtual/thermal/cooling_device40
+  /sys/class/thermal/cooling_device41 type=cdsp_sw_hmx cur_state=0 max_state=12 real=/sys/devices/virtual/thermal/cooling_device41
+  /sys/class/thermal/cooling_device42 type=modem_lte_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device42
+  /sys/class/thermal/cooling_device43 type=modem_lte_sub1_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device43
+  /sys/class/thermal/cooling_device44 type=modem_nr_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device44
+  /sys/class/thermal/cooling_device45 type=modem_nr_sub1_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device45
+  /sys/class/thermal/cooling_device46 type=modem_nr_scg_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device46
+  /sys/class/thermal/cooling_device47 type=modem_nr_scg_sub1_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device47
+  /sys/class/thermal/cooling_device48 type=pa_lte_sdr0_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device48
+  /sys/class/thermal/cooling_device49 type=pa_lte_sdr0_sub1_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device49
+  /sys/class/thermal/cooling_device5 type=cpu-hotplug2 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device5
+  /sys/class/thermal/cooling_device50 type=pa_nr_sdr0_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device50
+  /sys/class/thermal/cooling_device51 type=pa_nr_sdr0_sub1_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device51
+  /sys/class/thermal/cooling_device52 type=pa_nr_sdr0_scg_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device52
+  /sys/class/thermal/cooling_device53 type=pa_nr_sdr0_scg_sub1_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device53
+  /sys/class/thermal/cooling_device54 type=mmw0_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device54
+  /sys/class/thermal/cooling_device55 type=mmw0_sub1_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device55
+  /sys/class/thermal/cooling_device56 type=mmw1_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device56
+  /sys/class/thermal/cooling_device57 type=mmw1_sub1_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device57
+  /sys/class/thermal/cooling_device58 type=mmw2_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device58
+  /sys/class/thermal/cooling_device59 type=mmw2_sub1_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device59
+  /sys/class/thermal/cooling_device6 type=cpu-hotplug3 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device6
+  /sys/class/thermal/cooling_device60 type=mmw3_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device60
+  /sys/class/thermal/cooling_device61 type=mmw3_sub1_dsc cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device61
+  /sys/class/thermal/cooling_device62 type=modem_bcl cur_state=0 max_state=255 real=/sys/devices/virtual/thermal/cooling_device62
+  /sys/class/thermal/cooling_device63 type=modem_bcl_mtpl_dsc cur_state=0 max_state=3 real=/sys/devices/virtual/thermal/cooling_device63
+  /sys/class/thermal/cooling_device7 type=ddr-cdev cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device7
+  /sys/class/thermal/cooling_device8 type=cpu-hotplug4 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device8
+  /sys/class/thermal/cooling_device9 type=cpu-hotplug5 cur_state=0 max_state=1 real=/sys/devices/virtual/thermal/cooling_device9
+
+-- 含 fan/pwm/fanless 的 cooling type --
+  >>> /sys/class/thermal/cooling_device33 type=pwm-fan
+
+
+============================================================
+## 3. PWM 控制器 (pwmchip) 与其 of_node compatible
+============================================================
+  /sys/class/pwm/pwmchip0 npwm=2 real=/sys/devices/platform/soc/c400000.arbiter/spmi-0/0-00/c426000.spmi:pmk8850@0:pmk8850-pwm/pwm/pwmchip0
+      of_node: qcom,pmk8850-pwm qcom,pmk8550-pwm 
+$ ls -l /sys/class/pwm/pwmchip0
+lrwxrwxrwx 1 root root 0 2026-12-07 16:04 /sys/class/pwm/pwmchip0 -> ../../devices/platform/soc/c400000.arbiter/spmi-0/0-00/c426000.spmi:pmk8850@0:pmk8850-pwm/pwm/pwmchip0
+  /sys/class/pwm/pwmchip1 npwm=4 real=/sys/devices/platform/soc/c400000.arbiter/spmi-0/0-01/c426000.spmi:pmh0101@1:led-controller/pwm/pwmchip1
+      of_node: qcom,pmh0101-pwm qcom,pm8350c-pwm 
+$ ls -l /sys/class/pwm/pwmchip1
+lrwxrwxrwx 1 root root 0 2026-12-07 16:04 /sys/class/pwm/pwmchip1 -> ../../devices/platform/soc/c400000.arbiter/spmi-0/0-01/c426000.spmi:pmh0101@1:led-controller/pwm/pwmchip1
+
+
+============================================================
+## 4. device-tree 中 fan / pwm 节点
+============================================================
+DT root = /proc/device-tree
+-- 节点名含 fan --
+
+-- 节点名含 pwm (限深) --
+
+-- compatible 含 fan/pwm 的节点 --
+
+
+============================================================
+## 5. 总线驱动 / 设备
+============================================================
+-- /sys/bus/platform/drivers 含 fan/pwm --
+pwm-fan
+-- /sys/bus/i2c/drivers 含 fan/pwm --
+-- /sys/bus/spmi/drivers 含 fan/pwm --
+-- /sys/bus/slimbus/drivers 含 fan/pwm --
+
+-- /sys/devices 下平台设备名含 fan --
+/sys/devices/platform/soc/f000000.pinctrl/consumer:platform:soc:pwm-fan
+/sys/devices/platform/soc/soc:pwm-fan
+/sys/devices/platform/soc/18900000.rsc/18900000.rsc:drv2/18900000.rsc:drv@2:rpmh-regulator-b1b-e0/consumer:platform:soc:pwm-fan
+/sys/devices/platform/soc/f000000.pinctrl/consumer:platform:soc:pwm-fan
+/sys/devices/platform/soc/soc:pwm-fan
+/sys/devices/platform/soc/18900000.rsc/18900000.rsc:drv2/18900000.rsc:drv@2:rpmh-regulator-b1b-e0/consumer:platform:soc:pwm-fan
+/sys/devices/platform/soc/c400000.arbiter/spmi-0/0-01/c426000.spmi:pmh0101@1:pinctrl@8800/consumer:platform:soc:pwm-fan
+/sys/devices/platform/soc/c400000.arbiter/spmi-0/0-01/c426000.spmi:pmh0101@1:led-controller/consumer:platform:soc:pwm-fan
+/sys/devices/virtual/devlink/platform:c426000.spmi:pmh0101@1:pinctrl@8800--platform:soc:pwm-fan
+/sys/devices/virtual/devlink/platform:c426000.spmi:pmh0101@1:led-controller--platform:soc:pwm-fan
+/sys/devices/virtual/devlink/regulator:regulator.25--platform:soc:pwm-fan
+/sys/devices/virtual/devlink/platform:f000000.pinctrl--platform:soc:pwm-fan
+/sys/devices/virtual/devlink/platform:18900000.rsc:drv@2:rpmh-regulator-b1b-e0--platform:soc:pwm-fan
+/sys/devices/virtual/fanpwm
+/sys/devices/virtual/fanpwm/fanpwm
+/sys/devices/virtual/fanpwm_offset
+/sys/devices/virtual/fanpwm_offset/fanpwm_offset
+
+
+============================================================
+## 6. 内核模块
+============================================================
+-- /proc/modules 含 fan/pwm --
+vivo_pwm_fan 32768 4 vivo_tshell, Live 0x0000000000000000 (O)
+-- /sys/module 含 fan/pwm --
+vivo_pwm_fan
+-- 模块参数里的 pwm/fan --
+  [vivo_pwm_fan] 
+
+
+============================================================
+## 7. 内核日志
+============================================================
+[44189.649328] lcm_info: panel_cpd2417_switch_pwm_freq(00b1336): pwm set brightness: 3601,dvt:37, em_non_driving:0x0
+[44189.649536] lcm_info: panel_update_pwm_uevent(00b13728): HIGH_PWM_STATE=0 
+[44192.212778] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44196.743863] lcm_info: panel_switch_pwm_freq(00b13771): old_brightness 3125, brightness 0 force_switch 0 pwm_bl_th 3602 aod_state 0
+[44197.133174] lcm_info: panel_switch_pwm_freq(00b13771): old_brightness 0, brightness 2454 force_switch 0 pwm_bl_th 3602 aod_state 1
+[44197.331168] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44198.210482] lcm_info: panel_switch_pwm_freq(00b13787): low->high old_brightness 1334, brightness 4489 force_switch 0 pwm_bl_th 3602
+[44198.212211] lcm_info: panel_cpd2417_switch_pwm_freq(00b1336): pwm set brightness: 4489,dvt:37, em_non_driving:0x0
+[44198.212247] lcm_info: panel_update_pwm_uevent(00b13728): HIGH_PWM_STATE=0 
+[44202.450413] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44207.569201] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44212.689757] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44217.809421] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44222.930219] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44223.093889] lcm_info: panel_switch_pwm_freq(00b13802): high->low old_brightness 3609, brightness 3587 force_switch 0 pwm_bl_th 3602
+[44223.094100] lcm_info: panel_cpd2417_switch_pwm_freq(00b1336): pwm set brightness: 3587,dvt:37, em_non_driving:0x0
+[44223.094411] lcm_info: panel_update_pwm_uevent(00b13728): HIGH_PWM_STATE=0 
+[44228.050810] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44230.138622] lcm_info: panel_switch_pwm_freq(00b13771): old_brightness 3125, brightness 0 force_switch 0 pwm_bl_th 3602 aod_state 0
+[44230.525681] lcm_info: panel_switch_pwm_freq(00b13771): old_brightness 0, brightness 1926 force_switch 0 pwm_bl_th 3602 aod_state 1
+[44233.172584] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44238.289111] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44243.412963] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44248.532172] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44253.651250] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44258.769064] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44263.891315] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44265.856252] lcm_info: panel_switch_pwm_freq(00b13771): old_brightness 0, brightness 2961 force_switch 0 pwm_bl_th 3602 aod_state 1
+[44267.606186] lcm_info: panel_switch_pwm_freq(00b13787): low->high old_brightness 2961, brightness 5482 force_switch 0 pwm_bl_th 3602
+[44267.607978] lcm_info: panel_cpd2417_switch_pwm_freq(00b1336): pwm set brightness: 5482,dvt:37, em_non_driving:0x0
+[44267.608137] lcm_info: panel_update_pwm_uevent(00b13728): HIGH_PWM_STATE=0 
+[44269.013507] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44274.130157] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44279.249253] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44284.371663] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44289.490931] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44294.608838] vvtemp: update_amb_xmin_value: Exact match: PWM 0 -> Coefficient 604
+[44295.562167] pem_driver:  pem_driver: pem_thml_fan_type_store type: c900186,0
+[44295.562226] pem_driver:  pem_driver: pem_thml_fan_type_read ppos 270  15
+[44295.565656] pwm-fan soc:pwm-fan: fanpwm_write 574, val 40
+[44295.568276] pem_driver:  pem_driver: pem_thml_fan_type_store type: c900185,0
+[44295.568297] pem_driver:  pem_driver: pem_thml_fan_type_read ppos 270  15
+[44295.666178] pwm-fan soc:pwm-fan: __set_pwm 326, pwm_value 40, pwm_target_value 40, pwm_offset_value 0
+[44296.563879] pem_driver:  pem_driver: pem_thml_fan_type_store type: c900185,4720
+[44296.563921] pem_driver:  pem_driver: pem_thml_fan_type_read ppos 270  15
+[44299.730847] vvtemp: update_amb_xmin_value: Exact match: PWM 40 -> Coefficient 654
+[44302.561692] pem_driver:  pem_driver: pem_thml_fan_type_store type: c900185,8720
+[44302.561717] pem_driver:  pem_driver: pem_thml_fan_type_read ppos 270  15
+[44302.561816] pwm-fan soc:pwm-fan: fanpwm_offset_write 704, val -1
+[44302.561945] pwm-fan soc:pwm-fan: __set_pwm 326, pwm_value 39, pwm_target_value 40, pwm_offset_value -1
+[44303.579574] pem_driver:  pem_driver: pem_thml_fan_type_store type: c900285,8720
+[44303.579617] pem_driver:  pem_driver: pem_thml_fan_type_read ppos 270  15
+[44303.580246] pwm-fan soc:pwm-fan: fanpwm_write 574, val 55
+[44303.580406] pwm-fan soc:pwm-fan: __set_pwm 326, pwm_value 55, pwm_target_value 55, pwm_offset_value 0
+[44304.849786] vvtemp: update_amb_xmin_value: Interpolated: PWM 55 between (40,654) and (65,710) -> Coefficient 687
+[44308.570743] pem_driver:  pem_driver: pem_thml_fan_type_store type: c900285,11680
+[44308.570808] pem_driver:  pem_driver: pem_thml_fan_type_read ppos 270  15
+[44308.571400] pwm-fan soc:pwm-fan: fanpwm_offset_write 704, val -1
+[44308.571548] pwm-fan soc:pwm-fan: __set_pwm 326, pwm_value 54, pwm_target_value 55, pwm_offset_value -1
+[44308.580595] pwm-fan soc:pwm-fan: fanpwm_write 574, val 40
+[44308.580769] pwm-fan soc:pwm-fan: __set_pwm 326, pwm_value 40, pwm_target_value 40, pwm_offset_value 0
+[44308.819524] pem_driver:  pem_driver: pem_thml_fan_type_store type: c900385,11680
+[44308.819713] pem_driver:  pem_driver: pem_thml_fan_type_read ppos 270  15
+[44308.820100] pwm-fan soc:pwm-fan: fanpwm_write 574, val 80
+[44308.820234] pwm-fan soc:pwm-fan: __set_pwm 326, pwm_value 80, pwm_target_value 80, pwm_offset_value 0
+[44309.320445] pwm-fan soc:pwm-fan: fanpwm_write 574, val 100
+[44309.321180] pwm-fan soc:pwm-fan: __set_pwm 326, pwm_value 100, pwm_target_value 100, pwm_offset_value 0
+[44309.978895] vvtemp: update_amb_xmin_value: Exact match: PWM 100 -> Coefficient 770
+[44312.880524] pem_driver:  pem_driver: pem_thml_fan_type_store type: 5b00385,11680
+[44312.880557] pem_driver:  pem_driver: pem_thml_fan_type_read ppos 270  15
+[44312.881349] pwm-fan soc:pwm-fan: fanpwm_write 574, val 83
+[44312.881608] pwm-fan soc:pwm-fan: __set_pwm 326, pwm_value 83, pwm_target_value 83, pwm_offset_value 0
+[44314.569555] pem_driver:  pem_driver: pem_thml_fan_type_store type: 5b00385,16740
+[44314.569602] pem_driver:  pem_driver: pem_thml_fan_type_read ppos 270  15
+[44315.089880] vvtemp: update_amb_xmin_value: Interpolated: PWM 83 between (80,737) and (100,770) -> Coefficient 741
+[44320.209904] vvtemp: update_amb_xmin_value: Interpolated: PWM 83 between (80,737) and (100,770) -> Coefficient 741
+[44320.563527] pem_driver:  pem_driver: pem_thml_fan_type_store type: 5b00385,16840
+[44320.563751] pem_driver:  pem_driver: pem_thml_fan_type_read ppos 270  15
+[44320.563939] pwm-fan soc:pwm-fan: fanpwm_offset_write 704, val -1
+[44320.564084] pwm-fan soc:pwm-fan: __set_pwm 326, pwm_value 82, pwm_target_value 83, pwm_offset_value -1
+
+
+============================================================
+## 8. 厂商/常见专有节点候选 (存在即列出全部属性)
+============================================================
+
+-- 全盘扫 /sys 一层下名字带 fan 的 class/节点 --
+fanpwm
+fanpwm_offset
+fanpwm
+fanpwm_offset
+
+
+============================================================
+## 9. userspace 层: 属性 / 服务 / HAL
+============================================================
+-- getprop 含 fan/cool --
+[persist.vivo.audio.feature.fan_duty_record.enable]: [true]
+[persist.vivo.fan.support_type]: [1]
+[ro.vivo.fan.support]: [1]
+
+-- service list 含 fan/thermal --
+84	android.hardware.thermal.IThermal/default: [android.hardware.thermal.IThermal]
+354	thermalservice: [android.os.IThermalService]
+
+-- dumpsys -l 含 fan/thermal --
+  android.hardware.thermal.IThermal/default
+  thermalservice
+
+-- /vendor/bin/hw 含 fan/thermal --
+android.hardware.thermal-service.qti
+
+-- vintf manifest 中 fan/thermal HAL 条目 --
+
+-- 若 dumpsys 存在对应 service, 顺带导出 --
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 21
+	killed: false
+	broadcasts count: -1
+Thermal Status: 1
+State changed time: 2026-12-07 13:48:31:659
+Cached temperatures:
+	Temperature{mValue=41.1, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=60.1, mType=0, mName=CPU0, mStatus=0}
+	Temperature{mValue=57.4, mType=0, mName=CPU1, mStatus=0}
+	Temperature{mValue=59.3, mType=0, mName=CPU2, mStatus=0}
+	Temperature{mValue=56.2, mType=0, mName=CPU3, mStatus=0}
+	Temperature{mValue=60.8, mType=0, mName=CPU4, mStatus=0}
+	Temperature{mValue=57.7, mType=0, mName=CPU5, mStatus=0}
+	Temperature{mValue=59.8, mType=0, mName=CPU6, mStatus=0}
+	Temperature{mValue=62.1, mType=0, mName=CPU7, mStatus=0}
+	Temperature{mValue=50.8, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=51.5, mType=1, mName=GPU1, mStatus=0}
+	Temperature{mValue=51.5, mType=1, mName=GPU2, mStatus=0}
+	Temperature{mValue=50.0, mType=1, mName=GPU3, mStatus=0}
+	Temperature{mValue=50.8, mType=1, mName=GPU4, mStatus=0}
+	Temperature{mValue=50.8, mType=1, mName=GPU5, mStatus=0}
+	Temperature{mValue=51.5, mType=1, mName=GPU6, mStatus=0}
+	Temperature{mValue=52.3, mType=1, mName=GPU7, mStatus=0}
+	Temperature{mValue=51.9, mType=1, mName=GPU8, mStatus=0}
+	Temperature{mValue=52.3, mType=1, mName=GPU9, mStatus=0}
+	Temperature{mValue=50.5, mType=9, mName=nsp0, mStatus=0}
+	Temperature{mValue=50.5, mType=9, mName=nsp1, mStatus=0}
+	Temperature{mValue=50.2, mType=9, mName=nsp2, mStatus=0}
+	Temperature{mValue=50.2, mType=9, mName=nsp3, mStatus=0}
+	Temperature{mValue=50.2, mType=9, mName=nsp4, mStatus=0}
+	Temperature{mValue=50.5, mType=9, mName=nsp5, mStatus=0}
+	Temperature{mValue=50.9, mType=9, mName=nsp6, mStatus=0}
+	Temperature{mValue=52.1, mType=9, mName=nsp7, mStatus=0}
+	Temperature{mValue=39.12, mType=3, mName=skin, mStatus=1}
+
+
+============================================================
+## 10. 真节点反查: fan/pwm 文件 -> sysfs 路径 -> 绑定驱动
+============================================================
+  /sys/class/thermal/cooling_device0/type
+     real : /sys/devices/virtual/thermal/cooling_device0/type
+  /sys/class/thermal/cooling_device1/type
+     real : /sys/devices/virtual/thermal/cooling_device1/type
+  /sys/class/thermal/cooling_device10/type
+     real : /sys/devices/virtual/thermal/cooling_device10/type
+  /sys/class/thermal/cooling_device11/type
+     real : /sys/devices/virtual/thermal/cooling_device11/type
+  /sys/class/thermal/cooling_device12/type
+     real : /sys/devices/virtual/thermal/cooling_device12/type
+  /sys/class/thermal/cooling_device13/type
+     real : /sys/devices/virtual/thermal/cooling_device13/type
+  /sys/class/thermal/cooling_device14/type
+     real : /sys/devices/virtual/thermal/cooling_device14/type
+  /sys/class/thermal/cooling_device15/type
+     real : /sys/devices/virtual/thermal/cooling_device15/type
+  /sys/class/thermal/cooling_device16/type
+     real : /sys/devices/virtual/thermal/cooling_device16/type
+  /sys/class/thermal/cooling_device17/type
+     real : /sys/devices/virtual/thermal/cooling_device17/type
+  /sys/class/thermal/cooling_device18/type
+     real : /sys/devices/virtual/thermal/cooling_device18/type
+  /sys/class/thermal/cooling_device19/type
+     real : /sys/devices/virtual/thermal/cooling_device19/type
+  /sys/class/thermal/cooling_device2/type
+     real : /sys/devices/virtual/thermal/cooling_device2/type
+  /sys/class/thermal/cooling_device20/type
+     real : /sys/devices/virtual/thermal/cooling_device20/type
+  /sys/class/thermal/cooling_device21/type
+     real : /sys/devices/virtual/thermal/cooling_device21/type
+  /sys/class/thermal/cooling_device22/type
+     real : /sys/devices/virtual/thermal/cooling_device22/type
+  /sys/class/thermal/cooling_device23/type
+     real : /sys/devices/virtual/thermal/cooling_device23/type
+  /sys/class/thermal/cooling_device24/type
+     real : /sys/devices/virtual/thermal/cooling_device24/type
+  /sys/class/thermal/cooling_device25/type
+     real : /sys/devices/virtual/thermal/cooling_device25/type
+  /sys/class/thermal/cooling_device26/type
+     real : /sys/devices/virtual/thermal/cooling_device26/type
+  /sys/class/thermal/cooling_device27/type
+     real : /sys/devices/virtual/thermal/cooling_device27/type
+  /sys/class/thermal/cooling_device28/type
+     real : /sys/devices/virtual/thermal/cooling_device28/type
+  /sys/class/thermal/cooling_device29/type
+     real : /sys/devices/virtual/thermal/cooling_device29/type
+  /sys/class/thermal/cooling_device3/type
+     real : /sys/devices/virtual/thermal/cooling_device3/type
+  /sys/class/thermal/cooling_device30/type
+     real : /sys/devices/virtual/thermal/cooling_device30/type
+  /sys/class/thermal/cooling_device31/type
+     real : /sys/devices/virtual/thermal/cooling_device31/type
+  /sys/class/thermal/cooling_device32/type
+     real : /sys/devices/virtual/thermal/cooling_device32/type
+  /sys/class/thermal/cooling_device33/type
+     real : /sys/devices/virtual/thermal/cooling_device33/type
+  /sys/class/thermal/cooling_device34/type
+     real : /sys/devices/virtual/thermal/cooling_device34/type
+  /sys/class/thermal/cooling_device35/type
+     real : /sys/devices/virtual/thermal/cooling_device35/type
+  /sys/class/thermal/cooling_device36/type
+     real : /sys/devices/virtual/thermal/cooling_device36/type
+  /sys/class/thermal/cooling_device37/type
+     real : /sys/devices/virtual/thermal/cooling_device37/type
+  /sys/class/thermal/cooling_device38/type
+     real : /sys/devices/virtual/thermal/cooling_device38/type
+  /sys/class/thermal/cooling_device39/type
+     real : /sys/devices/virtual/thermal/cooling_device39/type
+  /sys/class/thermal/cooling_device4/type
+     real : /sys/devices/virtual/thermal/cooling_device4/type
+  /sys/class/thermal/cooling_device40/type
+     real : /sys/devices/virtual/thermal/cooling_device40/type
+  /sys/class/thermal/cooling_device41/type
+     real : /sys/devices/virtual/thermal/cooling_device41/type
+  /sys/class/thermal/cooling_device42/type
+     real : /sys/devices/virtual/thermal/cooling_device42/type
+  /sys/class/thermal/cooling_device43/type
+     real : /sys/devices/virtual/thermal/cooling_device43/type
+  /sys/class/thermal/cooling_device44/type
+     real : /sys/devices/virtual/thermal/cooling_device44/type
+  /sys/class/thermal/cooling_device45/type
+     real : /sys/devices/virtual/thermal/cooling_device45/type
+  /sys/class/thermal/cooling_device46/type
+     real : /sys/devices/virtual/thermal/cooling_device46/type
+  /sys/class/thermal/cooling_device47/type
+     real : /sys/devices/virtual/thermal/cooling_device47/type
+  /sys/class/thermal/cooling_device48/type
+     real : /sys/devices/virtual/thermal/cooling_device48/type
+  /sys/class/thermal/cooling_device49/type
+     real : /sys/devices/virtual/thermal/cooling_device49/type
+  /sys/class/thermal/cooling_device5/type
+     real : /sys/devices/virtual/thermal/cooling_device5/type
+  /sys/class/thermal/cooling_device50/type
+     real : /sys/devices/virtual/thermal/cooling_device50/type
+  /sys/class/thermal/cooling_device51/type
+     real : /sys/devices/virtual/thermal/cooling_device51/type
+  /sys/class/thermal/cooling_device52/type
+     real : /sys/devices/virtual/thermal/cooling_device52/type
+  /sys/class/thermal/cooling_device53/type
+     real : /sys/devices/virtual/thermal/cooling_device53/type
+  /sys/class/thermal/cooling_device54/type
+     real : /sys/devices/virtual/thermal/cooling_device54/type
+  /sys/class/thermal/cooling_device55/type
+     real : /sys/devices/virtual/thermal/cooling_device55/type
+  /sys/class/thermal/cooling_device56/type
+     real : /sys/devices/virtual/thermal/cooling_device56/type
+  /sys/class/thermal/cooling_device57/type
+     real : /sys/devices/virtual/thermal/cooling_device57/type
+  /sys/class/thermal/cooling_device58/type
+     real : /sys/devices/virtual/thermal/cooling_device58/type
+  /sys/class/thermal/cooling_device59/type
+     real : /sys/devices/virtual/thermal/cooling_device59/type
+  /sys/class/thermal/cooling_device6/type
+     real : /sys/devices/virtual/thermal/cooling_device6/type
+  /sys/class/thermal/cooling_device60/type
+     real : /sys/devices/virtual/thermal/cooling_device60/type
+  /sys/class/thermal/cooling_device61/type
+     real : /sys/devices/virtual/thermal/cooling_device61/type
+  /sys/class/thermal/cooling_device62/type
+     real : /sys/devices/virtual/thermal/cooling_device62/type
+  /sys/class/thermal/cooling_device63/type
+     real : /sys/devices/virtual/thermal/cooling_device63/type
+  /sys/class/thermal/cooling_device7/type
+     real : /sys/devices/virtual/thermal/cooling_device7/type
+  /sys/class/thermal/cooling_device8/type
+     real : /sys/devices/virtual/thermal/cooling_device8/type
+  /sys/class/thermal/cooling_device9/type
+     real : /sys/devices/virtual/thermal/cooling_device9/type
+
+
+============================================================
+## 11. 采样验证 (12s, 只读) -- 判断哪个节点真在动
+============================================================
+提示: 采样期间请让风扇负载变化(跑游戏/安兔兔/或切风扇档位),才能区分真节点与静态假节点
+t=0 | cooling_device33(pwm-fan) cur=0
+t=1 | cooling_device33(pwm-fan) cur=0
+t=2 | cooling_device33(pwm-fan) cur=0
+t=3 | cooling_device33(pwm-fan) cur=0
+t=4 | cooling_device33(pwm-fan) cur=0
+t=5 | cooling_device33(pwm-fan) cur=0
+t=6 | cooling_device33(pwm-fan) cur=0
+t=7 | cooling_device33(pwm-fan) cur=0
+t=8 | cooling_device33(pwm-fan) cur=0
+t=9 | cooling_device33(pwm-fan) cur=0
+t=10 | cooling_device33(pwm-fan) cur=0
+t=11 | cooling_device33(pwm-fan) cur=0
+
+
+============================================================
+## 完成
+============================================================
+结果已保存: /data/local/tmp/fan_recon.txt
+把 fan_recon.txt 拉回分析: adb pull /data/local/tmp/fan_recon.txt

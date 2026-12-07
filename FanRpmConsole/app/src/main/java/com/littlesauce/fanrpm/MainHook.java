@@ -1,0 +1,554 @@
+package com.littlesauce.fanrpm;
+
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.Settings;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.InputStreamReader;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+import de.robv.android.xposed.IXposedHookLoadPackage;
+import de.robv.android.xposed.XC_MethodHook;
+import de.robv.android.xposed.XposedBridge;
+import de.robv.android.xposed.XposedHelpers;
+import de.robv.android.xposed.callbacks.XC_LoadPackage;
+
+/**
+ * 风扇转速显示。
+ *
+ *  控制台 com.vivo.vivoconsole  散热风扇卡片，风扇容器下方
+ *  设置   com.android.settings  散热风扇页，插图底部
+ *
+ * 取数优先级：
+ *   1. Settings.Global.fan_rpm_cache   （root 侧桥接写入，主路径）
+ *   2. SensorManager type=66633        （权限允许时直接读 SSC 传感器）
+ *
+ * 采样周期由 SSC 固件固定 6 秒，两条路径都一样。
+ */
+public class MainHook implements IXposedHookLoadPackage {
+
+    private static final String PKG_CONSOLE = "com.vivo.vivoconsole";
+    private static final String PKG_SETTINGS = "com.android.settings";
+
+    private static final String TAG = "fan_rpm_view";
+    private static final String KEY_RPM = "fan_rpm_cache";
+
+    /* 控制台布局 res/dx.xml = layout/fan_panel_layout */
+    private static final int ID_FAN_ROOT = 0x7f090126; // ConstraintLayout fan_module_root
+    private static final int ID_FAN_ANIM = 0x7f090197; // FrameLayout 风扇动画 144dp
+
+
+    private static final int TYPE_FAN_SPEED = 66633;
+    private static final int POLL_MS = 1500;
+
+    /** Settings.Global 一旦有有效值，传感器不再覆盖 UI */
+    private static volatile boolean sSettingsActive = false;
+
+    @Override
+    public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lp) {
+        if (PKG_CONSOLE.equals(lp.packageName)) {
+            hookConsole();
+        } else if (PKG_SETTINGS.equals(lp.packageName)) {
+            hookSettings(lp);
+        }
+    }
+
+    // ==================================================== 控制台
+
+    private void hookConsole() {
+        XposedHelpers.findAndHookMethod(Activity.class, "onResume", new XC_MethodHook() {
+            @Override
+            protected void afterHookedMethod(MethodHookParam p) {
+                final Activity a = (Activity) p.thisObject;
+                if (a == null || a.isFinishing()) {
+                    return;
+                }
+                Runnable r = new Runnable() {
+                    @Override
+                    public void run() {
+                        attachConsole(a);
+                    }
+                };
+                a.runOnUiThread(r);
+                new Handler(Looper.getMainLooper()).postDelayed(r, 600L);
+            }
+        });
+    }
+
+    private static void attachConsole(Activity act) {
+        try {
+            View root = act.findViewById(ID_FAN_ROOT);
+            if (!(root instanceof ViewGroup)) {
+                return;
+            }
+            View anchor = root.findViewById(ID_FAN_ANIM);
+            if (anchor == null) {
+                return;
+            }
+            ViewGroup parent = (ViewGroup) root;
+            if (parent.findViewWithTag(TAG) != null) {
+                return;
+            }
+
+            TextView tv = buildView(act);
+            ViewGroup.LayoutParams lp = constraintLp(parent, anchor, act);
+            if (lp != null) {
+                parent.addView(tv, lp);
+            } else if (anchor instanceof ViewGroup) {
+                FrameLayout.LayoutParams f = new FrameLayout.LayoutParams(-2, -2);
+                f.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
+                ((ViewGroup) anchor).addView(tv, f);
+            } else {
+                return;
+            }
+            bind(tv);
+        } catch (Throwable t) {
+            XposedBridge.log("[FanRpm] console: " + t);
+        }
+    }
+
+    /**
+     * ConstraintLayout 的 LayoutParams 会被 R8 混淆成 y.e 并改字段名，
+     * 不能按类名判断，靠 topToBottom 字段探测是否成立。
+     */
+    private static ViewGroup.LayoutParams constraintLp(ViewGroup parent, View anchor, Context ctx) {
+        try {
+            ViewGroup.LayoutParams base = new ViewGroup.LayoutParams(-2, -2);
+            Object o = XposedHelpers.callMethod(parent, "generateLayoutParams", base);
+            if (!(o instanceof ViewGroup.LayoutParams)) {
+                return null;
+            }
+            ViewGroup.LayoutParams lp = (ViewGroup.LayoutParams) o;
+            int id = anchor.getId();
+            if (!setInt(lp, "topToBottom", id)) {
+                return null;
+            }
+            setInt(lp, "startToStart", id);
+            setInt(lp, "endToEnd", id);
+            setInt(lp, "topMargin", dp(ctx, 8));
+            return lp;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    // ==================================================== 设置页
+
+    private void hookSettings(XC_LoadPackage.LoadPackageParam lp) {
+        // 往 PreferenceScreen 对象树里插一个真实 Preference，
+        // 由 vivo 自己的 PreferenceAdapter 渲染，卡片样式自动继承
+        hookPreferenceInjection(lp);
+    }
+
+    // ==================================================== Preference 注入
+
+    private static final String KEY_PREF = "fan_rpm_pref_readout";
+
+    /**
+     * 散热风扇页是 AndroidX Preference 页面，PreferenceScreen inflate 完成后
+     * 会连续调用 addPreference。在这里捕获 PreferenceScreen 实例，
+     * 延迟一拍再插我们的 Preference，保证页面已建好。
+     */
+    private void hookPreferenceInjection(final XC_LoadPackage.LoadPackageParam lp) {
+        try {
+            Class<?> groupCls = XposedHelpers.findClass(
+                    "androidx.preference.PreferenceGroup", lp.classLoader);
+            Class<?> prefCls = XposedHelpers.findClass(
+                    "androidx.preference.Preference", lp.classLoader);
+            XposedHelpers.findAndHookMethod(groupCls, "addPreference", prefCls,
+                    new XC_MethodHook() {
+                        @Override
+                        protected void afterHookedMethod(MethodHookParam p) {
+                            Object group = p.thisObject;
+                            if (!isPreferenceScreen(group)) {
+                                return;
+                            }
+                            final Object screen = group;
+                            final ClassLoader cl = lp.classLoader;
+                            Handler h = new Handler(Looper.getMainLooper());
+                            h.postDelayed(new Runnable() {
+                                @Override
+                                public void run() {
+                                    injectRpmPreference(screen, cl);
+                                }
+                            }, 600L);
+                        }
+                    });
+            XposedBridge.log("[FanRpm] preference hook ok");
+        } catch (Throwable t) {
+            XposedBridge.log("[FanRpm] preference hook fail: " + t);
+        }
+    }
+
+    private static boolean isPreferenceScreen(Object o) {
+        if (o == null) {
+            return false;
+        }
+        Class<?> c = o.getClass();
+        int guard = 0;
+        while (c != null && guard++ < 12) {
+            if ("androidx.preference.PreferenceScreen".equals(c.getName())) {
+                return true;
+            }
+            c = c.getSuperclass();
+        }
+        return false;
+    }
+
+
+    /** 幂等插入，"实时转速" 一行 */
+    private static void injectRpmPreference(Object screen, ClassLoader cl) {
+        try {
+            Object exist = XposedHelpers.callMethod(screen, "findPreference", KEY_PREF);
+            if (exist != null) {
+                return;
+            }
+
+            Context ctx = (Context) XposedHelpers.callMethod(screen, "getContext");
+            if (ctx == null) {
+                return;
+            }
+            Class<?> pc = XposedHelpers.findClass("androidx.preference.Preference", cl);
+            Object pref = pc.getConstructor(Context.class).newInstance(ctx);
+
+            XposedHelpers.callMethod(pref, "setKey", KEY_PREF);
+            XposedHelpers.callMethod(pref, "setTitle", "实时转速");
+            XposedHelpers.callMethod(pref, "setSummary", "-- RPM");
+            XposedHelpers.callMethod(pref, "setPersistent", false);
+            XposedHelpers.callMethod(pref, "setSelectable", false);
+
+            // 插到第一个卡片（内含散热风扇开关的那个 PreferenceCategory）最前面，
+            // 卡片背景由 vivo 的 Adapter 渲染，天然带框
+            Object card = findFirstCard(screen);
+            if (card != null) {
+                XposedHelpers.callMethod(pref, "setOrder", -1);
+                XposedHelpers.callMethod(card, "addPreference", pref);
+                XposedBridge.log("[FanRpm] preference injected into first card");
+            } else {
+                XposedHelpers.callMethod(pref, "setOrder", 999);
+                XposedHelpers.callMethod(screen, "addPreference", pref);
+                XposedBridge.log("[FanRpm] preference injected into screen");
+            }
+            startPreferenceUpdate(pref);
+        } catch (Throwable t) {
+            XposedBridge.log("[FanRpm] inject preference: " + t);
+        }
+    }
+
+    /** 找第一个带子项的 PreferenceCategory（即装着散热风扇开关的那张卡片） */
+    private static Object findFirstCard(Object screen) {
+        try {
+            int n = (Integer) XposedHelpers.callMethod(screen, "getPreferenceCount");
+            for (int i = 0; i < n; i++) {
+                Object p = XposedHelpers.callMethod(screen, "getPreference", i);
+                if (p == null || !"PreferenceCategory".equals(p.getClass().getSimpleName())) {
+                    continue;
+                }
+                Integer childs = (Integer) XposedHelpers.callMethod(p, "getPreferenceCount");
+                if (childs != null && childs > 0) {
+                    return p;
+                }
+            }
+        } catch (Throwable t) {
+            XposedBridge.log("[FanRpm] findFirstCard: " + t);
+        }
+        return null;
+    }
+
+
+    private static void startPreferenceUpdate(final Object pref) {        final Handler h = new Handler(Looper.getMainLooper());
+        h.post(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    Context ctx = (Context) XposedHelpers.callMethod(pref, "getContext");
+                    if (ctx != null) {
+                        int rpm = readSettings(ctx);
+                        if (rpm >= 0) {
+                            XposedHelpers.callMethod(pref, "setSummary",
+                                    rpm > 0 ? (rpm + " RPM") : "停止");
+                        }
+                    }
+                } catch (Throwable ignored) {
+                }
+                h.postDelayed(this, POLL_MS);
+            }
+        });
+    }
+
+
+    // ==================================================== UI
+
+    private static TextView buildView(Context ctx) {
+        TextView tv = new TextView(ctx);
+        tv.setTag(TAG);
+        tv.setText("-- RPM");
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f);
+        tv.setTextColor(0xE6FFFFFF);
+        tv.setTypeface(Typeface.DEFAULT_BOLD);
+        tv.setGravity(Gravity.CENTER);
+        tv.setIncludeFontPadding(false);
+        tv.setPadding(dp(ctx, 7), dp(ctx, 2), dp(ctx, 7), dp(ctx, 2));
+
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(0x4D000000);
+        bg.setCornerRadius(dp(ctx, 7));
+        tv.setBackground(bg);
+        return tv;
+    }
+
+    private static void show(TextView tv, int rpm) {
+        if (rpm > 0) {
+            tv.setText(rpm + " RPM");
+            tv.setTextColor(0xE6FFFFFF);
+        } else {
+            tv.setText("停止");
+            tv.setTextColor(0x99FFFFFF);
+        }
+    }
+
+    // ==================================================== 数据
+
+    private static void bind(TextView tv) {
+        startSettingsPolling(tv);
+        tryRegisterSensor(tv);
+    }
+
+    /** 主路径：root 读 PEM，失败再退回 Settings.Global */
+    private static void startSettingsPolling(final TextView tv) {
+        final Handler h = new Handler(Looper.getMainLooper());
+        h.post(new Runnable() {
+            @Override
+            public void run() {
+                int rpm = readRpm();
+                if (rpm >= 0) {
+                    sSettingsActive = true;
+                    show(tv, rpm);
+                } else {
+                    rpm = readSettings(tv.getContext());
+                    if (rpm >= 0) {
+                        sSettingsActive = true;
+                        show(tv, rpm);
+                    } else if (!sSettingsActive) {
+                        tv.setText("等待数据");
+                        tv.setTextColor(0x99FFFFFF);
+                    }
+                }
+                h.postDelayed(this, POLL_MS);
+            }
+        });
+    }
+
+    // ==================================================== root 读取
+
+    private static final String KEY_PEM = "/proc/pem/thml_fan_type";
+
+    private static final String[] SU_PATHS = {
+            "/system/bin/su", "/system/xbin/su", "/debug_ramdisk/su",
+            "/data/adb/ksu/bin/su", "/data/adb/magisk/su", "/sbin/su",
+    };
+
+    private static boolean sLogged = false;
+
+    private static int readRpm() {
+        // 1. 直接读（platform_app 域有机会被放行）
+        int v = readFile();
+        if (v >= 0) {
+            once(true, "direct", v);
+            return v;
+        }
+        // 2. 走 su
+        v = readSu();
+        if (v >= 0) {
+            once(true, "su", v);
+            return v;
+        }
+        once(false, "none", -1);
+        return -1;
+    }
+
+    private static void once(boolean ok, String how, int v) {
+        if (sLogged) {
+            return;
+        }
+        sLogged = true;
+        String su;
+        try {
+            su = String.valueOf(new File("/system/bin/su").exists());
+        } catch (Throwable t) {
+            su = "err:" + t.getClass().getSimpleName();
+        }
+        try {
+            XposedBridge.log("[FanRpm] read=" + how + " ok=" + ok + " value=" + v
+                    + " su=" + su + " uid=" + android.os.Process.myUid());
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static int readFile() {
+        BufferedReader r = null;
+        try {
+            r = new BufferedReader(new FileReader(KEY_PEM));
+            return parse(r.readLine());
+        } catch (Throwable t) {
+            return -1;
+        } finally {
+            if (r != null) {
+                try {
+                    r.close();
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+    }
+
+    private static int readSu() {
+        for (String su : SU_PATHS) {
+            try {
+                if (!new File(su).exists()) {
+                    continue;
+                }
+            } catch (Throwable ignored) {
+                continue;
+            }
+            int v = exec(su);
+            if (v >= 0) {
+                return v;
+            }
+        }
+        return -1;
+    }
+
+    private static int exec(String su) {
+        Process p = null;
+        try {
+            p = Runtime.getRuntime().exec(new String[]{su, "-c", "cat " + KEY_PEM});
+            BufferedReader out = new BufferedReader(new InputStreamReader(p.getInputStream()));
+            String line = out.readLine();
+            if (!p.waitFor(2, TimeUnit.SECONDS)) {
+                p.destroy();
+                return -1;
+            }
+            return parse(line);
+        } catch (Throwable t) {
+            return -1;
+        } finally {
+            if (p != null) {
+                try {
+                    p.destroy();
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+    }
+
+    /** 解析 "c800385,19280" 取第二段 */
+    private static int parse(String line) {
+        if (line == null) {
+            return -1;
+        }
+        int i = line.indexOf(',');
+        if (i < 0 || i + 1 >= line.length()) {
+            return -1;
+        }
+        String v = line.substring(i + 1).trim();
+        if (v.isEmpty()) {
+            return -1;
+        }
+        try {
+            return Integer.parseInt(v);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    private static int readSettings(Context ctx) {
+        try {
+            return Settings.Global.getInt(ctx.getContentResolver(), KEY_RPM, -1);
+        } catch (Throwable t) {
+            return -1;
+        }
+    }
+
+    /** 备路径：传感器。仅在 Settings.Global 没有值时才更新 UI */
+    private static void tryRegisterSensor(final TextView tv) {
+        try {
+            SensorManager sm = (SensorManager) tv.getContext()
+                    .getSystemService(Context.SENSOR_SERVICE);
+            if (sm == null) {
+                return;
+            }
+            Sensor target = null;
+            List<Sensor> all = sm.getSensorList(Sensor.TYPE_ALL);
+            if (all != null) {
+                for (Sensor s : all) {
+                    if (s.getType() == TYPE_FAN_SPEED) {
+                        target = s;
+                        break;
+                    }
+                }
+            }
+            if (target == null) {
+                XposedBridge.log("[FanRpm] sensor absent");
+                return;
+            }
+
+            SensorEventListener l = new SensorEventListener() {
+                @Override
+                public void onSensorChanged(final SensorEvent e) {
+                    if (sSettingsActive || e == null || e.values == null || e.values.length < 1) {
+                        return;
+                    }
+                    final int rpm = Math.round(e.values[0]);
+                    tv.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            show(tv, rpm);
+                        }
+                    });
+                }
+
+                @Override
+                public void onAccuracyChanged(Sensor s, int a) {
+                }
+            };
+            boolean ok = sm.registerListener(l, target, 200000);
+            XposedBridge.log("[FanRpm] sensor register=" + ok);
+        } catch (Throwable t) {
+            XposedBridge.log("[FanRpm] sensor: " + t);
+        }
+    }
+
+    // ==================================================== 工具
+
+    private static boolean setInt(Object obj, String field, int value) {
+        try {
+            obj.getClass().getField(field).setInt(obj, value);
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    private static int dp(Context ctx, float v) {
+        return (int) (ctx.getResources().getDisplayMetrics().density * v + 0.5f);
+    }
+}

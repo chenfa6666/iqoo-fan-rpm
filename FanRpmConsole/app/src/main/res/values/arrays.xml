@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- LSPosed 静态作用域：模块安装后由 LSPosed 自动应用 -->
+    <string-array name="xposed_scope">
+        <item>com.vivo.vivoconsole</item>
+        <item>com.android.settings</item>
+    </string-array>
+</resources>

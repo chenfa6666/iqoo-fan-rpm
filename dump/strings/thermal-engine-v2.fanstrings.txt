@@ -1,0 +1,260 @@
+# thermal-engine-v2  size=12873848
+# hits=257
+
+pwmFan support fan
+fan_duty_monitor
+fan_dev_add
+%s: pwmFan Unable to open thml_fan_type node.
+%s: pwmFan tmp_fan_stop_exception %x, fan_stop_exception %x
+%s: pwmFan tmp_fan_start_exception %x, FAN_START_NOT_WORK_EXCEPTION
+pwmFan howling reset timer_settime error
+%s: pwmFan Unable to open /dev/fanpwm_offset node.
+%s: pwmFan tmp_fan_start_exception %x, fan_start_exception %x
+%s:pwmFan The current time is in the night
+%s:pwmFan deactivate_time_monitor
+fan_param_id_handle
+pwmFan howling recovery timer start...
+pwmFan ACTION: FAN - Setting fan to %d
+%s:pwmFan malloc failed.
+fanpwm
+%s: pwmFan buf %s prev_fan_pwm_val %d 
+%s: pwmFan Duty change %d -> %d
+fan_pwm_ramp
+%s: pwmFan fan param id handle error,ret %d
+%s: pwmFan tmp_fan_start_exception %x, FAN_START_NO_EXCEPTION
+%s: pwmFan is_exception %d, tmp_fan_scene %x, is_exception_retry %d
+%s: pwmFan Compensation limit reached (+/-5). Skipping.
+pwmFan howling timer_create error
+%s: pwmFan fan scene handle error,ret %d
+%s: pwmFan tmp_fan_mode %x, fan_mode %x
+fan_is_need_limit_handle
+%s:pwmFan activate_time_monitor
+%s: pwmFan No matching RPM target, Skip Closed Loop
+vivo_fan_closed_loop
+%s: pwmFan Check RPM: %d, Target: %d (Diff: %d, Margin: %d)
+%s:pwmFan The current time is in the night, limit speed
+%s: pwmFan unknow tmp_fan_start_exception %x 
+%s: pwmFan Wait timeout (>10s). Forcing check. State -> CHECK
+%s: pwmFan Max adjustments limit (10). Stop adjusting.
+%s: pwmFan buf %s error 
+pwmFan auto run timeout
+fan_is_user_change_handle
+%s: pwmFan fan change to ID %x (AutoRun: %d)
+pwmFan auto run timer start...
+%s: pwmFan RPM Update #%d. Elapsed: %.1f s
+%s: pwmFan Total time limit (>2min). Stop adjusting.
+/dev/fanpwm
+pwmFan timer_create error
+pem_thml_fan_type
+fan_exception_handle
+%s: pwmFan tmp_fan_start_exception %x, FAN_START_SPEED_TOO_LOW_EXCEPTION
+%s: pwmFan tmp_fan_start_exception %x, FAN_START_HOWLING_EXCEPTION
+%s: pwmFan auto_run_pwm %d
+%s: pwmFan Total duty > 100, keep original compensation %d
+%s: pwmFan tmp_fan_start_exception %x, FAN_START_SPEED_CHANGE_EXCEPTION
+%s: pwmFan fan_param_id %x,tmp_fan_param_id %x,fan_auto_stop %x,tmp_fan_auto_stop %x,is_need_fan_auto_run_set_timer %x,is_fan_auto_run_timer_start %x,limit_fan_pwm %d,tmp_limit_fan_pwm %d,timer_handle %x
+pwmFan auto run timer canel...
+%s: pwmFan Unable to open %s node.
+%s: pwmFan ret %d 
+%s: pwmFan Wait condition met (Time > 5s && Count >= 2). State -> CHECK
+%s:pwmFan %s active_req.value=%d pwm_value=%d
+%s: pwmFan tmp_fan_scene %x, fan_scene %x
+fan_monster_enhancement_ratio_handle
+%s: pwmFan First read. Sync duty to %d. Skip closed loop.
+/proc/pem/thml_fan_type
+%s: pwmFan thml_fan_type buf error,buf %s 
+%s: pwmFan tmp_fan_auto_stop %x, fan_auto_stop %x
+%s:pwmFan pwmFan The current time is not in the night
+%s:pwmFan pwmFan The current time is not in the night,unlimit speed
+vivo_fan_duty_monitor
+/dev/fanpwm_offset
+%s: pwmFan Ignored update (Filter Wait Phase).
+pwmFan howling reset timer_create error
+%s: pwmFan ID %d, paramid %d, fan_monster_enhancement_ratio %d, tmp_fan_monster_enhancement_ratio %d, old_pwm_val %d, new_pwm_val %d
+vivo_fan_parameter_config
+pwmFan TimeCheck Current time: %s, Hour: %d
+pwmFan timer_settime error
+%s: pwmFan fan_scene %x, tmp_fan_scene %x, fan_mode %x, tmp_fan_mode %x, is_need_fan_auto_run_set_timer %x, is_exception_retry %x
+%s: pwmFan fan param change failed, last_fan_param_id %d, new_fan_param_id %d, fan_auto_stop %d, tmp_fan_auto_stop %d, ret %d
+%s: pwmFan fan param change success, last_fan_param_id %d, new_fan_param_id %d, fan_auto_stop %d, tmp_fan_auto_stop %d, ret %d
+pwmFan howling timer_settime error
+%s: pwmFan New Target RPM: %d
+%s: pwmFan Closed Loop logic triggered. State -> WAITING
+%s: pwmFan Closed Loop forced stop (Duty Mismatch). State -> IDLE
+%s :pwmFan:tmp_fan_status_val: %x fan_status_val %x, tmp_fan_rpm %d, fan_rpm %d,ret:%d
+pwmFan pwm set failed to %d
+pwmFan Using previous fan pwm_val.
+fan_action
+%s: pwmFan fan exception handle error,ret %d
+pwmFan TimeCheck Outside time range
+fan_param_execute_handle
+%s: pwmFan RPM within target range.
+pwmFan fan thread: Unable to create pthread
+fan_night_fast_charge_limit_handle
+%s: pwmFan Ramping, skip closed loop
+%s: pwmFan Failed to create closed loop thread
+%s: pwmFan Adjusted Offset: %d (Base Duty: %d)
+%s: pwmFan tmp_fan_stop_exception %x, FAN_STOP_NOT_STOP_EXCEPTION
+%s: pwmFan buf %s 
+%s: pwmFan tmp_fan_monster_enhancement_ratio %d, fan_monster_enhancement_ratio %d
+%s: pwmFan howling_exception_retry_count %d < 3, need howling recovery timer
+pwmFan howling timer canel...
+pwmFan ramp init ok, current_pwm=%d, max_step=%d, interval=%dms
+pwmFan howling reset timeout, clear retry count
+%s: pwmFan unknow tmp_fan_stop_exception %x 
+fan_scene_handle
+%s: pwmFan unknow fan_param_id %x 
+pwmFan RAMP: %d -> %d (target=%d)
+pwmFan TimeCheck Within time range
+%s: pwmFan fan param change failed, last_fan_param_id %d, new_fan_param_id %d, fan_auto_stop %d, tmp_fan_auto_stop %d, thermal_data == NULL
+%s:pwmFan Can not add fan device
+pwmFan howling recovery timeout
+%s: pwmFan limit_fan_pwm %d, tmp_limit_fan_pwm %d, fan_scene %x, tmp_fan_scene %x, howling_exception_retry_count %d, is_need_howling_recovery_timer%d, is_howling_timer_running %d
+%s: pwmFan tmp_fan_stop_exception %x, FAN_STOP_NO_EXCEPTION
+pwmFan pwm set to %d
+pwmFan ramp thread create failed
+pwmFan time change, limit_fan_pwm %d,tmp_limit_fan_pwm %d
+pwmFan howling reset timer start...
+vivo_fan_closed_loop_thread
+rpm-smd-cdev
+rpm-smd-cdev
+MONITOR-FAN1
+fanpwm
+MONITOR-FAN2
+fanpwm
+MONITOR-FAN3
+fanpwm
+MONITOR-FAN4
+fanpwm
+MONITOR-FAN5
+fanpwm
+MONITOR-FAN1
+fanpwm
+MONITOR-FAN2
+fanpwm
+MONITOR-FAN3
+fanpwm
+MONITOR-FAN4
+fanpwm
+MONITOR-FAN5
+fanpwm
+MONITOR-FAN1
+fanpwm
+MONITOR-FAN2
+fanpwm
+MONITOR-FAN3
+fanpwm
+MONITOR-FAN4
+fanpwm
+MONITOR-FAN5
+fanpwm
+MONITOR-FAN1
+fanpwm
+MONITOR-FAN2
+fanpwm
+MONITOR-FAN3
+fanpwm
+MONITOR-FAN4
+fanpwm
+MONITOR-FAN5
+fanpwm
+MONITOR-FAN1
+fanpwm
+MONITOR-FAN2
+fanpwm
+MONITOR-FAN3
+fanpwm
+MONITOR-FAN4
+fanpwm
+MONITOR-FAN5
+fanpwm
+MONITOR-FAN1
+fanpwm
+MONITOR-FAN2
+fanpwm
+MONITOR-FAN3
+fanpwm
+MONITOR-FAN4
+fanpwm
+MONITOR-FAN5
+fanpwm
+MONITOR-FAN1
+fanpwm
+MONITOR-FAN2
+fanpwm
+MONITOR-FAN3
+fanpwm
+MONITOR-FAN4
+fanpwm
+MONITOR-FAN5
+fanpwm
+MONITOR-FAN1
+fanpwm
+MONITOR-FAN2
+fanpwm
+MONITOR-FAN3
+fanpwm
+MONITOR-FAN4
+fanpwm
+MONITOR-FAN5
+fanpwm
+MONITOR-FAN1
+fanpwm
+MONITOR-FAN2
+fanpwm
+MONITOR-FAN3
+fanpwm
+MONITOR-FAN4
+fanpwm
+MONITOR-FAN5
+fanpwm
+MONITOR-FAN1
+fanpwm
+MONITOR-FAN2
+fanpwm
+MONITOR-FAN3
+fanpwm
+MONITOR-FAN4
+fanpwm
+MONITOR-FAN5
+fanpwm
+MONITOR-FAN1
+fanpwm
+MONITOR-FAN2
+fanpwm
+MONITOR-FAN3
+fanpwm
+MONITOR-FAN4
+fanpwm
+MONITOR-FAN5
+fanpwm
+MONITOR-FAN1
+fanpwm
+MONITOR-FAN2
+fanpwm
+MONITOR-FAN3
+fanpwm
+MONITOR-FAN4
+fanpwm
+MONITOR-FAN5
+fanpwm
+MONITOR-FAN1
+fanpwm
+MONITOR-FAN2
+fanpwm
+MONITOR-FAN3
+fanpwm
+MONITOR-FAN4
+fanpwm
+MONITOR-FAN5
+fanpwm
+MONITOR-FAN1
+fanpwm
+MONITOR-FAN2
+fanpwm
+MONITOR-FAN3
+fanpwm
+MONITOR-FAN4
+fanpwm
+MONITOR-FAN5
+fanpwm

@@ -1,0 +1,3544 @@
+/system/bin/linker64
+Android
+__libc_init
+__cfi_check
+getopt_long
+__android_log_print
+dlopen
+dlerror
+dlsym
+__cfi_slowpath
+setpriority
+getpid
+prctl
+property_get
+pause
+__open_2
+optarg
+optind
+pthread_mutex_lock
+strncmp
+pthread_cond_broadcast
+pthread_mutex_unlock
+malloc
+strcmp
+pthread_create
+__strncpy_chk2
+__strlen_chk
+strncasecmp
+pthread_cond_wait
+__strlcpy_chk
+vsnprintf
+strlen
+strtok_r
+qsort
+fopen
+__errno
+ferror
+fclose
+close
+sysconf
+chdir
+opendir
+readdir
+strstr
+closedir
+timerfd_create
+epoll_ctl
+__vsnprintf_chk
+fgets
+socket
+strerror
+recvfrom
+sscanf
+getcwd
+__write_chk
+epoll_create
+epoll_wait
+pthread_join
+nl_socket_free
+nl_socket_alloc
+genl_connect
+pthread_mutex_init
+nlmsg_alloc
+genl_ctrl_resolve
+genlmsg_put
+nla_put_string
+nlmsg_free
+nl_socket_add_membership
+nl_send_auto
+nl_socket_disable_seq_check
+nl_socket_modify_cb
+nl_recvmsgs_default
+nlmsg_data
+nlmsg_hdr
+nla_parse
+genlmsg_attrdata
+genlmsg_attrlen
+nla_data
+nla_len
+nla_ok
+nla_get_u32
+nla_next
+genlmsg_hdr
+genlmsg_parse
+printf
+ungetc
+strtoul
+__strlcat_chk
+putchar
+calloc
+strlcpy
+fnmatch
+scandir
+alphasort
+pthread_cond_init
+lseek
+pread
+pthread_cond_destroy
+pthread_mutex_destroy
+usleep
+strtol
+clock_gettime
+pthread_cond_timedwait
+qmi_client_release
+qmi_client_send_msg_sync
+qmi_client_notifier_init
+qmi_client_get_service_instance
+qmi_cci_os_signal_wait
+qmi_client_init
+qmi_client_register_error_cb
+qmi_client_message_decode
+common_qmi_idl_type_table_object_v01
+localtime
+strftime
+system
+android_reboot
+access
+realloc
+__read_chk
+strchr
+sem_init
+sem_post
+timerfd_settime
+sem_wait
+android_get_control_socket
+unlink
+chmod
+listen
+__FD_SET_chk
+select
+__FD_ISSET_chk
+accept
+ioctl
+__FD_CLR_chk
+strnlen
+sendto
+setsockopt
+genl_register_family
+genl_ops_resolve
+genl_handle_msg
+nl_send_auto_complete
+nl_cb_set
+nl_recvmsgs
+nla_put_u32
+nla_type
+nla_strlcpy
+nl_cb_put
+nl_cb_alloc
+nl_cb_err
+dlclose
+strtok
+mkdir
+strdup
+fputs
+fseek
+ftell
+sleep
+perror
+strcspn
+fprintf
+pthread_detach
+pthread_self
+__memmove_chk
+__strchr_chk
+__strncpy_chk
+strrchr
+__strcpy_chk
+fread
+__vsprintf_chk
+fwrite
+fputc
+strncpy
+stdin
+pthread_cond_signal
+timer_create
+gettimeofday
+timer_settime
+difftime
+write
+android_set_abort_message
+abort
+getauxval
+__system_property_get
+memcpy
+__stack_chk_fail
+memset
+liblog.so
+LIBLOG
+libc.so
+LIBC_N
+libdl.so
+LIBC_OMR1
+libcutils.so
+libqmi_common_so.so
+libqmi_cci.so
+libnl.so
+libc++.so
+libm.so
+RB)K)%
+ubsan: out-of-bo
+unds by 0x
+%s: validate_disabled_config error
+false
+Invalid thresholds request from client
+Liquid
+epoll callback read error:%d
+Found field '%s'
+Algo Type 'tb'
+p_const %f
+i_const %f
+d_const %f
+freq_scale %f
+algo_type monitor
+%s: %s
+enable_threshold
+add_tgt_sensors_set
+bpa_capacity
+mcg_fr2_cc
+sub1_mcg_fr2_cc
+sub1_scg_fr1_cc
+bw_sensors_shutdown
+display_bw
+aoss-2
+%s: Fail to allocate memory for sensor
+Invalid input
+%s: QMI TS sensor:%s is not supported
+devices_manager_set_lvl
+/sys/class/devfreq/
+hotplug_6
+%s:%s:%d
+%s: Unable to change path to %s, err:%d
+clr_temp
+%s: Set Point %dmC, Set Point Clr %dmC, Override %dmC
+%s: SS Id %s Transition State %d
+%s: SS mode %d
+Error in validating clients
+%s: MAXFREQ %dkHz
+%s: Failed to register trip notification
+thermal_zone
+%s: found %d tzone(s)
+bpa_sensor_setup
+Get thresholds list
+hysteresis: 
+thermal_%d.conf
+vivo_thermal_parameter_config
+VivoThermal init monster plus mode ++ 
+VivoThermal init blur mode ++ 
+override threshold: Unable to create pthread
+init_thermal_interface
+pwmFan support fan
+fan_duty_monitor
+%s: monitor setting info is NULL
+thermal_monitor_config_set
+%s,%d: k = %d, tm_freq_dev.freq_dev_num %d
+Error initializing thermal monitor
+j=%d i=%d TM Id %s Sensor %s: Action %s value %d
+%s: TM Id %s Sensor %s threshold_type %d, level %d
+%s: sensor name read error for tz:%s
+%s: Uknown algo type
+sampling
+i_samples
+action:%s
+monitor
+Algo Type 'monitor'
+Not enough trip_sensor_logic field content
+weight_denominator %d
+descending
+sensors_manager_reg_clnt
+%s:%s:%d mC
+camera_bw
+cpu-1-6
+cpu-1-9
+aoss-1
+cpu-1-0-1
+qmi_ts_shutdown
+%s %s, sensor %s, Get Immediate
+Success
+%s: QMI send_msg_sync failed with error %d
+%s: Unhandled dev_type %d
+dmesg > /data/syslog/bbklog/power_log/dmesg_shutdown_%s.log
+/sys/devices/system/cpu/cpu%d/cpufreq/scaling_cur_freq
+ACTION: CPU - Setting CPU[%d] to %d
+Unable to read GPU frequency
+get_num_gpus() failed, default to MAX_GPUs %d
+%s:Camera:%d
+kgsl-3d%d
+/sys/devices/system/cpu/cpu%d/topology/physical_package_id
+%s: Error adding CPU%d Device
+%s: Error adding adding client for %s
+fan_dev_add
+Unable to set %s cdev state to %d
+parse_cooling_devices
+limits_partition_init
+%s: Error opening lmh_cdsp sysfs
+step_wise
+sensor_threshold_hit
+%s: PID Id %s, Read %s %dmC
+Thermal-Server: Recv socket: bind error - %s
+Thermal-Server: No clients are connected for %s
+model_name
+Call %s fail,ret = %d
+vivo_server_thermal_param_listen_thread
+screen off mode
+test app shutting down ......
+%s: pwmFan Unable to open thml_fan_type node.
+%s: pwmFan tmp_fan_stop_exception %x, fan_stop_exception %x
+%s: pwmFan tmp_fan_start_exception %x, FAN_START_NOT_WORK_EXCEPTION
+pwmFan howling reset timer_settime error
+%s: pwmFan Unable to open /dev/fanpwm_offset node.
+debug
+Using config file '%s'
+validate_config_thresholds
+%s: No room for device %s
+Invalid thresholds_clr request from client
+Loading configuration file %s
+sensor_list
+utilize_thresholds
+Created section '%s'
+sampling %d %d %d %d
+sensor %s
+ab_threshold
+TSENS threshold low failed to set %d
+%s: Invalid sensor.
+thermal_sensor_trip_violation
+sub1-modem-cfg
+nsphmx-0
+sdr0_pa
+%s: %s read trip sensor %s %dmC
+qmi_ts_get_temperature
+%s: Invalid argument.
+%s: Malloc list_resp failure
+devices_manager_add_dev
+Maximum CPU[%d] frequency %ld KHz
+%s: registered for %s device.
+%s: Device:%s available. max:%d
+%s: Max PID instances reached.
+vivo_thermal_temperature_poll
+%s: pwmFan tmp_fan_start_exception %x, fan_start_exception %x
+%s:pwmFan The current time is in the night
+%s:pwmFan deactivate_time_monitor
+fan_param_id_handle
+pwmFan howling recovery timer start...
+  --config-file/-c <file>        config file
+handle_disable_config_adjust
+sensor_threshold_clear
+validate_client_thresholds
+%s: Read error %d.
+SVLTE_FFA
+SLVTE_SURF
+time_constant
+trip_sensor
+trip_sensor_logic
+disable_shutdown_algo
+Failed to alloc v weight_list
+init_weight_list
+p_const %f
+i_const %f
+d_const %f
+use_timeout %d (nonzero true)
+use_timeout %d (nonzero true)
+ab_threshold_clr
+/sys/devices/virtual/thermal/thermal_zone%d/trip_point_%d_temp
+sensors_init
+%s: Add sensor:%s to sensor list
+cpu-1-5
+wlc-therm
+gpuss-2
+cpu-2-2-0
+pm8550b_lite_tz
+pm8550ve_tz
+get_virtual_sensors_setting
+%s thermal sensor service available.
+devices_manager_init
+Failed to hotplug CPU[%d]
+pwmFan ACTION: FAN - Setting fan to %d
+%s:back path %s,get num_freqs %d
+/dev/thermal/cpu%d/cpufreq/scaling_boost_frequencies
+gpu_action
+%s:pwmFan malloc failed.
+fanpwm
+%s: pwmFan buf %s prev_fan_pwm_val %d 
+qmi_clnt_error_cb
+polling_delay
+lower_limit
+%s: remove_newline error %s empty or truncated
+%s: malloc error
+%s: %s: %s=%s
+%s: SS Id %s Read %s %dmC, Err %dmC, SampleCnt %d
+increase_mitigation_lvl
+Number of configs recieved %d
+strdup failed
+: mode 
+ '%s' 
+cpu = [
+ thermal_config.conf
+%s: pwmFan Duty change %d -> %d
+TM Id %s Sensor %s Reading %d
+Invalid sampling request from client %d
+thermal_monitor_init_data
+Failed to alloc fields
+device_perf_floor
+Failed to alloc v sensor_list
+sampling %d
+sensor %s
+device %s
+freq_scale_factor %f
+y_intercept %d
+#algo_type bwlm
+tsens_sensors_shutdown
+sysfs[%s] read error:%d
+cpu-1-10
+pm8550b_tz
+vs_shutdown
+logcat -d > /data/syslog/bbklog/power_log/logcat_shutdown_%s.log
+Number of GPU cores %d
+hotplug_%d
+/sys/module/msm_isense_cdsp/data
+%s: Error writing to file %s
+%s: MAXFREQ %dkHz, MINFREQ %dkHz, TC %d
+frequency
+pid_thresh_notify
+pid_settimer
+/dev/socket/thermal-send-rule
+thermal_server_register_client_req_handler
+Thermal-Server: thermal client unregister callback error
+Thermal-Server: total num of config queried %d
+%s/%s
+socket creation success
+Get thermal zone trip points
+/dev/stats
+VivoThermal init ccc mode ++ 
+VivoThermal init cold launch mode ++ 
+%s: quiet_therm: %d, tz_shell: %d, tz_game_shell: %d
+fan_pwm_ramp
+%s: pwmFan fan param id handle error,ret %d
+%s: pwmFan tmp_fan_start_exception %x, FAN_START_NO_EXCEPTION
+%s: pwmFan is_exception %d, tmp_fan_scene %x, is_exception_retry %d
+%s: pwmFan Compensation limit reached (+/-5). Skipping.
+sensor_thresh_notify
+%s: TM mode %d
+search_sysfs_dir_name
+%s: Netlink Event ID:%d
+dev_units_per_calc
+temp_range %d %d %d
+max_temp %d
+offset %d
+#Conf file: %s
+%s: Error opening %s
+sensors_manager_read
+%s: %s clear request.
+bpa_status
+thermal_sensor_interrupt_wait
+--x-- %s: %s
+threshold add is failed for zone:%s, thresh_hi:%d
+_score
+aoss-0
+%s: Time out after %d.%03d(sec)
+MODEM
+ACTION: CAMERA - Setting CAMERA mitigation to %d
+%s: Init generic TMDs failed %d
+Invalid cur state for %s %d
+%s: Error opening from %s: errno %d
+Thermal-Server: %s: Invalid client
+power_supply
+  threshold: 
+fopen error
+top game mode
+camera portrait livephoto mode
+pwmFan howling timer_create error
+%s: pwmFan fan scene handle error,ret %d
+ro.arch
+Output conf file to stdout and quit
+/vendor/etc/thermal-engine.conf
+sensor_monitor
+handle_thresh_sig
+Clearing all alarms
+sort_int_arr
+%s, epoll_ctl failed
+%s: truncation error
+print_setting
+p_const
+down_loop_gain
+Failed to alloc struct setting_info
+set_point %d
+set_point_clr %d
+sampling %d
+tsens_sensor_get_temperature
+%s: Init
+%s: %s Wait done.
+init_thermal_sensors
+nspss-1
+cpu-0-3
+cpu-1-2
+video
+pm8350c_tz
+%s: read[%d] %s %d mC
+Invalid thresh level. High %d, Low %d
+%s: unknown sensor %s
+%s: Device:%s added
+/sys/class/kgsl/kgsl-3d%d/max_gpuclk
+Invalid %s max state
+ACTION: CAMCORDER - Setting CAMCORDER mitigation to %d
+/sys/class/powercap/qpt/enabled
+Unable to change directory to %s
+tmd_add_cpufreq_dev_data
+cpu_action
+hotplug_4
+pause-cpu%d
+%13c%i
+%s: Error writing to mode sysfs, unable to enable, Thermal_Zone_%d
+sensor_read_pre_req
+%s: PID Id %s, Clip Calc freq %dkHz
+%s: %s: %s=%s %s=%d
+thml_server
+Thermal zone %s skipped
+bpa_power
+List thermal zones
+thermal mode %d updating
+/sys/class/thermal
+[policy_id = %d]
+/proc/pem/thml_type
+%s: temp: %d, Not respond cold launch
+%s: VivoThermal change mode :%s failed  --thermal_config: %d, thermal_data == NULL
+%s: sensor is NULL
+thermal_temperature_poll_pthread unable to create
+%s: pwmFan tmp_fan_mode %x, fan_mode %x
+fan_is_need_limit_handle
+%s:pwmFan activate_time_monitor
+deactivate_time_monitor
+time_range_night_monitor_thread
+%s: pwmFan No matching RPM target, Skip Closed Loop
+vivo_fan_closed_loop
+%s: pwmFan Check RPM: %d, Target: %d (Diff: %d, Margin: %d)
+Queried configs are
+Failed to get device list length
+%s,%d: name %s can't found,k = %d, tm_freq_dev.freq_dev_num %d
+%s,%d: TM Id %s Sensor %s Temp %d, sensor->lvl_alarm[%d] %d
+/sys/devices/system/soc/soc0/hw_platform
+get_num_cpus
+%s: timerfd_create failed
+Error getting platform_id %d
+add_settings
+device_max_limit
+up_loop_gain
+weights
+Debug output disabled from config
+Algo Type 'virtual'
+# %s : %s
+Tcam%s
+bw_sensor_interrupt_wait
+cpu-1-1
+mdmss-0
+skin-msm-therm
+pm7325_tz
+pm8550vs_e_tz
+nsphmx-2
+%s: Virtual sensor not initialized.
+No valid trip sensor listed
+%s: state allocate failed
+%s: Sensor clnt create fail %s
+handle_trip_sens_thresh_sig
+devices_manager_reg_clnt
+/sys/devices/system/cpu/cpu%d/cpufreq/cpuinfo_max_freq
+GPU[%d] frequency limited to %d
+%s: Cluster info node not found %s, idx %d
+%s: back path %s, get Cluster %s
+tmd_init_gpu_devs
+Incorrect value %d value for cooling dev: %s with id:%d
+%s: Error creating limits partition thread
+%s: Data Written into Partition
+ss_algo_init
+%s: Wait for EV
+Already at device mitigation min limit
+handle_config_set_sig
+%s: Error cannot create timer.
+%s Accumulated Duration = %lld
+  desc: %s
+thermal mode %d: Version updated from %d to %d
+thermal_ptr_cold_launch null
+cluster%d
+/dev/thermal/thermal_data_summary.conf
+%s:pwmFan The current time is in the night, limit speed
+%s: pwmFan unknow tmp_fan_start_exception %x 
+%s: pwmFan Wait timeout (>10s). Forcing check. State -> CHECK
+%s: pwmFan Max adjustments limit (10). Stop adjusting.
+trace
+  --soc_id/-s <target>           target soc_id
+%s,%d: device %s, tm_freq_dev_start_with_arr %s
+%s: TM Id %s Sensor %s num_thresholds %d
+%s,%d: desc %s ,level %d Temp %d,descending_thresh %d,lvl_clr %d, override_mode %d
+override_notify
+timer_register_event
+freq_scale_factor
+virtual
+override %d
+set_point %d
+set_point_clr %d
+time_constant %d
+Sensor
+generic_shutdown
+parse_thermal_zones
+scg_fr2_cc
+Setting up thresholds hi:%d for zone:%d
+cpu-1-0-0
+cpu-l
+add_virtual_sensor
+qmi_ts_clnt_error_cb
+Using previous GPU[%d] frequency.
+%s: pwmFan buf %s error 
+qmi_device_release
+limits_write
+Thermal Zones
+algo_monitor
+%s: Thresh EVT
+%s: %s active set point %d, original set point %d mode %d
+pid_algo_init
+%s: Failed to alloc sample error data
+%s: PID Id %s, Update recieved %s %d
+socket creation error%d
+uevent read failed %d
+algo_type
+mkdir_recursive failed
+desc %s, lvl_trig to %d
+poll 
+opendir failed
+***Enter algo type of configs which you interested.
+Supported algos are: 'ss', 'pid', 'monitor' and 'all'
+please enter one of the above***
+pwmFan auto run timeout
+%Y-%m-%d %H:%M:%S %Z
+fan_is_user_change_handle
+%s: pwmFan fan change to ID %x (AutoRun: %d)
+pwmFan auto run timer start...
+%s: pwmFan RPM Update #%d. Elapsed: %.1f s
+%s: pwmFan Total time limit (>2min). Stop adjusting.
+exynos9810
+%s: Import %s
+%s,%d: name %s, tm_freq_dev_start_with_arr_len %d
+TM Id '%s' Sensor '%s' - alarm cleared %d at %d.%d degC
+report
+%s: value truncation
+Unable to change to %s. err:%d
+auto_penalty
+ab_thresholds
+shutdown
+device_min_limit %d
+set_point %d
+set_point_clr %d
+time_constant %d
+tracks_low
+/sys/devices/virtual/thermal/thermal_zone%d/trip_point_%d_type
+validate_clnt
+Tdisp%s
+mcg_fr1_cc
+_uc_id
+%s: calloc failed for sensors_loc
+cpu-0-1-0
+virtual_sensors_init
+fps_get_temperature
+%s: invalid sensor name %s
+modem_ts_temp_request
+%s: with %d called for clnt %s
+%s: DEV %s
+device_clnt_cancel_request
+%s:CPU[%d]:%d Khz
+target_fps
+/dev/fanpwm
+%s:boost_path %s, Invalid or no boost freqs
+%s: Error Reading lmh_cdsp sysfs
+%*s%d
+%s: Error reading from %s: errno %d
+/sys/class/thermal/thermal_zone%d/cdev%d/type
+%s: Max SS instances reached.
+%s: Entry Disabled %s.
+%s: Error getting time.
+cpu_frequency_pre_req
+%s: Adjusted config: %s disable %d, sampling %d, active set point %d, active set point_clr %d
+ss_init_data
+%s: Sensor %s, K_P %.1f, K_I %.1f, K_D %.1f
+%s: Invalid input data: < 0
+desc = %s
+%s: VivoThermal Unable to open /proc/pem/thml_type node.
+VivoThermal init screen off mode ++ 
+kol launch mode
+server_thermal_param_listen_pthread Unable to create
+thermal_client_config_set
+pwmFan timer_create error
+pem_thml_fan_type
+tracing enabled
+No target config file, falling back to '%s'
+vold.decrypt
+report_rule
+%s: Invalid thresholds request
+timer_thread_start
+Failed to get tmd list length
+-x- %s sensor %s
+TSENS threshold high failed to set %d
+%s: Invalid sensor %s.
+%s: add sensor %s
+%s: %s Sensor wait.
+%s: Error adding %s
+%s: Opening %s
+%s: Invalid sensor pointer
+%s: No virtual sensors added for this platform
+nspss-2
+%s: Error adding virtual sensors set
+%s: Failed to allocate memory for v_tmp
+%s:  %s
+qmi_register
+Could not read %s max state
+Unable to set target_fps mitigation to %d
+/dev/thermal/cpu%d/topology/cluster_id
+/dev/thermal/cpu%d/topology/physical_package_id
+init_generic_devs
+limits_write_data_to_partition
+[THERMAL_ZONE_%d]
+Already at device mitigation min perf limit
+Invalid set_point request %d
+Thermal-Server: Unable to create socket server for thermal clients
+Thermal-Server: removing client on fd %d
+thermal_config_update_recv
+bpa_interrupt_wait
+bpa_sensor_shutdown
+%s: %s
+/data/vendor/thermal/thermal_%d.conf
+thermal_client_config_cleanup
+fan_exception_handle
+%s: pwmFan tmp_fan_start_exception %x, FAN_START_SPEED_TOO_LOW_EXCEPTION
+%s: pwmFan tmp_fan_start_exception %x, FAN_START_HOWLING_EXCEPTION
+%s: pwmFan auto_run_pwm %d
+%s: pwmFan Total duty > 100, keep original compensation %d
+  -q                      queried configs
+  --trace/-t                     enable ftrace tracing
+%s,%d: name %s
+cdsp_sw
+TM Id '%s' Sensor '%s' - alarm  raised %d at %d.%d degC
+sensor_update_thresholds
+%s: unexpected idx %zd
+clear_all_alarms
+No matching config instance is configured %s
+Fluid
+%s: Error cannot create timer callback thread, errno = %d
+actions
+global
+sampling %d %d %d %d
+sensor %s
+%s: Error in determining trip type for tsens:%d
+%s:%s:%d mA
+%s: %s Reading %d .
+/sys/devices/virtual/thermal/%s/policy
+bpa_power_avg
+thermal_sensor_get_temperature
+%s: calloc failed for bw_clnt
+camera_bw_%d
+cpu-1-7
+pm8010i_tz
+cpu-1-2-2
+%s %s, sensor %s, High valid: %s, High %d Low valid: %s, Low %d
+verify_ts_sensor
+%s: Invalid dev.
+shutdown_action
+/dev/thermal/cpu%d/cpufreq/cpuinfo_max_freq
+/sys/class/thermal/cooling_device%d/max_state
+/sys/class/kgsl/kgsl-3d%d/gpuclk
+%s:Camcorder:%d
+%s: %s lvl_info[%d]=%d
+%s: Init CPU TMD failed %d
+devices_init
+tmd_add_cooling_device
+%s thermal mitigation not available.
+THERMAL_ZONE_%d
+%s: Override EVT
+%s: SS Id %s, E0 %dmC, E1 %dmC
+Thermal-Server: %s: Invalid client name %s
+desc %s, set_point to %d
+monster plus mode
+soc_id
+vivo_thermal Couldn't get start_vivo_thermal function handle
+%s: TM Id %s Sensor %s Temp %d
+Unexpected fields flag for config request %s
+thermal_zone%d
+Invalid args.
+Unable to open config file '%s'
+Algo Type 'pid'
+tsens_sensors_setup
+Setting up TSENS thresholds low: %d
+TSENS threshold at %d enabled: %d
+%s: %s Wait start. %dms
+%s: Error adding MODEM QFE TS
+add_tgt_gen_sensors
+thermal_sensor_update_thresholds
+%s: calloc failed for sensors_loc[i].name
+nspss-0
+pm7250b_tz
+pm8550vs_d_tz
+%s: Logic allocate failed
+add_virtual_sensors_set
+/sys/class/drm/card0-sde-crtc-0/measured_fps
+qmi: ts_get_service_object failed.
+%s thermal sensor service not available.
+%s,%d: shutdown_reason %s
+/sys/class/thermal/cooling_device%d/cur_state
+gpufreq_request() Invalid GPU ID %d
+qcom,kgsl-3d0
+/dev/thermal/cpu%d/cpufreq/scaling_available_frequencies
+hotplug_1
+hotplug_2
+%s: with error %d called for clnt %s
+THERMAL_ZONE_%d ERROR
+/sys/class/thermal/thermal_zone%d/passive_delay
+/sys/class/thermal/thermal_zone%d/trip_point_%d_temp
+%s: No SS's configured.
+handle_timer_sig
+Already at device mitigation max limit
+%s: SS Id %s, Device %s, Req. %d%s, Applied  %d%s, TC delay %d
+%s: PID mode %d
+Thermal-Server: Unable to send event to fd %d
+Rejecting event listener on fd %d
+Thermal-Server: %s: Unexpected data from client
+Thermal-Server: Invalid No. of config set request%d
+%s: Calloc error
+get_bat_bpa
+thermal_parameter_config_print
+desc %s, lvl_clr to %d
+ type 
+ tz_game 
+ thermal_zone 
+/proc/pem/thml_key_type
+performance mode
+VivoThermal init antutu mode ++ 
+VivoThermal init camera battery low mode ++ 
+%s: VivoThermal change mode :%s success  --thermal_config: %d, version %d
+Open Dev Subsystem stats Error! 
+%s: pwmFan tmp_fan_start_exception %x, FAN_START_SPEED_CHANGE_EXCEPTION
+%s: pwmFan fan_param_id %x,tmp_fan_param_id %x,fan_auto_stop %x,tmp_fan_auto_stop %x,is_need_fan_auto_run_set_timer %x,is_fan_auto_run_timer_start %x,limit_fan_pwm %d,tmp_limit_fan_pwm %d,timer_handle %x
+pwmFan auto run timer canel...
+%s: pwmFan Unable to open %s node.
+%s: pwmFan ret %d 
+%s: pwmFan Wait condition met (Time > 5s && Count >= 2). State -> CHECK
+  --output-conf/-o               dump config file of active settings
+Unable to open %s
+Event socket connect failed:%d
+Failed to get sensor list
+y_intercept
+ib_thresholds
+up_loop_gain %f
+down_loop_gain %f
+temp_scale_factor %f
+gpuss-6
+pm8550ve_f_tz
+sys-therm-2
+devices_manager_dereg_clnt
+Invalid shutdown delay value %d
+/sys/devices/system/cpu/cpu%d/online
+Reading CPU %d activity, online: %d
+Number of cpus :%d
+CAMCORDER mitigation already at level %d
+cpu%d
+qmi_add_cooling_device
+/sys/class/thermal/thermal_zone%d/trip_point_%d_hyst
+zone %d disabled
+settimer
+thermal-send-client
+/dev/socket/thermal-recv-client
+thermal_recv_data_from_client
+Thermal-Server: %s: Invalid number of configs
+server_thermal_param [thermal_mode: %d], version: %d
+freq: 
+desc %s, set_point_clr to %d
+thermal_mode %d 
+VivoThermal init performance mode ++ 
+%s: cfg_desc: %s, sensor: %s, lvl_trig: %d, lvl_clr: %d, info: %d
+Unknown action %s
+handle_update_dev_state
+%s: Bad arg.
+%s: ERROR Unknown device ID %d
+quadratic_reward
+Parsing section %s
+Algo Type 'ss'
+up_loop_gain %f
+down_loop_gain %f
+unified_rail %d (nonzero true)
+#algo_type pid
+trip_point_%d_type
+No thermal zone device found in the kernel for sensor %s
+Unable to open %s to receive notifications.
+Error in uevent poll.
+%s: Invalid clnt.
+sensors_manager_add_sensor
+%s: %s Active(%d), Hi(%d) %d, Lo(%d) %d, desc(%d) Interval(%d) %d
+sensor_wait
+%s: sensor_cnt:%d
+%s: Unable to open %s
+bpa_power_now
+camera-1
+cpu-2-1-1
+cpu-0-0-0
+nsphvx-1
+vs_get_temperature
+%s: Allocate failed
+qmi_ts_interrupt_wait
+Error invalid temperature field.
+devices_manager_set_direct_action
+Unable to read online val for cpu %d
+ACTION: target_fps - Setting target_fps mitigation to %d
+%s:target_fps:%d
+/sys/class/kgsl
+hotplug_0
+cpu-isolate%d
+%s:pwmFan %s active_req.value=%d pwm_value=%d
+Unable to change path to %s,err:%d
+Incorrect value %d value for cooling dev:%s
+QMI cdev:%s level:%d send error:%d
+/sys/class/thermal/thermal_zone%d/polling_delay
+config_parameter_set_notify
+%s: Invalid Argument
+%s: %s: %s=%s %s=%d mC
+%s: timerfd_settime failed
+Thermal-Server: No client connected to socket
+trip_point
+socket bind failed %d
+%s Last Exited At = %lld
+antutu mode
+camera battery low mode
+VivoThermal init kol launch mode ++ 
+thermal_client_config_query
+No configs for algo type 
+%s: pwmFan tmp_fan_scene %x, fan_scene %x
+fan_monster_enhancement_ratio_handle
+%s: pwmFan First read. Sync duty to %d. Skip closed loop.
+sensors_setup
+%s: Error adding device %s
+sensor_threshold_trigger
+%s: Error retrieving number of cores
+cooling_device
+auto_reward
+utilize_thresholds_clr
+device_max_limit %d
+trip_always_monitor
+Setting up TSENS thresholds high: %d
+%s: calloc failed
+cpu-1-3
+cpu-0-2
+pm8450_tz
+pm8550vs_c_tz
+cpu-1-1-1
+sys-therm-8
+Invalid logic:%d
+fps_setup
+No matching QMI sensor. inp sensor name:%s
+back path %s,Maximum CPU[%d] frequency %ld KHz
+gpufreq_current_op
+%s:qpt_enable:%d
+available_frequencies
+%s: Init GPU TMD failed %d
+hotplug_7
+thermal-devfreq-0
+set_temp
+/sys/class/thermal/thermal_zone%d/cdev%d_upper_limit
+%s: Improper dev_type %d
+Still higher than dev_mtgn_min_limit, continue to limit
+Thermal-Server: Unable to create pthread to listen thermal clients fd
+Thermal-Server: %s is not in supported thermal client list
+version
+version = %d
+tz_game_shell
+/proc/pem/thml_fan_type
+%s: pwmFan thml_fan_type buf error,buf %s 
+%s: pwmFan tmp_fan_auto_stop %x, fan_auto_stop %x
+%s:pwmFan pwmFan The current time is not in the night
+%s:pwmFan pwmFan The current time is not in the night,unlimit speed
+vivo_fan_duty_monitor
+/dev/fanpwm_offset
+%s: pwmFan Ignored update (Filter Wait Phase).
+start_vivo_thermal
+%s: unexpected NULL
+Opening %s
+timer_init
+thresholds
+temp_scale_factor
+Debug output enabled from config
+algo_type
+%s: cnt:%d sz:%d len:%d
+sensors_manager_change_clnt
+bw_sensors_setup
+devices_manager_get_lvl_list
+%s: dev_op invalid.
+Unable to disable QPT during init
+Could not read cur state for %s with cdev id:%d
+passive_delay
+get_trip_temps
+handle_override_sig
+%s: SS Id %s, Read %s %dmC
+Still higher than min_limit, config to dev_mtgn_min_limit
+pid_init_data
+BW clnt:%s is already connected with fd:%d, disconnecting this one
+add_tz_shutdown_monitor
+Get thermal zone temperature
+%s Last Entered At = %lld
+  mode: %d
+thermal mode %d update finish
+update_from_file %s
+pwmFan howling reset timer_create error
+%s: pwmFan ID %d, paramid %d, fan_monster_enhancement_ratio %d, tmp_fan_monster_enhancement_ratio %d, old_pwm_val %d, new_pwm_val %d
+config-file
+Too many arguments
+vivo_thermal unable to open %s: %s
+  --dump-bcl/-i                  BCL ibat/imax file
+%s: Invalid thresholds and thrsholds_clr rquest
+config_query
+writing:%s in fd:%d bytes:%zu
+/sys/devices/virtual/thermal
+Ignoring unknown field '%s'
+Algo Type 'eq'
+Using configured default sampling period %d ms for section[%s] sensor[%s]
+override %d
+algo_type ss
+#algo_type tb
+/sys/class/thermal/thermal_zone%d/type
+display
+scg_fr1_cc
+gpuss-1
+cpu-1-2-1
+nsphmx-1
+qmi_ts_ind_cb
+devices_manager_get_list
+devices_manager_set_op_value
+Failed to set desired CPU[%d] frequency limit to %d
+Unable to set CAMCORDER mitigation to %d
+/sys/devices/system/cpu/cpu%d/cpufreq/scaling_available_frequencies
+%s: calloc failed for client dev info
+%s: Error writing limits-cdsp Partition
+/sys/class/thermal/thermal_zone%d/mode
+re-enabled zone %d
+%s: Can not grab dev info %s
+%s: Desc %s
+do_listen_client_fd
+thermal zone read failure for %s
+ '%s'
+/proc/pem/thml_para
+camera mode
+VivoThermal init camera launch mode ++ 
+vivo_fan_parameter_config
+pwmFan TimeCheck Current time: %s, Hour: %d
+pwmFan timer_settime error
+/sys/kernel/debug/tracing/trace_marker
+Running in minimum mode
+  --help/-h                      this help screen
+Failed to setup at least one sensor for monitoring
+%s: Can't create client for %s.
+read_int_list_from_file
+Unable to change to %s
+Multicast group not available
+set_point
+set_point_clr
+ab_thresholds_clr
+#algo_type virtual
+sensors_manager_get_list
+camera
+threshold delete is failed for zone:%s, thresh_low:%d
+search_and_notify
+cpuss-1
+pmr735b_tz
+gpuss-4
+/sys/devices/system/cpu/cpu%d/cpufreq/scaling_min_freq
+/sys/devices/system/cpu/cpu%d/cpufreq/scaling_max_freq
+get_num_cpus() failed, default to MAX_CPUs %d
+BUG: num_cpus > MAX_CPUS
+Number of gpus :%d
+%s: failed to add %s device.
+ACTION: %s - Setting %s Level to %d
+fetch_used_cooling_devices
+qmi: tmd_get_service_object failed.
+verify_tmd_device
+%*s%s
+%s: cdev associated trip point does not exist: %s
+%s: Error cannot settime.
+cpu_frequency_post_req
+decrease_mitigation_lvl
+%s: PID Id %s, dev_mtgn_max_limit %dkHz, dev_mtgn_min_limit %dkHz
+Thermal-Server: Adding thermal log/rule listener on fd %d
+Thermal-Server: Thermal received msg from  %s
+trip_point_%d_temp
+vivo_server_thermal_param_listen_thread updating thermal param
+%s/%s/%s
+%s: pwmFan fan_scene %x, tmp_fan_scene %x, fan_mode %x, tmp_fan_mode %x, is_need_fan_auto_run_set_timer %x, is_exception_retry %x
+norestorebrightness
+ThermalEngine
+  --norestorebrightness/-r       disable restore brightness functionality
+/sys/devices/system/soc/soc0/id
+Socket fd %d added to index %d
+%s%s/
+%s: Failed to alloc event data
+nlctrl
+max_temp
+shutdown algo is disabled
+Using default sampling period %d ms for section[%s] sensor[%s]
+i_samples %d
+dev_units_per_calc %d
+device_max_limit %d
+tsens_sensor_update_thresholds
+TSENS threshold at %d failed to %d
+%s: Alloc. failed for %s.
+%s: malloc failed.
+%s: sensor name is NULL
+alarm
+add_tgt_tsens_sensors
+threshold delete is failed for zone:%s,_high:%d
+pm8350_tz
+pmr735a_tz
+nspss-3
+gpuss-7
+cpu-2-0-0
+%s: %s, Update received trip sensor %s %d
+%s: Invalid dev %s.
+%s:GPU[%d]:%d Hz
+%s: Invalid GPU ID %d
+thermal-cpufreq-%d
+hotplug_3
+cooling_device_get_cur_request
+FUSION
+%s: calloc error for zone config
+%s: Invalid number value %s
+config_query_notify
+sensor_read_post_req
+%s: PID Id %s Read %s %dmC, Err %dmC, ErrSum %dmC, SampleCnt %d
+%s: PID Ca_freq: %dkHz, Prev freq: %dkHz, Ts : %f
+%s: ERROR Uknown device
+/dev/socket/thermal-send-client
+Thermal-Server: socket is not created, Trying to start server..
+Thermal-Server: Unknown fd:%d notification
+thermal_zone_shutdown_algo_init
+%s: battery model name read error, ret:%d
+is_battery_powered_device
+/data/vendor/thermal/
+hysteresis = [
+chmod failed
+VivoThermal init default use power mode ++ 
+activate_time_monitor
+%s: pwmFan fan param change failed, last_fan_param_id %d, new_fan_param_id %d, fan_auto_stop %d, tmp_fan_auto_stop %d, ret %d
+thermal_monitor
+config_set
+%s: Wait for EV
+%s: Invalid thresholds and thresholds_clr request
+%s: epoll wait failed, errno = %d
+Failed to get sensor list length
+math %d
+#algo_type monitor
+trip_equal_logic
+%s: Error in reading trip_type from file %s
+tsens_sensor_interrupt_wait
+%s: %s Wait for client request.
+pm8550_tz
+cpu-m
+qmi: Instance id %d for %s TS
+CPU[%d] frequency limited to %d
+/sys/class/kgsl/kgsl-3d%d/gpu_available_frequencies
+qpt_enable
+%s: qmi server up:%s id:%d
+%s thermal mitigation available.
+%s: QMI send_msg_sync to %s failed with error %d
+/sys/class/thermal/thermal_zone%d/cdev%d_trip_point
+THERMAL_ZONE
+%s: SS ID %s, Sensor %s
+%s: Sampling group count max is reached:%d idx:%d
+Error initializing pid algo monitor
+pid_algo_monitor
+%s: PID Id %s, Sensor %s, Device %s, Calc freq %dkHz
+No thermal sysfs, exit
+%s: VivoThermal: read type: %d, key_type: %d
+VivoThermal init top game mode ++ 
+cold launch mode
+compile mode
+thermal_temperature_poll
+tz_shell
+%s: pwmFan fan param change success, last_fan_param_id %d, new_fan_param_id %d, fan_auto_stop %d, tmp_fan_auto_stop %d, ret %d
+pwmFan howling timer_settime error
+%s: pwmFan New Target RPM: %d
+%s: pwmFan Closed Loop logic triggered. State -> WAITING
+%s: pwmFan Closed Loop forced stop (Duty Mismatch). State -> IDLE
+Using target config file '%s'
+Optional arguments:
+%s,%d: TM Id %s Sensor %s Temp %d, alarm_raised %d lvl_max %d, alarm_cleared %d lvl_min %d
+%s: Update recieved %s %d
+Exceeded max local sockets request
+Event socket alloc failed:%d
+thermal_nl_init
+Event Socket membership add err:%d
+d_const
+device_min_limit
+action_info
+weight_denominator
+ib_thresholds_clr
+Failed to alloc eq sensor_list
+Failed to alloc v trip_sensor_logic
+override %d
+y_intercept %d
+sensors_manager_set_thresh_lvl
+%s: %s sensor setup failed failed.
+%s: Tz:%d temp:%d
+pm8010j_tz
+conn-therm
+pmr735d_k_tz
+cpu-2-2-1
+%s: sensors: %s
+%s: No setting lists.
+qmi: qmi_client_send_msg_sync failed. Error %d
+qmi: qmi_client_notifier_init failed.
+%s: Device:%s already exists
+QPT is already %s
+/sys/devices/system/cpu/cpu%d/topology/cluster_id
+%s: calloc failed.
++%.2i
+thermal-recv-client
+Thermal-Server: Send socket: bind error - %s
+Thermal-Server:%s is not in supported thermal client list
+%s: invalid number of bpa sensors
+bpa_%s
+default use power mode
+%s: func init success  
+%s :pwmFan:tmp_fan_status_val: %x fan_status_val %x, tmp_fan_rpm %d, fan_rpm %d,ret:%d
+output-conf
+dump-bcl
+%s: Unexpected NULL
+/sys/devices/soc0/soc_id
+thermal_nl_thresh_event: TZ:%d Temp:%d  Prev_temp:%d event:%d
+Error with field '%s'
+quadratic_reward %d (nonzero true)
+quadratic_penalty %d (nonzero true)
+timeout %d (num interrupts)
+unified_rail %d (nonzero true)
+%s:%s:%d mPercent
+%s: Error adding BANDWIDTH TS
+user_space
+thermal_sensor_setup
+threshold delete is failed for zone:%s,thresh_high:%d
+Setting up thresholds low:%d for zone:%d
+cpu-0-1
+sys-therm-3
+%s: TS service failed for %s - QMI registration incomplete
+%s: qmi remove server cb update for %s
+%s,%d:DEV %s, req.value %d, dev_mgr->active_req.value %d
+Hotplug request already at CPU[%d] %s
+pwmFan pwm set failed to %d
+pwmFan Using previous fan pwm_val.
+kgsl-3d
+%s: Invalid number for freqs
+%s: path %s, Invalid number for freqs
+hotplug_5
+panel0-backlight
+fan_action
+Unable to change path to %s, err:%d
+/dev/block/by-name/limits-cdsp
+%s: Error opening limits-cdsp Partition
+[Error_THERMAL_ZONE_%d]
+get_thermal_zone_info
+/sys/kernel/debug/thermal/config
+%s: Device clnt create fail %s
+%s: Can not grab dev lvl list %s
+%s: Config set EVT
+%s: PID Id %s Transition State %d
+%s: PID Id %s, Error setting dev op value
+thermal-send-rule
+%s: global tz Calloc error
+%s: Invalid sensor name %s
+Add a threshold
+blur mode
+%s: get_temperature() function is NULL
+%x,%d
+%s: pwmFan fan exception handle error,ret %d
+pwmFan TimeCheck Outside time range
+fan_param_execute_handle
+%s: pwmFan RPM within target range.
+get_tzn_and_cdev
+i_const
+freq_scale
+Found section '%s'
+device_perf_floor %d
+algo_type tb
+update_active_thresh
+%s: sensor:%s alias:%s
+/sys/module/msm_thermal/sensor_info
+sub1_scg_fr2_cc
+bw_client_hal_callback
+%s: received 0x%x value from client:%s
+virtual_sensors_init_data
+gpuss-0
+cpu-0-0
+cpuss-0
+pm8350b_tz
+gpuss-5
+fps_shutdown
+qmi_ts_update_temperature
+%s: DEV %s, lvl %d
+target_fps mitigation already at level %d
+camcorder
+Unable to %s QPT
+%s: Can't read number of CPUs
+upper_limit
+thresh_notify
+%s: Invalid input data: > lim 
+ tz_game
+thermal_zone id: %d
+VivoThermal init compile mode ++ 
+pwmFan fan thread: Unable to create pthread
+fan_night_fast_charge_limit_handle
+%s: pwmFan Ramping, skip closed loop
+dump BCL ibat/imax to a file
+Failed to get device list
+Invalid actions data request from client
+Dragon
+/sys/class/thermal/%s/type
+Family:%s
+event
+thermal_nl_event: TZ:%d Trip:%d Temp:%d event:%d
+err_weight
+Algo Type 'bwlm'
+sampling %d
+sensor %s
+auto_penalty %f
+auto_reward %f
+timeout %d (num interrupts)
+math %d
+bus  %d
+trip_point_*_type
+%s: tsens_num: %d trip_min: %d, trip_max: %d
+find_alias
+thermal_sensor_shutdown
+%s: calloc failed for sensor bw client %s
+%s: calloc failed for sensors_loc[i + 1].name
+pm8550vs_g_tz
+pmr735d_tz
+wls-therm
+vs_interrupt_wait
+%s: notify update %s %dC
+Could not find %s cooling device
+CAMERA mitigation already at level %d
+%s: CPU device:%s not supported
+%s: %s lvl_info[%d]=%d
+%s: Can't add device
+temperature
+%s: %s: %s=%s %s=%d%s
+Thermal-Server: Server log socket: bind error - %s
+Thermal-Server: %s: unexpected NULL client registraion failed 
+Thermal-Server: %s select error
+Thermal-Server: Adding thermal event listener on fd %d
+Thermal-Server: %s: Invalid size of recv message
+bpa_uevent
+Quering algo type %s
+desc %s, sensor ori %s
+VivoThermal init camera mode ++ 
+gallery mode
+%s: pwmFan Failed to create closed loop thread
+%s: pwmFan Adjusted Offset: %d (Base Duty: %d)
+Thermal daemon started
+%s,%d: name %s add,k = %d, tm_freq_dev.freq_dev_num %d
+sensor_netlink
+Unknown algo type %s
+%s: Invalid args
+init_sensor_list
+sampling %d
+sensor %s
+i_samples %d
+dev_units_per_calc %d
+weight_denominator %d
+%s: Invalid input
+/sys/devices/virtual/thermal/thermal_zone%d/
+%s: sensor %s no changes required
+%s: Error adding fps 
+%s: Max supported sensor reached
+get_bw_client_sensors_list
+cpuss-2
+cpu-2-0-1
+%s: Virtual sensor %s calculate results: %d mC
+%s: Fail to allocate memory for sensor->vs.name
+%s: %s temp:%d trip:%d clr:%d Transition State %d
+%Y-%m-%d_%H:%M:%S
+Unable to read current frequency for cpu %d
+Failed to set desired GPU[%d] frequency limit to %d
+%s:back path %s, cpu %d get Cluster %s
+/sys/devices/system/cpu/cpu%d/cpufreq/scaling_boost_frequencies
+%s: No PID's to be configured.
+Thermal-Server: Num of config set request %d
+Flush the thresholds
+desc %s update finish, break
+thermal mode %d: Version %d not higher than local %d
+power mode
+libthermalclient.so
+%s: pwmFan tmp_fan_stop_exception %x, FAN_STOP_NOT_STOP_EXCEPTION
+%s,%d: k = %d
+%s: tm_cnt %d
+create_device_clnts
+override
+/sys/devices/soc0/hw_platform
+Number of CPU cores %d
+%s: Found %s at %s
+thermal
+Message send error. :%d
+Failed to alloc ts_info_arr
+Failed to alloc tmd_info_arr
+device
+quadratic_penalty
+sampling %d
+#algo_type ss
+tsens
+%s: Added sensor: %s to %s sensor list
+bw_sensor_get_temperature
+cpu-1-0
+pmr735d_l_tz
+Warning invalid indication message received.
+thermal-engine,%s,%d,%d,%s
+CPU[%d] offline. Not setting requested frequency %d
+Unable to set CAMERA mitigation to %d
+hotplug
+validate_new_config_settings
+%s: Sampling is not configured, disabling entry %s
+%s: No levels supported for this device.
+%s, Registration of timer failed
+%s: Timer EVT
+thermal-recv-passive-client
+/dev/socket/thermal-recv-passive-client
+Thermal-Server: Recv passive socket: bind error - %s
+THERMALE_UI
+Thermal-Server: %s: recv failed
+Thermal-Server:%s:Malloc error
+%s/%s%d
+Failed to find TP inst %s
+%s(): VivoThermal init_thermal_interface fail !!!
+desc %s, freq to %d
+setting desc %s, update_count %d
+opendir 
+pem_thml_type
+VivoThermal init gallery mode ++ 
+%s: pwmFan buf %s 
+%s: pwmFan tmp_fan_monster_enhancement_ratio %d, fan_monster_enhancement_ratio %d
+%s: pwmFan howling_exception_retry_count %d < 3, need howling recovery timer
+pwmFan howling timer canel...
+%s: Thresh EVT
+ACTION: REPORT - Sensor '%s' - temperature %d, threshold level %d, is_trigger %s
+%s: epoll_create failed, errno = %d
+%s: Invalid args.
+Failed to get tmd list
+offset
+Failed to alloc v trip_sensor_list
+Invalid input for section %s
+freq_scale %f
+algo_type pid
+tsens_uevent
+%s: %s Hi(%d) %d, Lo(%d) %d, desc:%d Interval(%d) %d
+%s: Error adding  Battery soc
+add_tgt_sensor
+thermal_sensor_get_trip_temp
+mdmss-3
+cpu-1-4
+cpu-1-2-0
+cpu-1-1-0
+nsphvx-0
+vs_setup
+%s: trip sensors: %s
+Loading config file for virtual sensor
+trip_sens_thresh_notify
+%s,%d: DEV %s, op_value %d
+ACTION: SHUTDOWN - shutdown requested with %d millisecond delay
+Mitigation
+path %s,CPUFreq not enabled for CPU[%d] freq_max %s
+cpu-cluster%d
+%s: Hotplugged %s CPU[%d]
+generic_dev_add
+%s: qmi register:%s id:%d
+%s: Error reading from %s: errno %d
+/sys/class/thermal/thermal_zone%d/cdev%d_lower_limit
+ss_algo_monitor
+handle_sampling_adjust
+%s: Error thermal zone sysfs init
+  sensor: %s
+threshold = [
+camera launch mode
+VivoThermal init paofen mode ++ 
+%s: func init fail 
+pwmFan ramp init ok, current_pwm=%d, max_step=%d, interval=%dms
+pwmFan howling reset timeout, clear retry count
+%s: pwmFan unknow tmp_fan_stop_exception %x 
+fan_scene_handle
+%s: pwmFan unknow fan_param_id %x 
+Enable restore brightness feature
+  --debug/-d                     debug output
+%s: No clearing of action %s
+Unknown target identified with soc id %d
+print_settings
+temp_range %d %d %d
+max_temp %d
+offset %d
+init_tsens_trip_type
+%s: Error in scanning directory %s
+ %s sensor %s,  cnt %d
+enabled
+sub1_mcg_fr1_cc
+camera-0
+%s: Virtual sensor: %s y_intercept %d mC
+devices_manager_get_info
+Using previous CPU[%d] frequency.
+%s:qpt is disabled
+%s: found in cdev id:%d
+Already in %d mitigation level for %s
+failed to write sensor name %s to debug config node. ret : %d
+get_cdevs
+STEP_WISE_ALGO
+%s: Error writing to mode sysfs, unable to disable, Thermal_Zone_%d
+%s: Device %s, Number of Levels %d
+%s: SS Id %s, Update recieved %s %d
+%s: Device %s, Err weight %.1f, Int samples %d, Units Per C %dkHz
+Thermal-Server: Rule send socket: bind error - %s
+Thermal-Server: %s: Client Registration failed
+Thermal-Server:%s: recv failed, received byte %zd
+desc %s, mode update to %d
+lseek 
+freq = [
+ccc mode
+quiet_therm
+Queried configs are:
+pwmFan RAMP: %d -> %d (target=%d)
+pwmFan TimeCheck Within time range
+%s: pwmFan fan param change failed, last_fan_param_id %d, new_fan_param_id %d, fan_auto_stop %d, tmp_fan_auto_stop %d, thermal_data == NULL
+Target SOC_ID specified as '%s'
+libvivo-thermal.so
+vivo_thermal start vivo_thermal success!
+cdev %s found at tz: %d
+sensor
+sensors
+device_min_limit %d
+quadratic_reward %d (nonzero true)
+quadratic_penalty %d (nonzero true)
+algo_type virtual
+algo_type bwlm
+/sys/class/thermal/thermal_zone%d/temp
+sensors_manager_dereg_clnt
+%s: Invalid argument
+sensors_manager_init
+mdmss-2
+mdmss-1
+gpuss-3
+cpu-2-1-0
+nsphmx-3
+sys-therm-7
+%s: read[%d] %s %d mC, weight[%d] %d denominator %d
+qmi_ts_update_thresholds
+Error invalid indication message received.
+%s:DEV %s, req.value %d, client->request.value %d
+%s: Unsupported for %s.
+ACTION: Hotplugged %s CPU[%d]
+ACTION: QPT_ENABLE - QPT is %s
+tmd_init_cpu_devs
+%s: %s freq=%d state=%d
+battery
+%s:pwmFan Can not add fan device
+%s: Added cooling device: %s with cdev id:%d
+%s: Invalid number thermal zone index: %d
+Invalid set_point_clr request %d
+%s: Sampling group count max is reached:%d
+Thermal-Server: Max client reached.
+thermal_zone_sysfs_init
+/sys/class/power_supply/battery/%s
+tz_id = %d
+paofen mode
+hkrpg mode
+pwmFan howling recovery timeout
+%s: pwmFan limit_fan_pwm %d, tmp_limit_fan_pwm %d, fan_scene %x, tmp_fan_scene %x, howling_exception_retry_count %d, is_need_howling_recovery_timer%d, is_howling_timer_running %d
+c:i::s:droqpht
+Debug output enabled
+Queried socsystem configs are
+Failed to alloc device_info_arr
+add_device_to_list
+%s,%d: desc %s ,level %d Temp %d,descending_thresh %d,lvl_trig %d, override_mode %d
+%s,%d:dev %s update dev state
+enable
+Invalid disable request from client %d
+Unknown
+cooling_device%d
+Sensor %s found at tz: %d
+thresholds_clr
+temp_range
+device_perf_floor %d
+auto_penalty %f
+auto_reward %f
+freq_scale_factor %f
+# SENSOR : ALIAS
+disabled
+sensors_manager_read_trip_temp
+init_sensor_alias
+sensor name fetch error for TZ:%d
+%s: Notify TZ:%d
+cpu-1-8
+cpuss-3
+%s: Invalid logic:%s
+qmi_ts_setup
+Failed
+%s: %s %d
+update_dev_state
+%s: Malloc failed %s.
+device_clnt_request
+Shutdown request failed
+Failed to find gpu cdev, disabling gpu
+BUG: num_gpus > MAX_GPUS
+ACTION: GPU - Setting GPU[%d] to %d
+%s: Can not add device
+%s:back boost_path %s, get boost_freqs %d
+/sys/class/thermal/%s/cdev%d/type
+step wise override not supported
+Error initializing SS algo monitor
+%s: SS Id %s, Error setting dev op value %d
+%s: Sampling adjust failed for %d
+%s: Error for getting shutdown client
+Critical/Hot temperature %d reached for %s
+get_trip_point_type
+%s: VivoThermal parameter config
+desc %s, sensor update to %s
+VivoThermal init camera portrait livephoto mode ++ 
+%s: pwmFan tmp_fan_stop_exception %x, FAN_STOP_NO_EXCEPTION
+Temperature sensor daemon
+ACTION: REPORT-RULE Sensor '%s' - temperature %d, threshold level %d, is_trigger %s, rule '%s'
+%s: Config %s request failed for %s
+config_set_notify
+disable
+%s: Invalid thresholds_clr request
+open%s failed%d
+Unknown algo type for section %s
+sampling %d
+sensor %s
+device %s
+set_point %d
+set_point_clr %d
+temp_scale_factor %f
+%s: no match found by scandir in %s
+%s: malloc failed
+%s: %s (%s)
+/sys/devices/virtual/thermal/%s/type
+thermal_sensor_tz:unexpected NULL
+No valid sensors listed
+%s: Error getting virtual sensors set
+%s, %d:DEV %s, update to %d
+pwmFan pwm set to %d
+check_devfreq_gpu_node
+Failed to get gpu node:%s from %s
+%s: thread exit
+%s: Start timer %d.%03d(sec)
+%s: PID Id %s, Prev Adj. %dkHz, E0 %.1fC, E1 %.1fC, E2 %.1fC
+%s: PID Id %s, Sensor %s, Device %s, Applied freq %dkHz
+%s: Failed each zone monitor
+No thermal zones found, exit
+%s:%s no matching type
+Delete a threshold
+%s Count = %d
+ '%s' 
+cpu_hotplug
+VivoThermal init power mode ++ 
+VivoThermal init hkrpg mode ++ 
+pwmFan ramp thread create failed
+pwmFan time change, limit_fan_pwm %d,tmp_limit_fan_pwm %d
+pwmFan howling reset timer start...
+vivo_fan_closed_loop_thread
+modem
+adsp_island
+slpi_island
+4h"E9(
+hsA9)e@
+IsA9H
+"E9(U@
+'6hG@
+ 6lG@
+.cX .BX .
+.cX .
+.cX .BX .
+.cX .
+.cX .BX .
+.BX .
+*&qA9c
+*&qA9c
+Rh*,9
+3I(8s
+3I(8s
+R?I(8
+3I(8s
+?M/9h
+T`J(8
+TxJ(8
+R?I(8
+*?I(8
+?M/9U
+Tkji8)
+T`J(8
+L)b^@
+L)d^@
+ThBA9
+Ti"@9
+h"@9h
+@9lB@
+e"A9e
+hBC9h
+ThBC9
+q_i(8"'
+=h#@9
+h#@9Z
+F)$yz
+4!#@9
+*(#@9
+(#@9@
+TI @9?
+T{BA9
+hBA9Z
+Th*D)
+4hBA9
+_i)8)
+O)fr@
+qhAf9)!
+THC^8
+A9i&@
+O)fr@
+T(#A9
+'E)(w@
+!~a)+
+THky8
+Q>9@v
+I#K)M+@
+B9i&@
+)ih8?)
+C@9)L
+(E:9t
+*ih8_)
+T?i(8`
+TIkh8
+TIih8
+CH8i @
+jih8)
+I#@)?
+CPUSS-NSP-MONITOR
+VIRTUAL-CPU-NSP
+cpu-cluster0
+cpu-cluster1
+cpu-cluster2
+cpu-cluster0
+cpu-cluster1
+cpu-cluster2
+hotplug_5
+hotplug_6
+hotplug_7
+cpu-cluster0
+cpu-cluster1
+cpu-cluster2
+MODEM-NSP-MONITOR
+VIRTUAL-MODEM-NSP
+modem_lte_dsc
+modem_nr_scg_dsc
+modem_lte_dsc
+modem_nr_scg_dsc
+MODEM-VDD
+mdmss-0
+modem_vdd
+PM8450-TZ
+pm8450_tz
+camera
+XO-THERM-SHUTDOWN
+xo-therm
+shutdown
+PMIC-ALARM-MONITOR-SHUTDOWN
+VIRTUAL-PMIC-ALARM-SHUTDOWN
+shutdown
+CPU-GOLD-TJ-MONITOR-SHUTDOWN
+VIRTUAL-CPU-GOLD-TJ-SHUTDOWN
+shutdown
+CPU-TJ-MONITOR-SHUTDOWN
+VIRTUAL-CPU-TJ-SHUTDOWN
+shutdown
+NSP-TJ-MONITOR-SHUTDOWN
+VIRTUAL-NSP-TJ-SHUTDOWN
+shutdown
+MDM-TJ-MONITOR-SHUTDOWN
+VIRTUAL-MDM-TJ-SHUTDOWN
+shutdown
+MM-TJ-MONITOR-SHUTDOWN
+VIRTUAL-MM-TJ-SHUTDOWN
+shutdown
+WLS-CHARGE
+wlc-therm
+battery
+battery
+battery
+CHARGE-CPU-GAME
+CHARGE-CPU-SENSOR
+battery
+battery
+MODEM-FR2-NSA-SKIN-MONITOR
+VIRTUAL-MODEM-FR2-NSA-SKIN
+modem_lte_dsc
+modem_nr_scg_dsc
+modem_lte_dsc
+modem_nr_scg_dsc
+modem_lte_dsc
+modem_nr_scg_dsc
+modem_lte_dsc
+modem_nr_scg_dsc
+modem_lte_dsc
+modem_nr_scg_dsc
+PMIC-ALARM-MONITOR-SHUTDOWN
+VIRTUAL-PMIC-ALARM-SHUTDOWN
+shutdown
+CPU-GOLD-TJ-MONITOR-SHUTDOWN
+VIRTUAL-CPU-GOLD-TJ-SHUTDOWN
+shutdown
+CPU-TJ-MONITOR-SHUTDOWN
+VIRTUAL-CPU-TJ-SHUTDOWN
+shutdown
+NSP-TJ-MONITOR-SHUTDOWN
+VIRTUAL-NSP-TJ-SHUTDOWN
+shutdown
+MDM-TJ-MONITOR-SHUTDOWN
+VIRTUAL-MDM-TJ-SHUTDOWN
+shutdown
+MM-TJ-MONITOR-SHUTDOWN
+VIRTUAL-MM-TJ-SHUTDOWN
+shutdown
+MISC-TJ-MONITOR-SHUTDOWN
+VIRTUAL-MISC-TJ-SHUTDOWN
+shutdown
+PM8550VS_E_TZ-CAMERA-EXIT
+pm8550vs_e_tz
+camera
+PM8550B_TZ-BATTERY-CNTL
+pm8550b_tz
+battery
+MODEM-VDD
+mdmss-0
+modem_vdd
+PAUSE-CPU7-LOW
+CPU-TSKIN-SENSOR
+pause-cpu7
+CDSP-CX-TJ-MONITOR
+camera
+camcorder
+MDM-0-CX-TJ-MONITOR
+mdm-0
+camera
+camcorder
+MDM-1-CX-TJ-MONITOR
+mdm-1
+camera
+camcorder
+GPU-CX-TJ-MONITOR
+camera
+camcorder
+CAMERA-BW-SCORE-MONITOR
+camera_bw_score
+modem_bw
+VDD_RSTR_MONITOR
+mapss
+vdd_restriction
+cx-cdev-lvl
+mx-cdev-lvl
+lmh-cpu-vdd0
+rpm-smd-cdev
+VDD_RSTR_MONITOR1
+camera
+vdd_restriction
+cx-cdev-lvl
+mx-cdev-lvl
+lmh-cpu-vdd0
+rpm-smd-cdev
+CAMERA_SKIN_EXIT_MITIGATION
+quiet-therm
+camera
+camcorder
+CPU-GOLD-PLUS-MONITOR-SHUTDOWN
+VIRTUAL-CPU-GOLD-PLUS-SHUTDOWN
+shutdown
+MISC-TJ-MONITOR-SHUTDOWN
+VIRTUAL-MISC-TJ-SHUTDOWN
+shutdown
+PM8550VE_TZ-CAMERA-EXIT
+pm8550ve_tz
+camera
+PM8550B_TZ-BATTERY-CNTL
+pm8550b_tz
+battery
+MODEM-VDD
+mdmss-0
+modem_vdd
+SOCD-SHUTDOWN
+modem_nr_dsc
+modem_lte_dsc
+shutdown
+PM8550VE_TZ-CAMERA-EXIT
+pm8550ve_i_tz
+camera
+MODEM-VDD
+mdmss-0
+modem_vdd
+SOCD-SHUTDOWN
+modem_nr_dsc
+modem_lte_dsc
+shutdown
+MONITOR-FPS-GPU
+FPS-SENSOR
+MONITOR-DEFAULT-CHARGE
+sys-therm-0
+battery
+MONITOR-DEFAULT-LCD
+sys-therm-0
+panel0-backlight
+LTE-NR-PA-THERM-TSKIN
+FR1-PA-TSKIN-SENSOR
+pa_lte_sdr0_dsc
+pa_nr_sdr0_scg_dsc
+pa_lte_sdr0_dsc
+pa_nr_sdr0_scg_dsc
+pa_lte_sdr0_dsc
+MODEM-FR2-NSA-SKIN-MONITOR
+FR2-MSM-THERM-TSKIN-SENSOR
+modem_nr_scg_dsc
+modem_nr_scg_dsc
+modem_nr_scg_dsc
+CAMERA_SKIN_EXIT_MITIGATION
+cam-therm
+camera
+camcorder
+MODEM_PA_MITIGATION
+pa-therm0
+modem
+modem
+modem
+CPU2_CPU3_HOTPLUG_SKIN
+sdm-skin-therm
+hotplug_2
+hotplug_3
+BATTERY_CHARGING_CTL
+sdm-skin-therm
+battery
+battery
+battery
+FAIL-SAFE-MONITOR
+VIRTUAL-FAIL-SAFE-TJ
+camera
+camcorder
+cdsp_sw
+hotplug_5
+hotplug_6
+modem_nr_scg_dsc
+camera
+camcorder
+cdsp_sw
+hotplug_5
+hotplug_6
+hotplug_7
+modem_nr_scg_dsc
+hotplug_2
+hotplug_3
+CAMERA-SKIN-MONITOR
+sys-therm-3
+camera
+camcorder
+FAIL-SAFE-SKIN-MONITOR
+sys-therm-3
+camera
+camcorder
+cdsp_sw
+hotplug_5
+hotplug_6
+hotplug_7
+camera
+camcorder
+cdsp_sw
+hotplug_5
+hotplug_6
+hotplug_7
+hotplug_2
+hotplug_3
+MODEM-SUB6-1CC-SKIN-MONITOR
+sys-therm-3
+modem_nr_scg_dsc
+modem_nr_scg_dsc
+BATTERY_CHARGING_CTL
+sys-therm-3
+battery
+battery
+battery
+MODEM_DL_MITIGATION
+sys-therm-3
+modem_lte_dsc
+modem_lte_dsc
+MODEM_LTE_PA_MITIGATION
+sys-therm-4
+pa_lte_sdr0_dsc_kr
+pa_lte_sdr0_dsc_kr
+pa_lte_sdr0_dsc_kr
+MODEM_NR_PA_MITIGATION
+sys-therm-5
+pa_nr_sdr0_dsc
+pa_nr_sdr0_dsc
+pa_nr_sdr0_dsc
+MODEM_MMW_LTE_PA_MITIGATION
+sys-therm-3
+pa_lte_sdr0_dsc_kr
+pa_lte_sdr0_dsc_kr
+PM8550VE_TZ-CAMERA-EXIT
+pmh0110_d_tz
+camera
+LTE-NR-PA-THERM-TSKIN
+FR1-PA-TSKIN-SENSOR
+pa_lte_sdr0_dsc
+pa_nr_sdr0_scg_dsc
+pa_lte_sdr0_dsc
+pa_nr_sdr0_scg_dsc
+pa_lte_sdr0_dsc
+MODEM-FR2-NSA-SKIN-MONITOR
+FR2-MSM-THERM-TSKIN-SENSOR
+modem_nr_scg_dsc
+modem_nr_scg_dsc
+modem_nr_scg_dsc
+NR-PA-THERM-SKIN-MONITOR
+FR1-PA-TSKIN-SENSOR
+pa_nr_sdr0_dsc
+pa_nr_sdr0_dsc
+pa_nr_sdr0_dsc
+MONITOR-TSKIN-BATT
+sys-therm-0
+battery
+MONITOR-TSKIN-LCD
+sys-therm-0
+panel0-backlight
+GPU-FREQ-LIMIT
+sys-therm-2
+MONITOR-CPUL-ANTUTU
+sys-therm-2
+cpu-cluster1
+MONITOR-CPUM-ANTUTU
+sys-therm-2
+cpu-cluster0
+HKRPG-FPS-GPU
+TSKIN-SENSOR
+target_fps
+target_fps
+GP-FPS-GPU
+TSKIN-SENSOR
+target_fps
+target_fps
+MMW-FPS-GPU
+TSKIN-SENSOR
+target_fps
+MONITOR-QPT-ENABLEMENT
+sys-therm-2
+qpt_enable
+FAIL-SAFE-MONITOR
+VIRTUAL-FAIL-SAFE-TJ
+cdsp_sw
+hotplug_4
+modem_nr_1rx_dsc
+modem_lte_dsc
+cdsp_sw
+hotplug_3
+modem_nr_1rx_dsc
+modem_lte_dsc
+FAIL-SAFE-SKIN-MONITOR
+sys-therm-2
+cdsp_sw
+hotplug_3
+modem_nr_1rx_dsc
+modem_lte_dsc
+cdsp_sw
+hotplug_4
+modem_nr_1rx_dsc
+modem_lte_dsc
+CPU2_CPU3_HOTPLUG_SKIN
+sys-therm-2
+hotplug_2
+hotplug_3
+PA_SKIN_MITIGATION
+sys-therm-2
+pa_lte_sdr0_dsc
+pa_lte_sdr0_dsc
+pa_nr_sdr0_dsc
+pa_lte_sdr0_dsc
+FAIL-SAFE-MONITOR
+VIRTUAL-FAIL-SAFE-TJ
+cdsp_sw
+pause-cpu0
+pause-cpu1
+pause-cpu5
+pause-cpu6
+modem_nr_scg_dsc
+cdsp_sw
+pause-cpu0
+pause-cpu1
+pause-cpu5
+pause-cpu6
+pause-cpu7
+modem_nr_scg_dsc
+FAIL-SAFE-SKIN-MONITOR
+sys-therm-3
+cdsp_sw
+pause-cpu0
+pause-cpu1
+pause-cpu5
+pause-cpu6
+modem_nr_scg_dsc
+cdsp_sw
+pause-cpu0
+pause-cpu1
+pause-cpu5
+pause-cpu6
+pause-cpu7
+modem_nr_scg_dsc
+LTE_NR_PA_THERM_TSKIN
+FR1-PA-TSKIN-SENSOR
+pa_lte_sdr0_dsc
+pa_nr_sdr0_scg_dsc
+pa_lte_sdr0_dsc
+pa_nr_sdr0_scg_dsc
+pa_lte_sdr0_dsc
+pa_nr_sdr0_scg_dsc
+MODEM_FR2_NSA_SKIN_MONITOR
+FR2-MSM-THERM-TSKIN-SENSOR
+modem_nr_scg_dsc
+modem_nr_scg_dsc
+modem_nr_scg_dsc
+NR-PA-THERM-SKIN-MONITOR
+FR1-PA-TSKIN-SENSOR
+pa_nr_sdr0_dsc
+pa_nr_sdr0_dsc
+pa_nr_sdr0_dsc
+HKRPG-FPS-GPU
+TSKIN-SENSOR
+target_fps
+target_fps
+MONITOR-TSKIN-LCD
+sys-therm-0
+panel0-backlight
+VIRTUAL-CPU-NSP
+VIRTUAL-GPU-NSP
+VIRTUAL-MODEM-NSP
+VIRTUAL-CPU-GOLD-TJ-SHUTDOWN
+VIRTUAL-CPU-TJ-SHUTDOWN
+VIRTUAL-NSP-TJ-SHUTDOWN
+VIRTUAL-MDM-TJ-SHUTDOWN
+VIRTUAL-MM-TJ-SHUTDOWN
+VIRTUAL-PMIC-ALARM-SHUTDOWN
+VIRTUAL-GPU
+CHARGE-CPU-SENSOR
+CPU-CHARGE-SENSOR
+VIRTUAL-MODEM-FR2-NSA-SKIN
+VIRTUAL-CPU-GOLD-TJ-SHUTDOWN
+VIRTUAL-CPU-TJ-SHUTDOWN
+VIRTUAL-NSP-TJ-SHUTDOWN
+VIRTUAL-MDM-TJ-SHUTDOWN
+VIRTUAL-MM-TJ-SHUTDOWN
+VIRTUAL-PMIC-ALARM-SHUTDOWN
+VIRTUAL-CPU-GOLD-TJ-SHUTDOWN
+VIRTUAL-CPU-TJ-SHUTDOWN
+VIRTUAL-NSP-TJ-SHUTDOWN
+VIRTUAL-MDM-TJ-SHUTDOWN
+VIRTUAL-MM-TJ-SHUTDOWN
+VIRTUAL-PMIC-ALARM-SHUTDOWN
+VIRTUAL-MISC-TJ-SHUTDOWN
+GPU-TSKIN-SENSOR
+CPU-TSKIN-SENSOR
+VIRTUAL-CPU-GOLD-PLUS-SHUTDOWN
+VIRTUAL-CPU-GOLD-TJ-SHUTDOWN
+VIRTUAL-CPU-TJ-SHUTDOWN
+VIRTUAL-NSP-TJ-SHUTDOWN
+VIRTUAL-MDM-TJ-SHUTDOWN
+VIRTUAL-MM-TJ-SHUTDOWN
+VIRTUAL-PMIC-ALARM-SHUTDOWN
+VIRTUAL-MISC-TJ-SHUTDOWN
+GPU-TSKIN-SENSOR
+CPU-TSKIN-SENSOR
+GPU-TSKIN-SENSOR
+FR1-PA-TSKIN-SENSOR
+FR2-MSM-THERM-TSKIN-SENSOR
+FPS-SENSOR
+VIRTUAL-FAIL-SAFE-TJ
+VIRTUAL-FAIL-SAFE-TJ
+VIRTUAL-FAIL-SAFE-TJ
+FR1-PA-TSKIN-SENSOR
+FR2-MSM-THERM-TSKIN-SENSOR
+TSKIN-SENSOR
+FR1-PA-TSKIN-SENSOR
+FR2-MSM-THERM-TSKIN-SENSOR
+TSKIN-SENSOR
+GPU-ITRACK-SENSOR
+CPU-L-ITRACK-SENSOR
+CPU-M-ITRACK-SENSOR
+SS-GPU
+VIRTUAL-GPU-NSP
+SS-VIRTUAL-GPU
+VIRTUAL-GPU
+SS-CLUSTER1-HIGH
+CPU-CHARGE-SENSOR
+cpu-cluster1
+SS-CLUSTER2-HIGH
+CPU-CHARGE-SENSOR
+cpu-cluster2
+SS-CLUSTER1-LOW
+CPU-CHARGE-SENSOR
+cpu-cluster1
+SS-CLUSTER2-LOW
+CPU-CHARGE-SENSOR
+cpu-cluster2
+SS-GPU-SKIN
+GPU-TSKIN-SENSOR
+SS-CLUSTER1-LOW
+CPU-TSKIN-SENSOR
+cpu-cluster1
+SS-GPU-SKIN-TEMP
+GPU-TSKIN-SENSOR
+SS-CLUSTER1-TRIP1
+CPU-TSKIN-SENSOR
+cpu-cluster1
+SS-CLUSTER2-TRIP1
+CPU-TSKIN-SENSOR
+cpu-cluster2
+SS-CLUSTER3-TRIP1
+CPU-TSKIN-SENSOR
+cpu-cluster3
+SS-CLUSTER1-TRIP2
+CPU-TSKIN-SENSOR
+cpu-cluster1
+SS-CLUSTER2-TRIP2
+CPU-TSKIN-SENSOR
+cpu-cluster2
+SS-CLUSTER3-TRIP2
+CPU-TSKIN-SENSOR
+cpu-cluster3
+SS-DEFAULT-MCORE
+sys-therm-2
+cpu-cluster0
+SS-DEFAULT-LCORE
+sys-therm-2
+cpu-cluster1
+SS-DEFAULT-GPU
+GPU-TSKIN-SENSOR
+SS-CPU
+sdm-skin-therm
+cpu-cluster0
+SS-GPU-SKIN-TEMP
+quiet-therm
+SS_GPU
+SS-SKIN-GPU
+sys-therm-3
+SS-SKIN-GOLD
+sys-therm-3
+cpu-cluster1
+SS-SKIN-SILVER
+sys-therm-3
+cpu-cluster0
+SS-DEFAULT-MCORE
+TSKIN-SENSOR
+cpu-cluster0
+SS-DEFAULT-LCORE
+TSKIN-SENSOR
+cpu-cluster1
+SS-DEFAULT-GPU
+TSKIN-SENSOR
+SS-GPU-SKIN-TEMP
+sys-therm-2
+CPU0-SS
+sys-therm-2
+cpu-cluster0
+CPU4-SS
+sys-therm-2
+cpu-cluster1
+PID-FPS-LCORE
+FPS-SENSOR
+cpu-cluster0
+C333?
+PID-FPS-MCORE
+FPS-SENSOR
+cpu-cluster1
+C333?
+CPU7_HOTPLUG_SKIN
+tz_shell
+hotplug_7
+CPU4_HOTPLUG_SKIN
+tz_shell
+hotplug_4
+CPU5_HOTPLUG_SKIN
+tz_shell
+hotplug_5
+CPU6_HOTPLUG_SKIN
+tz_shell
+hotplug_6
+MONITOR-Prime1
+tz_shell
+cpu-cluster1
+MONITOR-Prime2
+tz_shell
+cpu-cluster1
+MONITOR-Prime3
+tz_shell
+cpu-cluster1
+MONITOR-Prime4
+tz_shell
+cpu-cluster1
+MONITOR-Prime5
+tz_shell
+cpu-cluster1
+MONITOR-Prime6
+tz_shell
+cpu-cluster1
+MONITOR-Prime7
+tz_shell
+cpu-cluster1
+MONITOR-Prime8
+tz_shell
+cpu-cluster1
+MONITOR-Perf1
+tz_shell
+cpu-cluster0
+MONITOR-Perf2
+tz_shell
+cpu-cluster0
+MONITOR-Perf3
+tz_shell
+cpu-cluster0
+MONITOR-Perf4
+tz_shell
+cpu-cluster0
+MONITOR-Perf5
+tz_shell
+cpu-cluster0
+MONITOR-Perf6
+tz_shell
+cpu-cluster0
+MONITOR-Perf7
+tz_shell
+cpu-cluster0
+MONITOR-Perf8
+tz_shell
+cpu-cluster0
+MONITOR-GPU-1
+tz_shell
+MONITOR-GPU-2
+tz_shell
+MONITOR-GPU-3
+tz_shell
+MONITOR-GPU-4
+tz_shell
+MONITOR-GPU-5
+tz_shell
+MONITOR-GPU-6
+tz_shell
+CPU7_HOTPLUG_SKIN
+tz_shell
+hotplug_7
+CPU4_HOTPLUG_SKIN
+tz_shell
+hotplug_4
+CPU5_HOTPLUG_SKIN
+tz_shell
+hotplug_5
+CPU6_HOTPLUG_SKIN
+tz_shell
+hotplug_6
+MONITOR-Prime1
+tz_shell
+cpu-cluster1
+MONITOR-Prime2
+tz_shell
+cpu-cluster1
+MONITOR-Prime3
+tz_shell
+cpu-cluster1
+MONITOR-Prime4
+tz_shell
+cpu-cluster1
+MONITOR-Prime5
+tz_shell
+cpu-cluster1
+MONITOR-Prime6
+tz_shell
+cpu-cluster1
+MONITOR-Prime7
+tz_shell
+cpu-cluster1
+MONITOR-Prime8
+tz_shell
+cpu-cluster1
+MONITOR-Perf1
+tz_shell
+cpu-cluster0
+MONITOR-Perf2
+tz_shell
+cpu-cluster0
+MONITOR-Perf3
+tz_shell
+cpu-cluster0
+MONITOR-Perf4
+tz_shell
+cpu-cluster0
+MONITOR-Perf5
+tz_shell
+cpu-cluster0
+MONITOR-Perf6
+tz_shell
+cpu-cluster0
+MONITOR-Perf7
+tz_shell
+cpu-cluster0
+MONITOR-Perf8
+tz_shell
+cpu-cluster0
+MONITOR-GPU-1
+tz_shell
+MONITOR-GPU-2
+tz_shell
+MONITOR-GPU-3
+tz_shell
+MONITOR-GPU-4
+tz_shell
+MONITOR-GPU-5
+tz_shell
+MONITOR-GPU-6
+tz_shell
+CPU7_HOTPLUG_SKIN
+tz_game_shell
+hotplug_7
+CPU4_HOTPLUG_SKIN
+tz_game_shell
+hotplug_4
+CPU5_HOTPLUG_SKIN
+tz_game_shell
+hotplug_5
+CPU6_HOTPLUG_SKIN
+tz_game_shell
+hotplug_6
+MONITOR-Prime1
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime2
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime3
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime4
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime5
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime6
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime7
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime8
+tz_game_shell
+cpu-cluster1
+MONITOR-Perf1
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf2
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf3
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf4
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf5
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf6
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf7
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf8
+tz_game_shell
+cpu-cluster0
+MONITOR-GPU-1
+tz_game_shell
+MONITOR-GPU-2
+tz_game_shell
+MONITOR-GPU-3
+tz_game_shell
+MONITOR-GPU-4
+tz_game_shell
+MONITOR-GPU-5
+tz_game_shell
+MONITOR-GPU-6
+tz_game_shell
+CPU7_HOTPLUG_SKIN
+tz_shell
+hotplug_7
+CPU4_HOTPLUG_SKIN
+tz_shell
+hotplug_4
+CPU5_HOTPLUG_SKIN
+tz_shell
+hotplug_5
+CPU6_HOTPLUG_SKIN
+tz_shell
+hotplug_6
+MONITOR-Prime1
+tz_shell
+cpu-cluster1
+MONITOR-Prime2
+tz_shell
+cpu-cluster1
+MONITOR-Prime3
+tz_shell
+cpu-cluster1
+MONITOR-Prime4
+tz_shell
+cpu-cluster1
+MONITOR-Prime5
+tz_shell
+cpu-cluster1
+MONITOR-Prime6
+tz_shell
+cpu-cluster1
+MONITOR-Prime7
+tz_shell
+cpu-cluster1
+MONITOR-Prime8
+tz_shell
+cpu-cluster1
+MONITOR-Perf1
+tz_shell
+cpu-cluster0
+MONITOR-Perf2
+tz_shell
+cpu-cluster0
+MONITOR-Perf3
+tz_shell
+cpu-cluster0
+MONITOR-Perf4
+tz_shell
+cpu-cluster0
+MONITOR-Perf5
+tz_shell
+cpu-cluster0
+MONITOR-Perf6
+tz_shell
+cpu-cluster0
+MONITOR-Perf7
+tz_shell
+cpu-cluster0
+MONITOR-Perf8
+tz_shell
+cpu-cluster0
+MONITOR-GPU-1
+tz_shell
+MONITOR-GPU-2
+tz_shell
+MONITOR-GPU-3
+tz_shell
+MONITOR-GPU-4
+tz_shell
+MONITOR-GPU-5
+tz_shell
+MONITOR-GPU-6
+tz_shell
+CPU7_HOTPLUG_SKIN
+tz_shell
+hotplug_7
+CPU4_HOTPLUG_SKIN
+tz_shell
+hotplug_4
+CPU5_HOTPLUG_SKIN
+tz_shell
+hotplug_5
+CPU6_HOTPLUG_SKIN
+tz_shell
+hotplug_6
+MONITOR-Prime1
+tz_shell
+cpu-cluster1
+MONITOR-Prime2
+tz_shell
+cpu-cluster1
+MONITOR-Prime3
+tz_shell
+cpu-cluster1
+MONITOR-Prime4
+tz_shell
+cpu-cluster1
+MONITOR-Prime5
+tz_shell
+cpu-cluster1
+MONITOR-Prime6
+tz_shell
+cpu-cluster1
+MONITOR-Prime7
+tz_shell
+cpu-cluster1
+MONITOR-Prime8
+tz_shell
+cpu-cluster1
+MONITOR-Perf1
+tz_shell
+cpu-cluster0
+MONITOR-Perf2
+tz_shell
+cpu-cluster0
+MONITOR-Perf3
+tz_shell
+cpu-cluster0
+MONITOR-Perf4
+tz_shell
+cpu-cluster0
+MONITOR-Perf5
+tz_shell
+cpu-cluster0
+MONITOR-Perf6
+tz_shell
+cpu-cluster0
+MONITOR-Perf7
+tz_shell
+cpu-cluster0
+MONITOR-Perf8
+tz_shell
+cpu-cluster0
+MONITOR-GPU-1
+tz_shell
+MONITOR-GPU-2
+tz_shell
+MONITOR-GPU-3
+tz_shell
+MONITOR-GPU-4
+tz_shell
+MONITOR-GPU-5
+tz_shell
+MONITOR-GPU-6
+tz_shell
+CPU7_HOTPLUG_SKIN
+tz_shell
+hotplug_7
+CPU4_HOTPLUG_SKIN
+tz_shell
+hotplug_4
+CPU5_HOTPLUG_SKIN
+tz_shell
+hotplug_5
+CPU6_HOTPLUG_SKIN
+tz_shell
+hotplug_6
+MONITOR-Prime1
+tz_shell
+cpu-cluster1
+MONITOR-Prime2
+tz_shell
+cpu-cluster1
+MONITOR-Prime3
+tz_shell
+cpu-cluster1
+MONITOR-Prime4
+tz_shell
+cpu-cluster1
+MONITOR-Prime5
+tz_shell
+cpu-cluster1
+MONITOR-Prime6
+tz_shell
+cpu-cluster1
+MONITOR-Prime7
+tz_shell
+cpu-cluster1
+MONITOR-Prime8
+tz_shell
+cpu-cluster1
+MONITOR-Perf1
+tz_shell
+cpu-cluster0
+MONITOR-Perf2
+tz_shell
+cpu-cluster0
+MONITOR-Perf3
+tz_shell
+cpu-cluster0
+MONITOR-Perf4
+tz_shell
+cpu-cluster0
+MONITOR-Perf5
+tz_shell
+cpu-cluster0
+MONITOR-Perf6
+tz_shell
+cpu-cluster0
+MONITOR-Perf7
+tz_shell
+cpu-cluster0
+MONITOR-Perf8
+tz_shell
+cpu-cluster0
+MONITOR-GPU-1
+tz_shell
+MONITOR-GPU-2
+tz_shell
+MONITOR-GPU-3
+tz_shell
+MONITOR-GPU-4
+tz_shell
+MONITOR-GPU-5
+tz_shell
+MONITOR-GPU-6
+tz_shell
+CPU7_HOTPLUG_SKIN
+tz_game_shell
+hotplug_7
+CPU4_HOTPLUG_SKIN
+tz_game_shell
+hotplug_4
+CPU5_HOTPLUG_SKIN
+tz_game_shell
+hotplug_5
+CPU6_HOTPLUG_SKIN
+tz_game_shell
+hotplug_6
+MONITOR-Prime1
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime2
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime3
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime4
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime5
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime6
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime7
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime8
+tz_game_shell
+cpu-cluster1
+MONITOR-Perf1
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf2
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf3
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf4
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf5
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf6
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf7
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf8
+tz_game_shell
+cpu-cluster0
+MONITOR-GPU-1
+tz_game_shell
+MONITOR-GPU-2
+tz_game_shell
+MONITOR-GPU-3
+tz_game_shell
+MONITOR-GPU-4
+tz_game_shell
+MONITOR-GPU-5
+tz_game_shell
+MONITOR-GPU-6
+tz_game_shell
+CPU7_HOTPLUG_SKIN
+tz_shell
+hotplug_7
+CPU4_HOTPLUG_SKIN
+tz_shell
+hotplug_4
+CPU5_HOTPLUG_SKIN
+tz_shell
+hotplug_5
+CPU6_HOTPLUG_SKIN
+tz_shell
+hotplug_6
+MONITOR-Prime1
+tz_shell
+cpu-cluster1
+MONITOR-Prime2
+tz_shell
+cpu-cluster1
+MONITOR-Prime3
+tz_shell
+cpu-cluster1
+MONITOR-Prime4
+tz_shell
+cpu-cluster1
+MONITOR-Prime5
+tz_shell
+cpu-cluster1
+MONITOR-Prime6
+tz_shell
+cpu-cluster1
+MONITOR-Prime7
+tz_shell
+cpu-cluster1
+MONITOR-Prime8
+tz_shell
+cpu-cluster1
+MONITOR-Perf1
+tz_shell
+cpu-cluster0
+MONITOR-Perf2
+tz_shell
+cpu-cluster0
+MONITOR-Perf3
+tz_shell
+cpu-cluster0
+MONITOR-Perf4
+tz_shell
+cpu-cluster0
+MONITOR-Perf5
+tz_shell
+cpu-cluster0
+MONITOR-Perf6
+tz_shell
+cpu-cluster0
+MONITOR-Perf7
+tz_shell
+cpu-cluster0
+MONITOR-Perf8
+tz_shell
+cpu-cluster0
+MONITOR-GPU-1
+tz_shell
+MONITOR-GPU-2
+tz_shell
+MONITOR-GPU-3
+tz_shell
+MONITOR-GPU-4
+tz_shell
+MONITOR-GPU-5
+tz_shell
+MONITOR-GPU-6
+tz_shell
+CPU7_HOTPLUG_SKIN
+tz_shell
+hotplug_7
+CPU4_HOTPLUG_SKIN
+tz_shell
+hotplug_4
+CPU5_HOTPLUG_SKIN
+tz_shell
+hotplug_5
+CPU6_HOTPLUG_SKIN
+tz_shell
+hotplug_6
+MONITOR-Prime1
+tz_shell
+cpu-cluster1
+MONITOR-Prime2
+tz_shell
+cpu-cluster1
+MONITOR-Prime3
+tz_shell
+cpu-cluster1
+MONITOR-Prime4
+tz_shell
+cpu-cluster1
+MONITOR-Prime5
+tz_shell
+cpu-cluster1
+MONITOR-Prime6
+tz_shell
+cpu-cluster1
+MONITOR-Prime7
+tz_shell
+cpu-cluster1
+MONITOR-Prime8
+tz_shell
+cpu-cluster1
+MONITOR-Perf1
+tz_shell
+cpu-cluster0
+MONITOR-Perf2
+tz_shell
+cpu-cluster0
+MONITOR-Perf3
+tz_shell
+cpu-cluster0
+MONITOR-Perf4
+tz_shell
+cpu-cluster0
+MONITOR-Perf5
+tz_shell
+cpu-cluster0
+MONITOR-Perf6
+tz_shell
+cpu-cluster0
+MONITOR-Perf7
+tz_shell
+cpu-cluster0
+MONITOR-Perf8
+tz_shell
+cpu-cluster0
+MONITOR-GPU-1
+tz_shell
+MONITOR-GPU-2
+tz_shell
+MONITOR-GPU-3
+tz_shell
+MONITOR-GPU-4
+tz_shell
+MONITOR-GPU-5
+tz_shell
+MONITOR-GPU-6
+tz_shell
+CPU7_HOTPLUG_SKIN
+tz_game_shell
+hotplug_7
+CPU4_HOTPLUG_SKIN
+tz_game_shell
+hotplug_4
+CPU5_HOTPLUG_SKIN
+tz_game_shell
+hotplug_5
+CPU6_HOTPLUG_SKIN
+tz_game_shell
+hotplug_6
+MONITOR-Prime1
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime2
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime3
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime4
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime5
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime6
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime7
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime8
+tz_game_shell
+cpu-cluster1
+MONITOR-Perf1
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf2
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf3
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf4
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf5
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf6
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf7
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf8
+tz_game_shell
+cpu-cluster0
+MONITOR-GPU-1
+tz_game_shell
+MONITOR-GPU-2
+tz_game_shell
+MONITOR-GPU-3
+tz_game_shell
+MONITOR-GPU-4
+tz_game_shell
+MONITOR-GPU-5
+tz_game_shell
+MONITOR-GPU-6
+tz_game_shell
+CPU7_HOTPLUG_SKIN
+tz_game_shell
+hotplug_7
+CPU4_HOTPLUG_SKIN
+tz_game_shell
+hotplug_4
+CPU5_HOTPLUG_SKIN
+tz_game_shell
+hotplug_5
+CPU6_HOTPLUG_SKIN
+tz_game_shell
+hotplug_6
+MONITOR-Prime1
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime2
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime3
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime4
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime5
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime6
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime7
+tz_game_shell
+cpu-cluster1
+MONITOR-Prime8
+tz_game_shell
+cpu-cluster1
+MONITOR-Perf1
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf2
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf3
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf4
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf5
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf6
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf7
+tz_game_shell
+cpu-cluster0
+MONITOR-Perf8
+tz_game_shell
+cpu-cluster0
+MONITOR-GPU-1
+tz_game_shell
+MONITOR-GPU-2
+tz_game_shell
+MONITOR-GPU-3
+tz_game_shell
+MONITOR-GPU-4
+tz_game_shell
+MONITOR-GPU-5
+tz_game_shell
+MONITOR-GPU-6
+tz_game_shell
+CPU7_HOTPLUG_SKIN
+tz_shell
+hotplug_7
+CPU4_HOTPLUG_SKIN
+tz_shell
+hotplug_4
+CPU5_HOTPLUG_SKIN
+tz_shell
+hotplug_5
+CPU6_HOTPLUG_SKIN
+tz_shell
+hotplug_6
+MONITOR-Prime1
+tz_shell
+cpu-cluster1
+MONITOR-Prime2
+tz_shell
+cpu-cluster1
+MONITOR-Prime3
+tz_shell
+cpu-cluster1
+MONITOR-Prime4
+tz_shell
+cpu-cluster1
+MONITOR-Prime5
+tz_shell
+cpu-cluster1
+MONITOR-Prime6
+tz_shell
+cpu-cluster1
+MONITOR-Prime7
+tz_shell
+cpu-cluster1
+MONITOR-Prime8
+tz_shell
+cpu-cluster1
+MONITOR-Perf1
+tz_shell
+cpu-cluster0
+MONITOR-Perf2
+tz_shell
+cpu-cluster0
+MONITOR-Perf3
+tz_shell
+cpu-cluster0
+MONITOR-Perf4
+tz_shell
+cpu-cluster0
+MONITOR-Perf5
+tz_shell
+cpu-cluster0
+MONITOR-Perf6
+tz_shell
+cpu-cluster0
+MONITOR-Perf7
+tz_shell
+cpu-cluster0
+MONITOR-Perf8
+tz_shell
+cpu-cluster0
+MONITOR-GPU-1
+tz_shell
+MONITOR-GPU-2
+tz_shell
+MONITOR-GPU-3
+tz_shell
+MONITOR-GPU-4
+tz_shell
+MONITOR-GPU-5
+tz_shell
+MONITOR-GPU-6
+tz_shell
+CPU7_HOTPLUG_SKIN
+tz_shell
+hotplug_7
+CPU4_HOTPLUG_SKIN
+tz_shell
+hotplug_4
+CPU5_HOTPLUG_SKIN
+tz_shell
+hotplug_5
+CPU6_HOTPLUG_SKIN
+tz_shell
+hotplug_6
+MONITOR-Prime1
+tz_shell
+cpu-cluster1
+MONITOR-Prime2
+tz_shell
+cpu-cluster1
+MONITOR-Prime3
+tz_shell
+cpu-cluster1
+MONITOR-Prime4
+tz_shell
+cpu-cluster1
+MONITOR-Prime5
+tz_shell
+cpu-cluster1
+MONITOR-Prime6
+tz_shell
+cpu-cluster1
+MONITOR-Prime7
+tz_shell
+cpu-cluster1
+MONITOR-Prime8
+tz_shell
+cpu-cluster1
+MONITOR-Perf1
+tz_shell
+cpu-cluster0
+MONITOR-Perf2
+tz_shell
+cpu-cluster0
+MONITOR-Perf3
+tz_shell
+cpu-cluster0
+MONITOR-Perf4
+tz_shell
+cpu-cluster0
+MONITOR-Perf5
+tz_shell
+cpu-cluster0
+MONITOR-Perf6
+tz_shell
+cpu-cluster0
+MONITOR-Perf7
+tz_shell
+cpu-cluster0
+MONITOR-Perf8
+tz_shell
+cpu-cluster0
+MONITOR-GPU-1
+tz_shell
+MONITOR-GPU-2
+tz_shell
+MONITOR-GPU-3
+tz_shell
+MONITOR-GPU-4
+tz_shell
+MONITOR-GPU-5
+tz_shell
+MONITOR-GPU-6
+tz_shell
+CPU7_HOTPLUG_SKIN
+tz_shell
+hotplug_7
+CPU4_HOTPLUG_SKIN
+tz_shell
+hotplug_4
+CPU5_HOTPLUG_SKIN
+tz_shell
+hotplug_5
+CPU6_HOTPLUG_SKIN
+tz_shell
+hotplug_6
+MONITOR-Prime1
+tz_shell
+cpu-cluster1
+MONITOR-Prime2
+tz_shell
+cpu-cluster1
+MONITOR-Prime3
+tz_shell
+cpu-cluster1
+MONITOR-Prime4
+tz_shell
+cpu-cluster1
+MONITOR-Prime5
+tz_shell
+cpu-cluster1
+MONITOR-Prime6
+tz_shell
+cpu-cluster1
+MONITOR-Prime7
+tz_shell
+cpu-cluster1
+MONITOR-Prime8
+tz_shell
+cpu-cluster1
+MONITOR-Perf1
+tz_shell
+cpu-cluster0
+MONITOR-Perf2
+tz_shell
+cpu-cluster0
+MONITOR-Perf3
+tz_shell
+cpu-cluster0
+MONITOR-Perf4
+tz_shell
+cpu-cluster0
+MONITOR-Perf5
+tz_shell
+cpu-cluster0
+MONITOR-Perf6
+tz_shell
+cpu-cluster0
+MONITOR-Perf7
+tz_shell
+cpu-cluster0
+MONITOR-Perf8
+tz_shell
+cpu-cluster0
+MONITOR-GPU-1
+tz_shell
+MONITOR-GPU-2
+tz_shell
+MONITOR-GPU-3
+tz_shell
+MONITOR-GPU-4
+tz_shell
+MONITOR-GPU-5
+tz_shell
+MONITOR-GPU-6
+tz_shell
+MONITOR-FAN1
+tz_shell
+fanpwm
+MONITOR-FAN2
+tz_shell
+fanpwm
+MONITOR-FAN3
+tz_shell
+fanpwm
+MONITOR-FAN4
+tz_shell
+fanpwm
+MONITOR-FAN5
+tz_shell
+fanpwm
+MONITOR-FAN1
+tz_shell
+fanpwm
+MONITOR-FAN2
+tz_shell
+fanpwm
+MONITOR-FAN3
+tz_shell
+fanpwm
+MONITOR-FAN4
+tz_shell
+fanpwm
+MONITOR-FAN5
+tz_shell
+fanpwm
+MONITOR-FAN1
+tz_shell
+fanpwm
+MONITOR-FAN2
+tz_shell
+fanpwm
+MONITOR-FAN3
+tz_shell
+fanpwm
+MONITOR-FAN4
+tz_shell
+fanpwm
+MONITOR-FAN5
+tz_shell
+fanpwm
+MONITOR-FAN1
+tz_shell
+fanpwm
+MONITOR-FAN2
+tz_shell
+fanpwm
+MONITOR-FAN3
+tz_shell
+fanpwm
+MONITOR-FAN4
+tz_shell
+fanpwm
+MONITOR-FAN5
+tz_shell
+fanpwm
+MONITOR-FAN1
+tz_shell
+fanpwm
+MONITOR-FAN2
+tz_shell
+fanpwm
+MONITOR-FAN3
+tz_shell
+fanpwm
+MONITOR-FAN4
+tz_shell
+fanpwm
+MONITOR-FAN5
+tz_shell
+fanpwm
+MONITOR-FAN1
+tz_shell
+fanpwm
+MONITOR-FAN2
+tz_shell
+fanpwm
+MONITOR-FAN3
+tz_shell
+fanpwm
+MONITOR-FAN4
+tz_shell
+fanpwm
+MONITOR-FAN5
+tz_shell
+fanpwm
+MONITOR-FAN1
+tz_shell
+fanpwm
+MONITOR-FAN2
+tz_shell
+fanpwm
+MONITOR-FAN3
+tz_shell
+fanpwm
+MONITOR-FAN4
+tz_shell
+fanpwm
+MONITOR-FAN5
+tz_shell
+fanpwm
+MONITOR-FAN1
+tz_shell
+fanpwm
+MONITOR-FAN2
+tz_shell
+fanpwm
+MONITOR-FAN3
+tz_shell
+fanpwm
+MONITOR-FAN4
+tz_shell
+fanpwm
+MONITOR-FAN5
+tz_shell
+fanpwm
+MONITOR-FAN1
+tz_shell
+fanpwm
+MONITOR-FAN2
+tz_shell
+fanpwm
+MONITOR-FAN3
+tz_shell
+fanpwm
+MONITOR-FAN4
+tz_shell
+fanpwm
+MONITOR-FAN5
+tz_shell
+fanpwm
+MONITOR-FAN1
+tz_shell
+fanpwm
+MONITOR-FAN2
+tz_shell
+fanpwm
+MONITOR-FAN3
+tz_shell
+fanpwm
+MONITOR-FAN4
+tz_shell
+fanpwm
+MONITOR-FAN5
+tz_shell
+fanpwm
+MONITOR-FAN1
+tz_shell
+fanpwm
+MONITOR-FAN2
+tz_shell
+fanpwm
+MONITOR-FAN3
+tz_shell
+fanpwm
+MONITOR-FAN4
+tz_shell
+fanpwm
+MONITOR-FAN5
+tz_shell
+fanpwm
+MONITOR-FAN1
+tz_shell
+fanpwm
+MONITOR-FAN2
+tz_shell
+fanpwm
+MONITOR-FAN3
+tz_shell
+fanpwm
+MONITOR-FAN4
+tz_shell
+fanpwm
+MONITOR-FAN5
+tz_shell
+fanpwm
+MONITOR-FAN1
+tz_shell
+fanpwm
+MONITOR-FAN2
+tz_shell
+fanpwm
+MONITOR-FAN3
+tz_shell
+fanpwm
+MONITOR-FAN4
+tz_shell
+fanpwm
+MONITOR-FAN5
+tz_shell
+fanpwm
+MONITOR-FAN1
+tz_shell
+fanpwm
+MONITOR-FAN2
+tz_shell
+fanpwm
+MONITOR-FAN3
+tz_shell
+fanpwm
+MONITOR-FAN4
+tz_shell
+fanpwm
+MONITOR-FAN5
+tz_shell
+fanpwm
+.note.gnu.property
+.init_array
+.text
+.note.android.ident
+.got.plt
+.rela.plt
+.tbss
+.dynstr
+.eh_frame_hdr
+.gnu.version_r
+.interp
+.data.rel.ro
+.relr.dyn
+.rela.dyn
+.gnu.version
+.dynsym
+.gnu.hash
+.relro_padding
+.eh_frame
+.note.gnu.build-id
+.dynamic
+.shstrtab
+.tdata
+.rodata
+.gnu_debugdata
+.data
+AFtVL
+NPtje
+GT3[g
+6&A|!
+\4v#\C
+-.X&5
+ W;'8
+[wcn:
+zgv|%
+l=T r
+ hHI!
+to]n;
+8w(rY
+*X3DW
+sDW) 
+YmQ^d
+rm)eg
+3mMBr
+9as< 
+in%.M
+Vhh@s
+YypT8
+zK*\`V
+pErs6
+G'kl/

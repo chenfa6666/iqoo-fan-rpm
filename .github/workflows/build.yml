@@ -1,0 +1,95 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '版本号（如 1.2.3，用于 versionName）'
+        required: true
+        default: '1.0.0'
+      version_code:
+        description: 'versionCode（留空则按版本号自动推导，1.2.3 → 10203）'
+        required: false
+        default: ''
+      publish:
+        description: '构建完成后创建 Release'
+        type: boolean
+        default: true
+      prerelease:
+        description: '标记为预发布'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: >-
+            platforms;android-34
+            build-tools;34.0.0
+
+      - name: Resolve version
+        id: ver
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ inputs.version }}"
+            CODE="${{ inputs.version_code }}"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+            CODE=""
+          fi
+
+          if [ -z "$VERSION" ]; then
+            echo "版本号为空"; exit 1
+          fi
+
+          # 1.2.3 -> 10203（主*10000 + 次*100 + 修订）
+          if [ -z "$CODE" ]; then
+            CODE=$(echo "$VERSION" | awk -F. '{printf "%d%02d%02d", $1, $2+0, $3+0}')
+          fi
+
+          echo "name=$VERSION"  >> "$GITHUB_OUTPUT"
+          echo "code=$CODE"     >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION"  >> "$GITHUB_OUTPUT"
+          echo "版本: versionName=$VERSION versionCode=$CODE"
+
+      - name: Build APK
+        run: bash build.sh "${{ steps.ver.outputs.code }}" "${{ steps.ver.outputs.name }}"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 控制台风扇转速-v${{ steps.ver.outputs.name }}
+          path: '*.apk'
+          retention-days: 30
+
+      - name: Create Release
+        if: github.event_name == 'push' || inputs.publish
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: v${{ steps.ver.outputs.name }}
+          files: '*.apk'
+          generate_release_notes: true
+          prerelease: ${{ inputs.prerelease || false }}
+          fail_on_unmatched_files: true

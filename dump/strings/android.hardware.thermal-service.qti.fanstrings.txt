@@ -1,0 +1,4 @@
+# android.hardware.thermal-service.qti  size=302952
+# hits=1
+
+fan-max31760

@@ -1,0 +1,2 @@
+rootProject.name = "FanRpmConsole"
+include ':app'

@@ -1,0 +1,22 @@
+# framework.jar
+
+--- classes2.dex @0x718607 kw=fan_speed
+  ionary_detect
+  android.sensor.step_counter
+  android.sensor.step_detector
+  android.sensor.temperature
+  android.sensor.testPatternData
+  android.sensor.testPatternMode
+  android.sensor.tilt_detector
+  android.sensor.timestamp
+  android.sensor.touch_check
+  android.sensor.vivo_activity
+  $android.sensor.vivo_fan_speed_detect
+  "android.sensor.vivo_offscreen_icon
+   android.sensor.vivomotion_detect
+  android.sensor.vlogger
+  android.sensor.wake_gesture
+  !android.sensor.window_orientation
+  !android.sensor.wrist_tilt_gesture
+  /android.service.carrier.CarrierMessagingService
+  &android.service.carrier.CarrierService

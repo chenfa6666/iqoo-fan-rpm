@@ -1,0 +1,71 @@
+# services.jar
+
+--- classes3.dex @0x5dcb53 kw=fanpwm
+  ont.ttf
+  /data/vgc/
+  /data/vivo-apps
+  /data/vivo-others/vhaptic
+  /default
+  /dev
+  /dev/
+  /dev/block/dm-
+  /dev/bus/usb/%03d/%03d
+  /dev/dvb
+  /dev/dvb%d.demux%d
+  /dev/dvb%d.dvr%d
+  /dev/dvb%d.frontend%d
+  /dev/dvb/
+  /dev/dvb/adapter%d/demux%d
+  /dev/dvb/adapter%d/dvr%d
+  /dev/dvb/adapter%d/frontend%d
+  /dev/fanpwm
+  /dev/snd/
+  /dev/snd/controlC
+  /dm/name
+  $/etc/selinux/odm_mac_permissions.xml
+  %/etc/selinux/plat_mac_permissions.xml
+  (/etc/selinux/product_mac_permissions.xml
+  +/etc/selinux/system_ext_mac_permissions.xml
+  '/etc/selinux/vendor_mac_permissions.xml
+  /gadget/sound
+  /lib/
+  +/logdata/recovery/last_po
+
+--- classes3.dex @0x7153d1 kw=fan_duty_cycle
+  ed to notify Device State Changed, because: isShowingUpdateDialog = 
+  fallback
+  fallbackConnection
+  fallbackConnector
+  fallbackEffects
+  fallbackEnabled
+  fallbackProvider
+  fallbackSegments
+  fallbackTheme
+  fallbackToCopy
+  fallbackToSingleUserLP
+  false
+  fan support 
+  fanInit
+  fanPwmMonitor
+  fanUninit
+  fan_duty_cycle
+  fastVerifyStatus
+  fchmod
+  fcntlInt
+  fdWithSize
+  feId
+  feat
+  feat,
+  feature
+  feature:
+  featureConfig
+  featureEnabled
+  featureEnabledUserspaceAoa
+  featureFlag
+  featureFlagEnabled
+  featureFlagState
+  featureFlagValue
+  featureFlags
+  featureGroups
+  featureId
+  featureI
