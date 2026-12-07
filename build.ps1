@@ -1,10 +1,17 @@
 ﻿# =============================================================================
-# build.ps1 -- Build FanRpmConsole APK without Android Studio / Gradle
+# build.ps1 -- Windows 本地构建（不依赖 Android Studio / Gradle）
 #   aapt2 -> javac -> d8 -> zip -> zipalign -> apksigner
-# Requires: work\tools\jdk17\  and  work\tools\api-82.jar
+#
+#   用法:
+#     .\build.ps1                       # 默认 versionCode=1, versionName=1.0.0
+#     .\build.ps1 -VersionCode 10005 -VersionName 1.0.5
+#
+# 依赖: work\tools\jdk17\  和  work\tools\api-82.jar
 # =============================================================================
 param(
-    [string]$Root = 'C:\Users\Chen\Desktop\iqoo15ULTR'
+    [string]$Root = 'C:\Users\Chen\Desktop\iqoo15ULTR',
+    [string]$VersionCode = '1',
+    [string]$VersionName = '1.0.0'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -43,13 +50,17 @@ $manifest = Join-Path $srcDir 'AndroidManifest.xml'
 $assets   = Join-Path $srcDir 'assets'
 $javaDir  = Join-Path $srcDir 'java'
 
+Write-Host "  versionName=$VersionName  versionCode=$VersionCode"
+
 Step 'Step 1 - aapt2 compile'
 $resZip = Join-Path $Out 'res.zip'
 & "$BuildTools\aapt2.exe" compile --dir $resDir -o $resZip
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 compile failed' }
 
-Step 'Step 2 - aapt2 link'
+Step 'Step 2 - aapt2 link (inject version)'
 $baseApk = Join-Path $Out 'base.apk'
+# 注意: AndroidManifest.xml 里不能写 versionCode/versionName，
+#       否则会覆盖这里的注入值
 & "$BuildTools\aapt2.exe" link `
     -o $baseApk `
     -I $Platform `
@@ -57,6 +68,8 @@ $baseApk = Join-Path $Out 'base.apk'
     --java "$Out\gen" `
     --min-sdk-version 29 `
     --target-sdk-version 34 `
+    --version-code $VersionCode `
+    --version-name $VersionName `
     --auto-add-overlay `
     $resZip
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 link failed' }
@@ -98,8 +111,6 @@ if ($LASTEXITCODE -ne 0) { throw 'javac failed' }
 Step 'Step 5 - d8'
 $classFiles = @(Get-ChildItem "$Out\classes" -Recurse -Filter *.class | ForEach-Object { $_.FullName })
 Write-Host "  classes: $($classFiles.Count)"
-$classListFile = Join-Path $Out 'classes.txt'
-$classFiles | Set-Content -Path $classListFile -Encoding utf8
 
 & "$BuildTools\d8.bat" `
     --release `
@@ -129,7 +140,7 @@ $aligned = Join-Path $Out 'aligned.apk'
 & "$BuildTools\zipalign.exe" -f 4 $unsigned $aligned
 if ($LASTEXITCODE -ne 0) { throw 'zipalign failed' }
 
-Step 'Step 8 - apksigner'
+Step 'Step 8 - apksigner (v1 + v2)'
 $ks = Join-Path $Tools 'fanrpm.jks'
 if (-not (Test-Path $ks)) {
     $eap = $ErrorActionPreference
@@ -144,7 +155,7 @@ if (-not (Test-Path $ks)) {
     Write-Host "  keystore created"
 }
 
-$signed = Join-Path $Root '控制台风扇转速.apk'
+$signed = Join-Path $Root "控制台风扇转速-v$VersionName.apk"
 $eap = $ErrorActionPreference
 $ErrorActionPreference = 'Continue'
 & "$BuildTools\apksigner.bat" sign `
@@ -162,4 +173,4 @@ if (-not (Test-Path $signed)) { throw 'apksigner failed' }
 
 Step 'Done'
 Get-Item $signed | Select-Object FullName, Length | Format-List
-& "$BuildTools\apksigner.bat" verify --print-certs $signed
+& "$BuildTools\aapt2.exe" dump badging $signed 2>&1 | Select-String '^package:' | Select-Object -First 1

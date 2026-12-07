@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  版本号不在这里写死。
+  aapt2 link 的 --version-code / --version-name 会被 manifest 里的值覆盖，
+  所以版本号统一由构建脚本注入，保证 CI 和本地构建行为一致。
+-->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.littlesauce.fanrpm"
-    android:versionCode="1"
-    android:versionName="1.0">
+    package="com.littlesauce.fanrpm">
 
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />

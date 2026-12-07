@@ -7,11 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: '版本号（如 1.2.3，用于 versionName）'
+        description: '版本号（如 1.0.5，可带后缀 1.1.0-beta）'
         required: true
         default: '1.0.0'
       version_code:
-        description: 'versionCode（留空则按版本号自动推导，1.2.3 → 10203）'
+        description: 'versionCode（留空则按版本号自动推导，1.0.5 → 10005）'
         required: false
         default: ''
       publish:
@@ -52,34 +52,70 @@ jobs:
         shell: bash
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            VERSION="${{ inputs.version }}"
+            RAW="${{ inputs.version }}"
             CODE="${{ inputs.version_code }}"
           else
-            VERSION="${GITHUB_REF_NAME#v}"
+            RAW="${GITHUB_REF_NAME#v}"
             CODE=""
           fi
 
-          if [ -z "$VERSION" ]; then
-            echo "版本号为空"; exit 1
+          RAW="$(echo "$RAW" | tr -d '[:space:]')"
+          if [ -z "$RAW" ]; then
+            echo "::error::版本号为空"
+            exit 1
           fi
 
-          # 1.2.3 -> 10203（主*10000 + 次*100 + 修订）
+          # 剥离预发布后缀: 1.1.0-beta -> 1.1.0
+          SEMVER="${RAW%%-*}"
+
+          # 格式校验
+          if ! echo "$SEMVER" | grep -qE '^[0-9]+(\.[0-9]+){0,2}$'; then
+            echo "::error::版本号格式错误: $RAW（应为 1 / 1.2 / 1.2.3，可带 -beta 后缀）"
+            exit 1
+          fi
+
+          # 1.2.3 -> 10203
           if [ -z "$CODE" ]; then
-            CODE=$(echo "$VERSION" | awk -F. '{printf "%d%02d%02d", $1, $2+0, $3+0}')
+            CODE=$(echo "$SEMVER" | awk -F. '{printf "%d%02d%02d", $1, $2+0, $3+0}')
           fi
 
-          echo "name=$VERSION"  >> "$GITHUB_OUTPUT"
-          echo "code=$CODE"     >> "$GITHUB_OUTPUT"
-          echo "tag=v$VERSION"  >> "$GITHUB_OUTPUT"
-          echo "版本: versionName=$VERSION versionCode=$CODE"
+          echo "name=$RAW"       >> "$GITHUB_OUTPUT"
+          echo "semver=$SEMVER"  >> "$GITHUB_OUTPUT"
+          echo "code=$CODE"      >> "$GITHUB_OUTPUT"
+          echo "tag=v$RAW"       >> "$GITHUB_OUTPUT"
+
+          echo "版本: versionName=$RAW (semver=$SEMVER)  versionCode=$CODE"
 
       - name: Build APK
         run: bash build.sh "${{ steps.ver.outputs.code }}" "${{ steps.ver.outputs.name }}"
 
+      # 版本号写错的兜底：manifest 里若残留 versionCode/versionName 会覆盖注入值
+      - name: Verify version injected
+        shell: bash
+        run: |
+          AAPT2="$ANDROID_HOME/build-tools/34.0.0/aapt2"
+          APK=$(ls -1 *.apk | head -1)
+          echo "==> $APK"
+          "$AAPT2" dump badging "$APK" | grep '^package:'
+
+          EXPECT_NAME="${{ steps.ver.outputs.name }}"
+          EXPECT_CODE="${{ steps.ver.outputs.code }}"
+          ACT_NAME=$("$AAPT2" dump badging "$APK" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
+          ACT_CODE=$("$AAPT2" dump badging "$APK" | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p")
+
+          echo "期望: versionName=$EXPECT_NAME versionCode=$EXPECT_CODE"
+          echo "实际: versionName=$ACT_NAME versionCode=$ACT_CODE"
+
+          if [ "$ACT_NAME" != "$EXPECT_NAME" ] || [ "$ACT_CODE" != "$EXPECT_CODE" ]; then
+            echo "::error::版本号注入失败，检查 AndroidManifest.xml 是否残留 versionCode/versionName"
+            exit 1
+          fi
+          echo "版本号校验通过"
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: 控制台风扇转速-v${{ steps.ver.outputs.name }}
+          name: apk-v${{ steps.ver.outputs.name }}
           path: '*.apk'
           retention-days: 30
 
@@ -91,5 +127,25 @@ jobs:
           name: v${{ steps.ver.outputs.name }}
           files: '*.apk'
           generate_release_notes: true
-          prerelease: ${{ inputs.prerelease || false }}
+          prerelease: ${{ inputs.prerelease || endsWith(steps.ver.outputs.name, '-beta') || endsWith(steps.ver.outputs.name, '-alpha') }}
           fail_on_unmatched_files: true
+          body: |
+            ## 控制台风扇转速 v${{ steps.ver.outputs.name }}
+
+            - versionName: `${{ steps.ver.outputs.name }}`
+            - versionCode: `${{ steps.ver.outputs.code }}`
+
+            ### 安装
+
+            ```bash
+            adb push iqoo-fan-rpm-v${{ steps.ver.outputs.name }}.apk /data/local/tmp/app.apk
+            adb shell su -c "pm install -r -t /data/local/tmp/app.apk"
+            ```
+
+            vivo 的安装器会拦 `adb install`，必须走 `pm install`。
+
+            ### 首次使用
+
+            1. KernelSU 里允许「控制台风扇转速」root
+            2. LSPosed 作用域勾选 控制台 + 设置（模块已静态声明）
+            3. 打开一次模块 app 启动服务
