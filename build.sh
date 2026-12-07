@@ -16,7 +16,8 @@ OUT="$ROOT/work/build"
 
 VERSION_CODE="${1:-1}"
 VERSION_NAME="${2:-1.0.0}"
-APK_NAME="控制台风扇转速-v${VERSION_NAME}.apk"
+# 发布到 GitHub 的文件名用 ASCII，中文会被 release 上传环节吞掉
+APK_NAME="iqoo-fan-rpm-v${VERSION_NAME}.apk"
 
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
 [ -z "$SDK" ] && { echo "ANDROID_HOME / ANDROID_SDK_ROOT 未设置"; exit 1; }
