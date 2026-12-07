@@ -153,7 +153,7 @@ $ErrorActionPreference = 'Continue'
     --key-pass pass:android `
     --ks-key-alias fanrpm `
     --min-sdk-version 29 `
-    --v1-signing-enabled false `
+    --v1-signing-enabled true `
     --v2-signing-enabled true `
     --out $signed `
     $aligned 2>&1 | Out-Null

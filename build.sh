@@ -87,7 +87,7 @@ echo "==> 7/7 apksigner"
   --key-pass pass:android \
   --ks-key-alias fanrpm \
   --min-sdk-version 29 \
-  --v1-signing-enabled false \
+  --v1-signing-enabled true \
   --v2-signing-enabled true \
   --out "$ROOT/$APK_NAME" \
   "$OUT/aligned.apk"
