@@ -30,7 +30,7 @@ KEYSTORE="$ROOT/keystore/fanrpm.jks"
 [ -f "$PLATFORM" ]   || { echo "缺少 android.jar: $PLATFORM"; exit 1; }
 [ -f "$KEYSTORE" ]   || { echo "缺少 keystore: $KEYSTORE"; exit 1; }
 
-# Xposed API 不在 Maven Central 的常规仓库，单独拉一次
+# Xposed API 不在常规 Maven 仓库，单独拉一次
 if [ ! -f "$XPOSED_JAR" ]; then
   echo "==> 下载 Xposed API 82"
   mkdir -p "$(dirname "$XPOSED_JAR")"
@@ -39,7 +39,7 @@ if [ ! -f "$XPOSED_JAR" ]; then
 fi
 
 rm -rf "$OUT"
-mkdir -p "$OUT/gen" "$OUT/classes" "$OUT/dex"
+mkdir -p "$OUT/gen" "$OUT/classes" "$OUT/dex" "$OUT/assets"
 
 echo "==> 版本: versionName=$VERSION_NAME  versionCode=$VERSION_CODE"
 
@@ -60,7 +60,9 @@ echo "==> 2/7 aapt2 link (注入版本号)"
   "$OUT/res.zip"
 
 echo "==> 3/7 写入 assets/xposed_init"
-(cd "$SRC/assets" && zip -q "$OUT/base.apk" xposed_init)
+# 必须在 OUT 下建 assets/ 目录再打包，否则 entry 名会变成 xposed_init
+cp "$SRC/assets/xposed_init" "$OUT/assets/xposed_init"
+(cd "$OUT" && zip -q base.apk assets/xposed_init)
 
 echo "==> 4/7 javac"
 find "$SRC/java" "$OUT/gen" -name '*.java' > "$OUT/sources.txt"
@@ -77,10 +79,13 @@ find "$OUT/classes" -name '*.class' > "$OUT/classes.txt"
 
 echo "==> 6/7 合成 + zipalign"
 cp "$OUT/base.apk" "$OUT/unsigned.apk"
-(cd "$OUT" && zip -q unsigned.apk dex/classes.dex)
+# d8 产出在 dex/ 子目录，必须提升到 APK 根部才叫 classes.dex
+cp "$OUT/dex/classes.dex" "$OUT/classes.dex"
+(cd "$OUT" && zip -q unsigned.apk classes.dex)
 "$BT/zipalign" -f 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
 
-echo "==> 7/7 apksigner"
+echo "==> 7/7 apksigner (v1 + v2)"
+# v1 必须保留：vivo 文件管理器的安装器只认 v2 时会报"软件包似乎无效"
 "$BT/apksigner" sign \
   --ks "$KEYSTORE" \
   --ks-pass pass:android \
@@ -93,4 +98,9 @@ echo "==> 7/7 apksigner"
   "$OUT/aligned.apk"
 
 echo ""
-echo "完成: $APK_NAME  ($(stat -c%s "$ROOT/$APK_NAME" 2>/dev/null || echo '?') 字节)"
+echo "==> 产物结构校验"
+unzip -l "$ROOT/$APK_NAME" | grep -E 'classes\.dex|assets/xposed_init|AndroidManifest|META-INF'
+
+SIZE=$(stat -c%s "$ROOT/$APK_NAME" 2>/dev/null || echo '?')
+echo ""
+echo "完成: $APK_NAME  ($SIZE 字节)"
