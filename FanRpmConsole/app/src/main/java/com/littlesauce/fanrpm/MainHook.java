@@ -214,9 +214,19 @@ public class MainHook implements IXposedHookLoadPackage {
     }
 
 
+    /** 散热风扇页独有的首个条目，用来区分当前 PreferenceScreen 是不是目标页 */
+    private static final String KEY_PAGE_ANCHOR = "cooling_fan_effect_adjust_illustration";
+
     /** 幂等插入，"实时转速" 一行 */
     private static void injectRpmPreference(Object screen, ClassLoader cl) {
         try {
+            // 页面门禁：PreferenceGroup.addPreference 会对设置里所有页面触发，
+            // 必须确认这是散热风扇页，否则蓝牙/WLAN 等页面也会被插进来
+            Object pageAnchor = XposedHelpers.callMethod(screen, "findPreference", KEY_PAGE_ANCHOR);
+            if (pageAnchor == null) {
+                return;
+            }
+
             Object exist = XposedHelpers.callMethod(screen, "findPreference", KEY_PREF);
             if (exist != null) {
                 return;
