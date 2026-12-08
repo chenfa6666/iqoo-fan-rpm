@@ -236,11 +236,11 @@ public class MainHook implements IXposedHookLoadPackage {
                         th = dp(ctx, 16);
                     }
 
-                    // CoolingFanAnimateView 多半撑满容器，getWidth() 是容器宽度而非
-                    // 风扇图标宽度，居中计算会把文字推到卡片中间偏右，改用固定左边距
-                    float x = dp(ctx, 8);
-                    // 风扇底边下方 1dp
-                    float y = fan.getBottom() + dp(ctx, 1);
+                    // CoolingFanAnimateView 撑满容器，getWidth() 是容器宽度而非
+                    // 风扇图标宽度，居中计算会偏右，用固定左边距贴着卡片左侧
+                    float x = dp(ctx, 0);
+                    // 文字底边略高于风扇底边，落在风扇与关/开之间的留白
+                    float y = fan.getBottom() - th - dp(ctx, 3);
                     if (x < 0) {
                         x = 0;
                     }
