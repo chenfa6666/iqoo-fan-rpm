@@ -85,6 +85,8 @@ public class MainHook implements IXposedHookLoadPackage {
     private static final int ID_GC_TITLE_ROW = 0x7f0a0b40;
     private static final int ID_GC_TITLE = 0x7f0a0221;
     private static final int ID_GC_SWITCH = 0x7f0a0222;
+    /** 性能面板卡片：风扇动画图标 */
+    private static final int ID_GC_FAN_ANIM = 0x7f0a008c;
 
 
     /**
@@ -195,7 +197,7 @@ public class MainHook implements IXposedHookLoadPackage {
         bind(tv);
     }
 
-    /** 截图 1：性能面板的风扇卡片，贴在"关/开"按钮正上方 */
+    /** 截图 1：性能面板，贴在风扇图标正下方 */
     private static void injectGcPanel(final ViewGroup root) {
         if (root.findViewWithTag(TAG) != null) {
             return;
@@ -203,93 +205,60 @@ public class MainHook implements IXposedHookLoadPackage {
         final Context ctx = root.getContext();
         final TextView tv = buildView(ctx);
 
-        // 构造器返回时父容器可能还在 inflate，等一拍再找开关
         root.post(new Runnable() {
             @Override
             public void run() {
                 try {
-                    ViewParent vp = root.getParent();
-                    XposedBridge.log("[FanRpm] gc panel: root=" + root.getClass().getSimpleName()
-                            + " parent=" + (vp == null ? "null" : vp.getClass().getName()));
-                    View btn = null;
-                    if (vp instanceof ViewGroup) {
-                        btn = findSwitch((ViewGroup) vp, 0);
-                    } else if (vp != null && vp instanceof View) {
-                        // 父不是 ViewGroup，但可能有兄弟节点，换从祖父层找
-                        ViewParent gp = ((View) vp).getParent();
-                        if (gp instanceof ViewGroup) {
-                            btn = findSwitch((ViewGroup) gp, 0);
-                        }
+                    View fan = root.findViewById(ID_GC_FAN_ANIM);
+                    if (fan == null) {
+                        XposedBridge.log("[FanRpm] gc panel: fan view not found");
+                        return;
                     }
-                    if (btn == null) {
-                        XposedBridge.log("[FanRpm] gc panel: switch not found, fallback bottom-start");
-                        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2);
-                        lp.gravity = Gravity.BOTTOM | Gravity.START;
-                        lp.bottomMargin = dp(ctx, 4);
-                        lp.leftMargin = dp(ctx, 12);
-                        root.addView(tv, lp);
-                    } else {
-                        ViewParent bp = btn.getParent();
-                        if (!(bp instanceof ViewGroup)) {
-                            return;
-                        }
-                        ViewGroup bg = (ViewGroup) bp;
-                        bg.addView(tv);
-                        // addView 之后还没 layout，getHeight() 是 0，
-                        // 用它算偏移会退化成按钮原位（压住开关），先手动 measure
-                        tv.measure(
-                                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
-                                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
-                        int th = tv.getMeasuredHeight();
-                        if (th <= 0) {
-                            th = dp(ctx, 16);
-                        }
-                        tv.setX(btn.getLeft());
-                        tv.setY(btn.getTop() - th - dp(ctx, 3));
-                        XposedBridge.log("[FanRpm] gc panel placed above switch"
-                                + " btnTop=" + btn.getTop()
-                                + " btnLeft=" + btn.getLeft()
-                                + " h=" + th
-                                + " x=" + tv.getX() + " y=" + tv.getY()
-                                + " parent=" + bg.getClass().getSimpleName());
+                    ViewParent fp = fan.getParent();
+                    if (!(fp instanceof ViewGroup)) {
+                        XposedBridge.log("[FanRpm] gc panel: fan parent invalid");
+                        return;
                     }
+                    ViewGroup fb = (ViewGroup) fp;
+                    if (fb.findViewWithTag(TAG) != null) {
+                        return;
+                    }
+                    fb.addView(tv);
+                    tv.measure(
+                            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+                            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+                    int tw = tv.getMeasuredWidth();
+                    int th = tv.getMeasuredHeight();
+                    if (tw <= 0) {
+                        tw = dp(ctx, 60);
+                    }
+                    if (th <= 0) {
+                        th = dp(ctx, 16);
+                    }
+
+                    int fw = fan.getWidth();
+                    if (fw <= 0) {
+                        fw = dp(ctx, 90);
+                    }
+                    float x = fan.getLeft() + (fw - tw) / 2f;
+                    float y = fan.getBottom() + dp(ctx, 2);
+                    if (x < 0) {
+                        x = 0;
+                    }
+                    tv.setX(x);
+                    tv.setY(y);
+                    XposedBridge.log("[FanRpm] gc panel below fan"
+                            + " fanL=" + fan.getLeft() + " fanB=" + fan.getBottom()
+                            + " fanW=" + fw + " tw=" + tw + " th=" + th
+                            + " x=" + x + " y=" + y);
                     bind(tv);
                 } catch (Throwable t) {
                     XposedBridge.log("[FanRpm] gc panel place: " + t);
                 }
             }
         });
-        tv.setTag(TAG);
     }
 
-    /** 递归找两段式开关（关/开） */
-    private static View findSwitch(ViewGroup g, int depth) {
-        if (depth > 8) {
-            return null;
-        }
-        for (int i = 0; i < g.getChildCount(); i++) {
-            View c = g.getChildAt(i);
-            String n = c.getClass().getName();
-            String simple = n.substring(n.lastIndexOf('.') + 1);
-            if (depth <= 5) {
-                XposedBridge.log("[FanRpm] gcv " + depth + ":" + i + " " + simple
-                        + " id=0x" + Integer.toHexString(c.getId()));
-            }
-            String low = simple.toLowerCase();
-            if (low.contains("movebool") || low.contains("switch")
-                    || low.contains("segment") || low.contains("boolbtn")) {
-                XposedBridge.log("[FanRpm] gcv MATCH " + simple);
-                return c;
-            }
-            if (c instanceof ViewGroup) {
-                View r = findSwitch((ViewGroup) c, depth + 1);
-                if (r != null) {
-                    return r;
-                }
-            }
-        }
-        return null;
-    }
 
     // ==================================================== 控制台
 
