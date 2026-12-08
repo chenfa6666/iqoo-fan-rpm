@@ -236,13 +236,11 @@ public class MainHook implements IXposedHookLoadPackage {
                         th = dp(ctx, 16);
                     }
 
-                    int fw = fan.getWidth();
-                    if (fw <= 0) {
-                        fw = dp(ctx, 90);
-                    }
-                    float x = fan.getLeft() + (fw - tw) / 2f;
-                    // 收进风扇底部内侧一点，避免压到下面的"关/开"按钮
-                    float y = fan.getBottom() - th - dp(ctx, 2);
+                    // CoolingFanAnimateView 多半撑满容器，getWidth() 是容器宽度而非
+                    // 风扇图标宽度，居中计算会把文字推到卡片中间偏右，改用固定左边距
+                    float x = dp(ctx, 8);
+                    // 风扇底边下方 1dp
+                    float y = fan.getBottom() + dp(ctx, 1);
                     if (x < 0) {
                         x = 0;
                     }
@@ -253,7 +251,8 @@ public class MainHook implements IXposedHookLoadPackage {
                     tv.setY(y);
                     XposedBridge.log("[FanRpm] gc panel below fan"
                             + " fanL=" + fan.getLeft() + " fanB=" + fan.getBottom()
-                            + " fanW=" + fw + " tw=" + tw + " th=" + th
+                            + " fanW=" + fan.getWidth() + " fanH=" + fan.getHeight()
+                            + " tw=" + tw + " th=" + th
                             + " x=" + x + " y=" + y);
                     bind(tv);
                 } catch (Throwable t) {
