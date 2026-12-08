@@ -241,9 +241,13 @@ public class MainHook implements IXposedHookLoadPackage {
                         fw = dp(ctx, 90);
                     }
                     float x = fan.getLeft() + (fw - tw) / 2f;
-                    float y = fan.getBottom() + dp(ctx, 2);
+                    // 收进风扇底部内侧一点，避免压到下面的"关/开"按钮
+                    float y = fan.getBottom() - th - dp(ctx, 2);
                     if (x < 0) {
                         x = 0;
+                    }
+                    if (y < 0) {
+                        y = 0;
                     }
                     tv.setX(x);
                     tv.setY(y);
