@@ -514,6 +514,10 @@ public class MainHook implements IXposedHookLoadPackage {
         tv.setGravity(Gravity.CENTER);
         tv.setIncludeFontPadding(false);
         tv.setPadding(dp(ctx, 7), dp(ctx, 2), dp(ctx, 7), dp(ctx, 2));
+        // 固定最小宽度：让"停止"和"8440 RPM"占据同样宽的底色块，
+        // 文字在其中居中，切换状态时不会忽宽忽窄
+        tv.setMinWidth(dp(ctx, 78));
+        tv.setSingleLine(true);
 
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(0x4D000000);
