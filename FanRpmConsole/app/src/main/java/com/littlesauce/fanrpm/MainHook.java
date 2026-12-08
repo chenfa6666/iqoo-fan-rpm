@@ -241,42 +241,29 @@ public class MainHook implements IXposedHookLoadPackage {
                         th = dp(ctx, 16);
                     }
 
-                    // 对齐下方"关/开"按钮的左边缘（该按钮在 CoolingFanView 外部，
-                    // 拿不到引用，按视觉实测的固定左边距）
-                    float x = dp(ctx, 14);
-                    // 文字底部越过风扇底边约 8dp，落在风扇与关/开之间的留白正中
+                    // 中心对准风扇图标：CoolingFanAnimateView 撑满容器，
+                    // getWidth() 是容器宽度，没法用它算图标中心，
+                    // 按视觉实测取容器左起 34dp（风扇图标圆心）
+                    final float centerX = dp(ctx, 34);
                     float y = fan.getBottom() - th + dp(ctx, 8);
-                    if (x < 0) {
-                        x = 0;
-                    }
                     if (y < 0) {
                         y = 0;
                     }
-                    tv.setX(x);
+                    tv.setX(centerX - tw / 2f);
                     tv.setY(y);
-                    // 中心点锁死：文本宽度变化时向左右对称扩展，
-                    // 而不是只往右边长
+                    // 文本宽度变化时以 centerX 为轴左右对称扩展
                     tv.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
-                        private boolean inited = false;
-                        private float centerX = 0f;
-
                         @Override
                         public void onLayoutChange(View v, int l, int t, int r, int b,
                                                    int ol, int ot, int or, int ob) {
-                            int w = r - l;
-                            if (!inited) {
-                                centerX = v.getX() + w / 2f;
-                                inited = true;
-                                return;
-                            }
-                            v.setX(centerX - w / 2f);
+                            v.setX(centerX - (r - l) / 2f);
                         }
                     });
                     XposedBridge.log("[FanRpm] gc panel below fan"
-                            + " fanL=" + fan.getLeft() + " fanB=" + fan.getBottom()
+                            + " fanB=" + fan.getBottom()
                             + " fanW=" + fan.getWidth() + " fanH=" + fan.getHeight()
                             + " tw=" + tw + " th=" + th
-                            + " x=" + x + " y=" + y);
+                            + " cx=" + centerX + " x=" + tv.getX() + " y=" + y);
                     bind(tv);
                 } catch (Throwable t) {
                     XposedBridge.log("[FanRpm] gc panel place: " + t);
