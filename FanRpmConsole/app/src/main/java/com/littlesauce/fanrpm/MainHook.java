@@ -209,7 +209,18 @@ public class MainHook implements IXposedHookLoadPackage {
             public void run() {
                 try {
                     ViewParent vp = root.getParent();
-                    View btn = (vp instanceof ViewGroup) ? findSwitch((ViewGroup) vp, 0) : null;
+                    XposedBridge.log("[FanRpm] gc panel: root=" + root.getClass().getSimpleName()
+                            + " parent=" + (vp == null ? "null" : vp.getClass().getName()));
+                    View btn = null;
+                    if (vp instanceof ViewGroup) {
+                        btn = findSwitch((ViewGroup) vp, 0);
+                    } else if (vp != null && vp instanceof View) {
+                        // 父不是 ViewGroup，但可能有兄弟节点，换从祖父层找
+                        ViewParent gp = ((View) vp).getParent();
+                        if (gp instanceof ViewGroup) {
+                            btn = findSwitch((ViewGroup) gp, 0);
+                        }
+                    }
                     if (btn == null) {
                         XposedBridge.log("[FanRpm] gc panel: switch not found, fallback bottom-start");
                         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2);
