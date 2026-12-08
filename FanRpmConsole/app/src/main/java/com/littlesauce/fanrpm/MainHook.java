@@ -204,6 +204,8 @@ public class MainHook implements IXposedHookLoadPackage {
         }
         final Context ctx = root.getContext();
         final TextView tv = buildView(ctx);
+        // 这个界面不需要半透明底色块，文字直接压在卡片上
+        tv.setBackground(null);
 
         root.post(new Runnable() {
             @Override
