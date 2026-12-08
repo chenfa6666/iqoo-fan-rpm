@@ -158,12 +158,25 @@ public class MainHook implements IXposedHookLoadPackage {
                         XposedBridge.log("[FanRpm] gc settings: title null");
                         return;
                     }
+                    // 同 panel：addView 后未 layout，宽高都是 0，先 measure
+                    tv.measure(
+                            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+                            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+                    int tw = tv.getMeasuredWidth();
+                    int th = tv.getMeasuredHeight();
+                    if (tw <= 0) {
+                        tw = dp(ctx, 60);
+                    }
+                    if (th <= 0) {
+                        th = dp(ctx, 16);
+                    }
+
                     int gap = dp(ctx, 8);
                     float x = title.getRight() + gap;
                     // 别压到开关
-                    if (sw != null) {
-                        float limit = sw.getLeft() - tv.getWidth() - gap;
-                        if (sw.getLeft() > 0 && x > limit) {
+                    if (sw != null && sw.getLeft() > 0) {
+                        float limit = sw.getLeft() - tw - gap;
+                        if (x > limit) {
                             x = limit;
                         }
                     }
@@ -171,9 +184,9 @@ public class MainHook implements IXposedHookLoadPackage {
                         x = 0;
                     }
                     tv.setX(x);
-                    tv.setY(title.getTop() + (title.getHeight() - tv.getHeight()) / 2f);
+                    tv.setY(title.getTop() + (title.getHeight() - th) / 2f);
                     XposedBridge.log("[FanRpm] gc settings placed x=" + x
-                            + " y=" + tv.getY() + " titleR=" + title.getRight());
+                            + " y=" + tv.getY() + " w=" + tw + " titleR=" + title.getRight());
                 } catch (Throwable t) {
                     XposedBridge.log("[FanRpm] gc settings place: " + t);
                 }
@@ -211,10 +224,21 @@ public class MainHook implements IXposedHookLoadPackage {
                         }
                         ViewGroup bg = (ViewGroup) bp;
                         bg.addView(tv);
+                        // addView 之后还没 layout，getHeight() 是 0，
+                        // 用它算偏移会退化成按钮原位（压住开关），先手动 measure
+                        tv.measure(
+                                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+                                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+                        int th = tv.getMeasuredHeight();
+                        if (th <= 0) {
+                            th = dp(ctx, 16);
+                        }
                         tv.setX(btn.getLeft());
-                        tv.setY(btn.getTop() - tv.getHeight() - dp(ctx, 2));
+                        tv.setY(btn.getTop() - th - dp(ctx, 3));
                         XposedBridge.log("[FanRpm] gc panel placed above switch"
                                 + " btnTop=" + btn.getTop()
+                                + " btnLeft=" + btn.getLeft()
+                                + " h=" + th
                                 + " x=" + tv.getX() + " y=" + tv.getY()
                                 + " parent=" + bg.getClass().getSimpleName());
                     }
