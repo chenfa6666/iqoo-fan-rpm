@@ -254,6 +254,24 @@ public class MainHook implements IXposedHookLoadPackage {
                     }
                     tv.setX(x);
                     tv.setY(y);
+                    // 中心点锁死：文本宽度变化时向左右对称扩展，
+                    // 而不是只往右边长
+                    tv.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                        private boolean inited = false;
+                        private float centerX = 0f;
+
+                        @Override
+                        public void onLayoutChange(View v, int l, int t, int r, int b,
+                                                   int ol, int ot, int or, int ob) {
+                            int w = r - l;
+                            if (!inited) {
+                                centerX = v.getX() + w / 2f;
+                                inited = true;
+                                return;
+                            }
+                            v.setX(centerX - w / 2f);
+                        }
+                    });
                     XposedBridge.log("[FanRpm] gc panel below fan"
                             + " fanL=" + fan.getLeft() + " fanB=" + fan.getBottom()
                             + " fanW=" + fan.getWidth() + " fanH=" + fan.getHeight()
