@@ -16,6 +16,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
@@ -181,20 +182,70 @@ public class MainHook implements IXposedHookLoadPackage {
         bind(tv);
     }
 
-    /** 截图 1：性能面板的风扇卡片，贴右上角，避开中间的风扇动画 */
-    private static void injectGcPanel(ViewGroup root) {
+    /** 截图 1：性能面板的风扇卡片，贴在"关/开"按钮正上方 */
+    private static void injectGcPanel(final ViewGroup root) {
         if (root.findViewWithTag(TAG) != null) {
             return;
         }
-        Context ctx = root.getContext();
-        TextView tv = buildView(ctx);
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2);
-        lp.gravity = Gravity.TOP | Gravity.END;
-        lp.topMargin = dp(ctx, 8);
-        lp.rightMargin = dp(ctx, 10);
-        root.addView(tv, lp);
-        bind(tv);
-        XposedBridge.log("[FanRpm] gc panel injected top-end");
+        final Context ctx = root.getContext();
+        final TextView tv = buildView(ctx);
+
+        // 构造器返回时父容器可能还在 inflate，等一拍再找开关
+        root.post(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    ViewParent vp = root.getParent();
+                    View btn = (vp instanceof ViewGroup) ? findSwitch((ViewGroup) vp, 0) : null;
+                    if (btn == null) {
+                        XposedBridge.log("[FanRpm] gc panel: switch not found, fallback bottom-start");
+                        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2);
+                        lp.gravity = Gravity.BOTTOM | Gravity.START;
+                        lp.bottomMargin = dp(ctx, 4);
+                        lp.leftMargin = dp(ctx, 12);
+                        root.addView(tv, lp);
+                    } else {
+                        ViewParent bp = btn.getParent();
+                        if (!(bp instanceof ViewGroup)) {
+                            return;
+                        }
+                        ViewGroup bg = (ViewGroup) bp;
+                        bg.addView(tv);
+                        tv.setX(btn.getLeft());
+                        tv.setY(btn.getTop() - tv.getHeight() - dp(ctx, 2));
+                        XposedBridge.log("[FanRpm] gc panel placed above switch"
+                                + " btnTop=" + btn.getTop()
+                                + " x=" + tv.getX() + " y=" + tv.getY()
+                                + " parent=" + bg.getClass().getSimpleName());
+                    }
+                    bind(tv);
+                } catch (Throwable t) {
+                    XposedBridge.log("[FanRpm] gc panel place: " + t);
+                }
+            }
+        });
+        tv.setTag(TAG);
+    }
+
+    /** 递归找两段式开关（关/开） */
+    private static View findSwitch(ViewGroup g, int depth) {
+        if (depth > 6) {
+            return null;
+        }
+        for (int i = 0; i < g.getChildCount(); i++) {
+            View c = g.getChildAt(i);
+            String n = c.getClass().getName();
+            if (n.endsWith("MoveBoolButton")) {
+                return c;
+            }
+            if (c instanceof ViewGroup) {
+                View r = findSwitch((ViewGroup) c, depth + 1);
+                if (r != null) {
+                    return r;
+                }
+            }
+        }
+        return null;
     }
 
     // ==================================================== 控制台
