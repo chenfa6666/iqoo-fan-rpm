@@ -223,6 +223,11 @@ public class MainHook implements IXposedHookLoadPackage {
                     if (fb.findViewWithTag(TAG) != null) {
                         return;
                     }
+                    // 同一实例可能被重复 add，先摘掉旧 parent
+                    ViewParent old = tv.getParent();
+                    if (old instanceof ViewGroup) {
+                        ((ViewGroup) old).removeView(tv);
+                    }
                     fb.addView(tv);
                     tv.measure(
                             View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
@@ -239,8 +244,8 @@ public class MainHook implements IXposedHookLoadPackage {
                     // 对齐下方"关/开"按钮的左边缘（该按钮在 CoolingFanView 外部，
                     // 拿不到引用，按视觉实测的固定左边距）
                     float x = dp(ctx, 14);
-                    // 文字底部落在风扇底边，再往下会和"关/开"重叠
-                    float y = fan.getBottom() - th;
+                    // 文字底部越过风扇底边约 8dp，落在风扇与关/开之间的留白正中
+                    float y = fan.getBottom() - th + dp(ctx, 8);
                     if (x < 0) {
                         x = 0;
                     }
