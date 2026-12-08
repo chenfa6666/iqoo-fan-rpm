@@ -11,6 +11,7 @@ import android.hardware.SensorManager;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -68,7 +69,146 @@ public class MainHook implements IXposedHookLoadPackage {
             hookConsole();
         } else if (PKG_SETTINGS.equals(lp.packageName)) {
             hookSettings(lp);
+        } else if (PKG_GAMECUBE.equals(lp.packageName)) {
+            hookGameCube(lp);
         }
+    }
+
+    // ==================================================== 游戏魔盒
+
+    private static final String PKG_GAMECUBE = "com.vivo.gamecube";
+    private static final String CLS_FAN_ABS =
+            "com.vivo.gameassistant.coolingfan.CoolingFanAbsView";
+
+    /** 散热风扇设置页：标题行容器 / 标题 / 开关 */
+    private static final int ID_GC_TITLE_ROW = 0x7f0a0b40;
+    private static final int ID_GC_TITLE = 0x7f0a0221;
+    private static final int ID_GC_SWITCH = 0x7f0a0222;
+    /** 性能面板卡片：风扇动画所在容器 */
+    private static final int ID_GC_FAN_BOX = 0x7f0a05f0;
+
+    /** ConstraintLayout 的 connect 边常量 */
+    private static final int CS_TOP = 3;
+    private static final int CS_BOTTOM = 4;
+    private static final int CS_START = 6;
+    private static final int CS_END = 7;
+    private static final int CS_PARENT = 0;
+
+    /**
+     * 两个界面共用一个基类 CoolingFanAbsView，它在构造器里 inflate 布局，
+     * 所以 hook 构造器是最早能拿到完整视图树的位置。
+     */
+    private void hookGameCube(XC_LoadPackage.LoadPackageParam lp) {
+        XC_MethodHook cb = new XC_MethodHook() {
+            @Override
+            protected void afterHookedMethod(MethodHookParam p) {
+                try {
+                    onCoolingFanViewCreated(p.thisObject);
+                } catch (Throwable ignored) {
+                }
+            }
+        };
+        try {
+            XposedHelpers.findAndHookConstructor(CLS_FAN_ABS, lp.classLoader,
+                    Context.class, cb);
+            XposedBridge.log("[FanRpm] gc ctor(Context) hooked");
+        } catch (Throwable t) {
+            XposedBridge.log("[FanRpm] gc ctor1: " + t);
+        }
+        try {
+            XposedHelpers.findAndHookConstructor(CLS_FAN_ABS, lp.classLoader,
+                    Context.class, AttributeSet.class, cb);
+            XposedBridge.log("[FanRpm] gc ctor(Context,AttributeSet) hooked");
+        } catch (Throwable t) {
+            XposedBridge.log("[FanRpm] gc ctor2: " + t);
+        }
+    }
+
+    private static void onCoolingFanViewCreated(Object view) {
+        if (!(view instanceof ViewGroup)) {
+            return;
+        }
+        String cn = view.getClass().getName();
+        ViewGroup root = (ViewGroup) view;
+        if (cn.endsWith("CoolingFanSettingsView")) {
+            injectGcSettings(root);
+        } else if (cn.endsWith("CoolingFanView")) {
+            injectGcPanel(root);
+        }
+    }
+
+    /** 截图 2：散热风扇设置页，插在"散热风扇"标题与开关之间 */
+    private static void injectGcSettings(ViewGroup root) {
+        View row = root.findViewById(ID_GC_TITLE_ROW);
+        if (!(row instanceof ViewGroup)) {
+            XposedBridge.log("[FanRpm] gc settings: title row not found");
+            return;
+        }
+        ViewGroup rg = (ViewGroup) row;
+        if (rg.findViewWithTag(TAG) != null) {
+            return;
+        }
+
+        Context ctx = root.getContext();
+        TextView tv = buildView(ctx);
+        tv.setId(View.generateViewId());
+        rg.addView(tv);
+
+        try {
+            Class<?> csCls = XposedHelpers.findClass(
+                    "androidx.constraintlayout.widget.ConstraintSet",
+                    root.getClass().getClassLoader());
+            Object cs = csCls.getConstructor().newInstance();
+            XposedHelpers.callMethod(cs, "clone", rg);
+            int id = tv.getId();
+            // 竖直方向与标题对齐
+            XposedHelpers.callMethod(cs, "connect", id, CS_TOP, ID_GC_TITLE, CS_TOP);
+            XposedHelpers.callMethod(cs, "connect", id, CS_BOTTOM, ID_GC_TITLE, CS_BOTTOM);
+            // 水平方向夹在标题与开关中间
+            XposedHelpers.callMethod(cs, "connect", id, CS_START, ID_GC_TITLE, CS_END);
+            XposedHelpers.callMethod(cs, "connect", id, CS_END, ID_GC_SWITCH, CS_START);
+            XposedHelpers.callMethod(cs, "applyTo", rg);
+            XposedBridge.log("[FanRpm] gc settings injected (constrained)");
+        } catch (Throwable t) {
+            XposedBridge.log("[FanRpm] gc settings constrain: " + t);
+        }
+        bind(tv);
+    }
+
+    /** 截图 1：性能面板的风扇卡片，贴在风扇动画上方居中 */
+    private static void injectGcPanel(ViewGroup root) {
+        View box = root.findViewById(ID_GC_FAN_BOX);
+        if (!(box instanceof ViewGroup)) {
+            XposedBridge.log("[FanRpm] gc panel: fan box not found");
+            return;
+        }
+        ViewGroup bg = (ViewGroup) box;
+        if (bg.findViewWithTag(TAG) != null) {
+            return;
+        }
+
+        Context ctx = root.getContext();
+        TextView tv = buildView(ctx);
+        tv.setId(View.generateViewId());
+        bg.addView(tv);
+
+        try {
+            Class<?> csCls = XposedHelpers.findClass(
+                    "androidx.constraintlayout.widget.ConstraintSet",
+                    root.getClass().getClassLoader());
+            Object cs = csCls.getConstructor().newInstance();
+            XposedHelpers.callMethod(cs, "clone", bg);
+            int id = tv.getId();
+            XposedHelpers.callMethod(cs, "connect", id, CS_TOP, CS_PARENT, CS_TOP);
+            XposedHelpers.callMethod(cs, "connect", id, CS_START, CS_PARENT, CS_START);
+            XposedHelpers.callMethod(cs, "connect", id, CS_END, CS_PARENT, CS_END);
+            XposedHelpers.callMethod(cs, "setMargin", id, CS_TOP, dp(ctx, 6));
+            XposedHelpers.callMethod(cs, "applyTo", bg);
+            XposedBridge.log("[FanRpm] gc panel injected");
+        } catch (Throwable t) {
+            XposedBridge.log("[FanRpm] gc panel constrain: " + t);
+        }
+        bind(tv);
     }
 
     // ==================================================== 控制台

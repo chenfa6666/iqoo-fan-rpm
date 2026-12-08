@@ -4,5 +4,6 @@
     <string-array name="xposed_scope">
         <item>com.vivo.vivoconsole</item>
         <item>com.android.settings</item>
+        <item>com.vivo.gamecube</item>
     </string-array>
 </resources>
