@@ -253,13 +253,21 @@ public class MainHook implements IXposedHookLoadPackage {
 
     /** 递归找两段式开关（关/开） */
     private static View findSwitch(ViewGroup g, int depth) {
-        if (depth > 6) {
+        if (depth > 8) {
             return null;
         }
         for (int i = 0; i < g.getChildCount(); i++) {
             View c = g.getChildAt(i);
             String n = c.getClass().getName();
-            if (n.endsWith("MoveBoolButton")) {
+            String simple = n.substring(n.lastIndexOf('.') + 1);
+            if (depth <= 5) {
+                XposedBridge.log("[FanRpm] gcv " + depth + ":" + i + " " + simple
+                        + " id=0x" + Integer.toHexString(c.getId()));
+            }
+            String low = simple.toLowerCase();
+            if (low.contains("movebool") || low.contains("switch")
+                    || low.contains("segment") || low.contains("boolbtn")) {
+                XposedBridge.log("[FanRpm] gcv MATCH " + simple);
                 return c;
             }
             if (c instanceof ViewGroup) {
