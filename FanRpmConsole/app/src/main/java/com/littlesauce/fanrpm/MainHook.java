@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.Bitmap;
@@ -363,7 +364,7 @@ public class MainHook implements IXposedHookLoadPackage {
     }
 
 
-    /** 画一个三叶片风扇图标（状态栏白色线条风格） */
+    /** 画一个五叶风扇图标：宽扇形叶片 + 中心轴孔 */
     private static Drawable makeFanIcon(Context ctx, int sizePx, int color) {
         if (sizePx <= 0) {
             sizePx = 36;
@@ -376,23 +377,41 @@ public class MainHook implements IXposedHookLoadPackage {
 
         float cx = sizePx / 2f;
         float cy = sizePx / 2f;
-        float r = sizePx * 0.46f;
+        float r = sizePx * 0.47f;        // 外半径
+        float inR = sizePx * 0.10f;      // 叶片内缘（轴孔外沿）
+        float span = 52f;                // 每片占 52°，5 片共 260°，留 20° 间隙
+
+        RectF outerRect = new RectF(cx - r, cy - r, cx + r, cy + r);
+        RectF innerRect = new RectF(cx - inR, cy - inR, cx + inR, cy + inR);
 
         for (int i = 0; i < 5; i++) {
             c.save();
             c.rotate(i * 72f, cx, cy);
+
             Path path = new Path();
-            path.moveTo(cx, cy);
-            // 5 片时每片只占 72°，叶片比 3 片时窄一档，避免连成一块
-            path.quadTo(cx + r * 0.44f, cy - r * 0.92f, cx + r * 0.10f, cy - r);
-            path.quadTo(cx - r * 0.26f, cy - r * 0.78f, cx, cy);
+            // 内缘起点（-90° 即正上方）
+            path.moveTo(cx, cy - inR);
+            // 直线拉到外缘
+            path.lineTo(cx, cy - r);
+            // 外弧顺时针扫过 span
+            path.arcTo(outerRect, -90f, span, false);
+            // 拉回内缘终点
+            float endDeg = -90f + span;
+            double rad = Math.toRadians(endDeg);
+            path.lineTo(cx + (float) (inR * Math.cos(rad)),
+                    cy + (float) (inR * Math.sin(rad)));
+            // 内弧逆时针收回
+            path.arcTo(innerRect, endDeg, -span, false);
+            path.close();
+
             c.drawPath(path, p);
             c.restore();
         }
-        // 中心挖一个小孔，看起来像轴心
+
+        // 轴孔：挖出透明小圆
         p.setColor(0x00000000);
         p.setStyle(Paint.Style.FILL);
-        c.drawCircle(cx, cy, r * 0.15f, p);
+        c.drawCircle(cx, cy, inR * 0.72f, p);
 
         return new BitmapDrawable(ctx.getResources(), bmp);
     }
