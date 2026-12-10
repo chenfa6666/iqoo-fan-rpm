@@ -2,6 +2,12 @@ package com.littlesauce.fanrpm;
 
 import android.app.Activity;
 import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.hardware.Sensor;
@@ -134,6 +140,14 @@ public class MainHook implements IXposedHookLoadPackage {
         tv.setSingleLine(true);
         // 状态栏很窄，去掉背景，右侧留 6dp 与剪切板图标隔开
         tv.setPadding(dp(ctx, 4), 0, dp(ctx, 6), 0);
+        // 前面挂一个风扇图标
+        try {
+            Drawable icon = makeFanIcon(ctx, dp(ctx, 13), 0xE6FFFFFF);
+            tv.setCompoundDrawablesWithIntrinsicBounds(icon, null, null, null);
+            tv.setCompoundDrawablePadding(dp(ctx, 3));
+        } catch (Throwable t) {
+            XposedBridge.log("[FanRpm] desk icon: " + t);
+        }
 
         actions.addView(tv, 0);
         bind(tv);
@@ -279,7 +293,7 @@ public class MainHook implements IXposedHookLoadPackage {
         SeekBar seek = new SeekBar(ctx);
         seek.setMax(100);
         seek.setProgress(readSecure(ctx, K_FAN_PROGRESS, 100));
-        seek.setPadding(dp(ctx, 2), 0, dp(ctx, 2), 0);
+        seek.setPadding(dp(ctx, 12), 0, dp(ctx, 12), 0);
         boolean fastInit = nearestModeIndex(curMode) == 2;
         seek.setEnabled(fastInit);
         seek.setAlpha(fastInit ? 1f : 0.35f);
@@ -349,8 +363,40 @@ public class MainHook implements IXposedHookLoadPackage {
     }
 
 
-    private static void updatePopupRpm(Context ctx, TextView tv) {
-        int rpm = readSettings(ctx);
+    /** 画一个三叶片风扇图标（状态栏白色线条风格） */
+    private static Drawable makeFanIcon(Context ctx, int sizePx, int color) {
+        if (sizePx <= 0) {
+            sizePx = 36;
+        }
+        Bitmap bmp = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(bmp);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setColor(color);
+        p.setStyle(Paint.Style.FILL);
+
+        float cx = sizePx / 2f;
+        float cy = sizePx / 2f;
+        float r = sizePx * 0.46f;
+
+        for (int i = 0; i < 3; i++) {
+            c.save();
+            c.rotate(i * 120f, cx, cy);
+            Path path = new Path();
+            path.moveTo(cx, cy);
+            path.quadTo(cx + r * 0.60f, cy - r * 0.88f, cx + r * 0.14f, cy - r);
+            path.quadTo(cx - r * 0.40f, cy - r * 0.74f, cx, cy);
+            c.drawPath(path, p);
+            c.restore();
+        }
+        // 中心挖一个小孔，看起来像轴心
+        p.setColor(0x00000000);
+        p.setStyle(Paint.Style.FILL);
+        c.drawCircle(cx, cy, r * 0.15f, p);
+
+        return new BitmapDrawable(ctx.getResources(), bmp);
+    }
+
+    private static void updatePopupRpm(Context ctx, TextView tv) {        int rpm = readSettings(ctx);
         if (rpm < 0) {
             tv.setText("-- RPM");
         } else if (rpm == 0) {
