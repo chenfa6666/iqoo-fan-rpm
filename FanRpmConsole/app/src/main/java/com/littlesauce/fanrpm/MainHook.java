@@ -132,7 +132,7 @@ public class MainHook implements IXposedHookLoadPackage {
         TextView tv = new TextView(ctx);
         tv.setTag(TAG);
         tv.setText("-- RPM");
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9f);
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
         tv.setTextColor(0xE6FFFFFF);
         tv.setTypeface(Typeface.DEFAULT_BOLD);
         tv.setGravity(Gravity.CENTER);
@@ -142,7 +142,7 @@ public class MainHook implements IXposedHookLoadPackage {
         tv.setPadding(dp(ctx, 4), 0, dp(ctx, 6), 0);
         // 前面挂一个风扇图标
         try {
-            Drawable icon = makeFanIcon(ctx, dp(ctx, 13), 0xE6FFFFFF);
+            Drawable icon = makeFanIcon(ctx, dp(ctx, 18), 0xE6FFFFFF);
             tv.setCompoundDrawablesWithIntrinsicBounds(icon, null, null, null);
             tv.setCompoundDrawablePadding(dp(ctx, 3));
         } catch (Throwable t) {
@@ -378,13 +378,14 @@ public class MainHook implements IXposedHookLoadPackage {
         float cy = sizePx / 2f;
         float r = sizePx * 0.46f;
 
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 5; i++) {
             c.save();
-            c.rotate(i * 120f, cx, cy);
+            c.rotate(i * 72f, cx, cy);
             Path path = new Path();
             path.moveTo(cx, cy);
-            path.quadTo(cx + r * 0.60f, cy - r * 0.88f, cx + r * 0.14f, cy - r);
-            path.quadTo(cx - r * 0.40f, cy - r * 0.74f, cx, cy);
+            // 5 片时每片只占 72°，叶片比 3 片时窄一档，避免连成一块
+            path.quadTo(cx + r * 0.44f, cy - r * 0.92f, cx + r * 0.10f, cy - r);
+            path.quadTo(cx - r * 0.26f, cy - r * 0.78f, cx, cy);
             c.drawPath(path, p);
             c.restore();
         }
