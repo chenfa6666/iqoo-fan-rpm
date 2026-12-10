@@ -18,6 +18,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.PopupWindow;
 import android.widget.TextView;
 
 import java.io.BufferedReader;
@@ -134,8 +136,225 @@ public class MainHook implements IXposedHookLoadPackage {
 
         actions.addView(tv, 0);
         bind(tv);
+        // 点击弹出风扇控制面板
+        tv.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    showDeskFanPanel(v);
+                } catch (Throwable t) {
+                    XposedBridge.log("[FanRpm] desk popup: " + t);
+                }
+            }
+        });
         XposedBridge.log("[FanRpm] desk: rpm inserted at index 0, children="
                 + actions.getChildCount());
+    }
+
+    // ==================================================== 状态栏风扇面板
+
+    /* 控制台写入的键（Settings.Secure） */
+    private static final String K_FAN_SWITCH = "vivo_cooling_fan_switch";
+    private static final String K_FAN_SWITCH_STATE = "vivo_cooling_fan_switch_state";
+    private static final String K_FAN_MODE = "vivo_cooling_fan_mode_selection";
+    private static final String K_FAN_AUTO_STOP = "vivo_cooling_fan_auto_stop_switch_state";
+
+    private static final int MODE_LOW = 0;
+    private static final int MODE_SMART = 50;
+    private static final int MODE_FAST = 100;
+
+    private static void showDeskFanPanel(final View anchor) {
+        final Context ctx = anchor.getContext();
+        int cText = 0xFFF0F0F0;
+        int cSub = 0x99FFFFFF;
+        int cAccent = 0xFFFFD54A;
+
+        LinearLayout panel = new LinearLayout(ctx);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(ctx, 18), dp(ctx, 14), dp(ctx, 18), dp(ctx, 14));
+
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(0xF2181818);
+        bg.setCornerRadius(dp(ctx, 16));
+        bg.setStroke(dp(ctx, 1), 0x33FFFFFF);
+        panel.setBackground(bg);
+
+        // 标题行
+        LinearLayout head = new LinearLayout(ctx);
+        head.setOrientation(LinearLayout.HORIZONTAL);
+        TextView title = new TextView(ctx);
+        title.setText("散热风扇");
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+        title.setTextColor(cText);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        head.addView(title, new LinearLayout.LayoutParams(0, -2, 1f));
+
+        final TextView rpmVal = new TextView(ctx);
+        rpmVal.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+        rpmVal.setTextColor(cAccent);
+        rpmVal.setTypeface(Typeface.DEFAULT_BOLD);
+        head.addView(rpmVal);
+        panel.addView(head);
+
+        // 分隔
+        panel.addView(divider(ctx));
+
+        // 模式选择
+        TextView modeLabel = new TextView(ctx);
+        modeLabel.setText("模式选择");
+        modeLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        modeLabel.setTextColor(cSub);
+        modeLabel.setPadding(0, dp(ctx, 10), 0, dp(ctx, 6));
+        panel.addView(modeLabel);
+
+        final LinearLayout modeRow = new LinearLayout(ctx);
+        modeRow.setOrientation(LinearLayout.HORIZONTAL);
+        String[] names = {"低噪音", "智能", "疾速"};
+        final int[] values = {MODE_LOW, MODE_SMART, MODE_FAST};
+        final TextView[] btns = new TextView[3];
+        final int curMode = readSecure(ctx, K_FAN_MODE, MODE_SMART);
+        for (int i = 0; i < 3; i++) {
+            final int idx = i;
+            TextView b = new TextView(ctx);
+            b.setText(names[i]);
+            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+            b.setGravity(Gravity.CENTER);
+            b.setPadding(0, dp(ctx, 9), 0, dp(ctx, 9));
+            b.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    writeSecure(ctx, K_FAN_MODE, values[idx]);
+                    styleModeBtns(ctx, btns, values, idx);
+                }
+            });
+            btns[i] = b;
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
+            if (i > 0) {
+                lp.setMargins(dp(ctx, 6), 0, 0, 0);
+            }
+            modeRow.addView(b, lp);
+        }
+        panel.addView(modeRow);
+        styleModeBtns(ctx, btns, values, nearestModeIndex(curMode));
+
+        // 自动启停
+        panel.addView(divider(ctx));
+        LinearLayout stopRow = new LinearLayout(ctx);
+        stopRow.setOrientation(LinearLayout.HORIZONTAL);
+        stopRow.setGravity(Gravity.CENTER_VERTICAL);
+        stopRow.setPadding(0, dp(ctx, 10), 0, dp(ctx, 4));
+
+        TextView stopLabel = new TextView(ctx);
+        stopLabel.setText("根据温度自动启停");
+        stopLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+        stopLabel.setTextColor(cText);
+        stopRow.addView(stopLabel, new LinearLayout.LayoutParams(0, -2, 1f));
+
+        final TextView stopBtn = new TextView(ctx);
+        stopBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        stopBtn.setGravity(Gravity.CENTER);
+        stopBtn.setPadding(dp(ctx, 14), dp(ctx, 6), dp(ctx, 14), dp(ctx, 6));
+        final int[] autoStop = {readSecure(ctx, K_FAN_AUTO_STOP, 1)};
+        renderToggle(ctx, stopBtn, autoStop[0] == 1);
+        stopBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                autoStop[0] = autoStop[0] == 1 ? 0 : 1;
+                writeSecure(ctx, K_FAN_AUTO_STOP, autoStop[0]);
+                renderToggle(ctx, stopBtn, autoStop[0] == 1);
+            }
+        });
+        stopRow.addView(stopBtn);
+        panel.addView(stopRow);
+
+        int width = dp(ctx, 300);
+        final PopupWindow popup = new PopupWindow(panel, width, -2, true);
+        popup.setOutsideTouchable(true);
+        popup.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
+        // 面板比状态栏宽，向左偏移让它大致居中于图标行
+        int offsetX = -Math.max(0, width - dp(ctx, 120));
+        popup.showAsDropDown(anchor, offsetX, dp(ctx, 6));
+
+        // 打开时同步一次当前转速
+        updatePopupRpm(ctx, rpmVal);
+
+        popup.setOnDismissListener(new PopupWindow.OnDismissListener() {
+            @Override
+            public void onDismiss() {
+                rpmVal.setTag(null);
+            }
+        });
+    }
+
+    private static void updatePopupRpm(Context ctx, TextView tv) {
+        int rpm = readSettings(ctx);
+        if (rpm < 0) {
+            tv.setText("-- RPM");
+        } else if (rpm == 0) {
+            tv.setText("停止");
+        } else {
+            tv.setText(rpm + " RPM");
+        }
+    }
+
+    private static void styleModeBtns(Context ctx, TextView[] btns, int[] values, int sel) {
+        for (int i = 0; i < btns.length; i++) {
+            boolean on = i == sel;
+            GradientDrawable d = new GradientDrawable();
+            d.setCornerRadius(dp(ctx, 9));
+            if (on) {
+                d.setColor(0xFFFFD54A);
+                btns[i].setTextColor(0xFF1A1A1A);
+            } else {
+                d.setColor(0x22FFFFFF);
+                btns[i].setTextColor(0xCCFFFFFF);
+            }
+            btns[i].setBackground(d);
+        }
+    }
+
+    private static int nearestModeIndex(int mode) {
+        if (mode < 25) {
+            return 0;
+        }
+        if (mode < 75) {
+            return 1;
+        }
+        return 2;
+    }
+
+    private static void renderToggle(Context ctx, TextView btn, boolean on) {
+        GradientDrawable d = new GradientDrawable();
+        d.setCornerRadius(dp(ctx, 11));
+        d.setColor(on ? 0xFFFFD54A : 0x33FFFFFF);
+        btn.setBackground(d);
+        btn.setText(on ? "开" : "关");
+        btn.setTextColor(on ? 0xFF1A1A1A : 0xCCFFFFFF);
+    }
+
+    private static View divider(Context ctx) {
+        View v = new View(ctx);
+        v.setBackgroundColor(0x22FFFFFF);
+        v.setLayoutParams(new LinearLayout.LayoutParams(-1, dp(ctx, 1)));
+        return v;
+    }
+
+    /** 写 Settings.Secure；SystemUI 是 system uid，具备 WRITE_SECURE_SETTINGS */
+    private static void writeSecure(Context ctx, String key, int value) {
+        try {
+            Settings.Secure.putInt(ctx.getContentResolver(), key, value);
+            XposedBridge.log("[FanRpm] desk write " + key + "=" + value);
+        } catch (Throwable t) {
+            XposedBridge.log("[FanRpm] desk write fail: " + t);
+        }
+    }
+
+    private static int readSecure(Context ctx, String key, int def) {
+        try {
+            return Settings.Secure.getInt(ctx.getContentResolver(), key, def);
+        } catch (Throwable t) {
+            return def;
+        }
     }
 
     // ==================================================== 游戏魔盒
