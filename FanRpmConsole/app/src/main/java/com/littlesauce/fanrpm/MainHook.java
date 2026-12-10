@@ -20,6 +20,7 @@ import android.view.ViewParent;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
+import android.widget.SeekBar;
 import android.widget.TextView;
 
 import java.io.BufferedReader;
@@ -162,49 +163,48 @@ public class MainHook implements IXposedHookLoadPackage {
     private static final int MODE_LOW = 0;
     private static final int MODE_SMART = 50;
     private static final int MODE_FAST = 100;
+    private static final String K_FAN_PROGRESS = "vivo_cooling_fan_mode_progress";
 
     private static void showDeskFanPanel(final View anchor) {
         final Context ctx = anchor.getContext();
         int cText = 0xFFF0F0F0;
         int cSub = 0x99FFFFFF;
         int cAccent = 0xFFFFD54A;
+        int padH = dp(ctx, 14);
+        int padV = dp(ctx, 10);
 
         LinearLayout panel = new LinearLayout(ctx);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setPadding(dp(ctx, 18), dp(ctx, 14), dp(ctx, 18), dp(ctx, 14));
+        panel.setPadding(padH, padV, padH, padV);
 
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(0xF2181818);
-        bg.setCornerRadius(dp(ctx, 16));
+        bg.setCornerRadius(dp(ctx, 14));
         bg.setStroke(dp(ctx, 1), 0x33FFFFFF);
         panel.setBackground(bg);
 
-        // 标题行
+        // ---------- 标题行 ----------
         LinearLayout head = new LinearLayout(ctx);
         head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+
         TextView title = new TextView(ctx);
         title.setText("散热风扇");
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
         title.setTextColor(cText);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         head.addView(title, new LinearLayout.LayoutParams(0, -2, 1f));
 
         final TextView rpmVal = new TextView(ctx);
-        rpmVal.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+        rpmVal.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
         rpmVal.setTextColor(cAccent);
         rpmVal.setTypeface(Typeface.DEFAULT_BOLD);
         head.addView(rpmVal);
         panel.addView(head);
-
-        // 分隔
         panel.addView(divider(ctx));
 
-        // 模式选择
-        TextView modeLabel = new TextView(ctx);
-        modeLabel.setText("模式选择");
-        modeLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
-        modeLabel.setTextColor(cSub);
-        modeLabel.setPadding(0, dp(ctx, 10), 0, dp(ctx, 6));
+        // ---------- 模式选择 ----------
+        TextView modeLabel = sectionLabel(ctx, "模式选择", cSub);
         panel.addView(modeLabel);
 
         final LinearLayout modeRow = new LinearLayout(ctx);
@@ -217,9 +217,9 @@ public class MainHook implements IXposedHookLoadPackage {
             final int idx = i;
             TextView b = new TextView(ctx);
             b.setText(names[i]);
-            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
             b.setGravity(Gravity.CENTER);
-            b.setPadding(0, dp(ctx, 9), 0, dp(ctx, 9));
+            b.setPadding(0, dp(ctx, 7), 0, dp(ctx, 7));
             b.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -230,30 +230,52 @@ public class MainHook implements IXposedHookLoadPackage {
             btns[i] = b;
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
             if (i > 0) {
-                lp.setMargins(dp(ctx, 6), 0, 0, 0);
+                lp.setMargins(dp(ctx, 5), 0, 0, 0);
             }
             modeRow.addView(b, lp);
         }
         panel.addView(modeRow);
         styleModeBtns(ctx, btns, values, nearestModeIndex(curMode));
-
-        // 自动启停
         panel.addView(divider(ctx));
+
+        // ---------- 疾速转速调节 ----------
+        TextView fastLabel = sectionLabel(ctx, "疾速转速调节", cSub);
+        panel.addView(fastLabel);
+
+        final SeekBar seek = new SeekBar(ctx);
+        seek.setMax(100);
+        seek.setProgress(readSecure(ctx, K_FAN_PROGRESS, 100));
+        seek.setPadding(dp(ctx, 2), 0, dp(ctx, 2), 0);
+        seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar s, int p, boolean fromUser) {
+                if (fromUser) {
+                    writeSecure(ctx, K_FAN_PROGRESS, p);
+                }
+            }
+
+            @Override public void onStartTrackingTouch(SeekBar s) { }
+
+            @Override public void onStopTrackingTouch(SeekBar s) { }
+        });
+        panel.addView(seek);
+        panel.addView(divider(ctx));
+
+        // ---------- 自动启停 ----------
         LinearLayout stopRow = new LinearLayout(ctx);
         stopRow.setOrientation(LinearLayout.HORIZONTAL);
         stopRow.setGravity(Gravity.CENTER_VERTICAL);
-        stopRow.setPadding(0, dp(ctx, 10), 0, dp(ctx, 4));
 
         TextView stopLabel = new TextView(ctx);
         stopLabel.setText("根据温度自动启停");
-        stopLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+        stopLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
         stopLabel.setTextColor(cText);
         stopRow.addView(stopLabel, new LinearLayout.LayoutParams(0, -2, 1f));
 
         final TextView stopBtn = new TextView(ctx);
-        stopBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        stopBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
         stopBtn.setGravity(Gravity.CENTER);
-        stopBtn.setPadding(dp(ctx, 14), dp(ctx, 6), dp(ctx, 14), dp(ctx, 6));
+        stopBtn.setPadding(dp(ctx, 12), dp(ctx, 5), dp(ctx, 12), dp(ctx, 5));
         final int[] autoStop = {readSecure(ctx, K_FAN_AUTO_STOP, 1)};
         renderToggle(ctx, stopBtn, autoStop[0] == 1);
         stopBtn.setOnClickListener(new View.OnClickListener() {
@@ -264,27 +286,30 @@ public class MainHook implements IXposedHookLoadPackage {
                 renderToggle(ctx, stopBtn, autoStop[0] == 1);
             }
         });
-        stopRow.addView(stopBtn);
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-2, -2);
+        slp.setMargins(dp(ctx, 8), 0, 0, 0);
+        stopRow.addView(stopBtn, slp);
         panel.addView(stopRow);
 
-        int width = dp(ctx, 300);
+        int width = dp(ctx, 258);
         final PopupWindow popup = new PopupWindow(panel, width, -2, true);
         popup.setOutsideTouchable(true);
         popup.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
-        // 面板比状态栏宽，向左偏移让它大致居中于图标行
-        int offsetX = -Math.max(0, width - dp(ctx, 120));
-        popup.showAsDropDown(anchor, offsetX, dp(ctx, 6));
+        int offsetX = -Math.max(0, width - dp(ctx, 110));
+        popup.showAsDropDown(anchor, offsetX, dp(ctx, 4));
 
-        // 打开时同步一次当前转速
         updatePopupRpm(ctx, rpmVal);
-
-        popup.setOnDismissListener(new PopupWindow.OnDismissListener() {
-            @Override
-            public void onDismiss() {
-                rpmVal.setTag(null);
-            }
-        });
     }
+
+    private static TextView sectionLabel(Context ctx, String text, int color) {
+        TextView tv = new TextView(ctx);
+        tv.setText(text);
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
+        tv.setTextColor(color);
+        tv.setPadding(0, dp(ctx, 8), 0, dp(ctx, 4));
+        return tv;
+    }
+
 
     private static void updatePopupRpm(Context ctx, TextView tv) {
         int rpm = readSettings(ctx);
