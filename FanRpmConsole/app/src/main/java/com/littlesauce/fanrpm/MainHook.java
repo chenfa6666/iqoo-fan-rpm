@@ -170,12 +170,10 @@ public class MainHook implements IXposedHookLoadPackage {
         int cText = 0xFFF0F0F0;
         int cSub = 0x99FFFFFF;
         int cAccent = 0xFFFFD54A;
-        int padH = dp(ctx, 14);
-        int padV = dp(ctx, 10);
 
         LinearLayout panel = new LinearLayout(ctx);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setPadding(padH, padV, padH, padV);
+        panel.setPadding(dp(ctx, 14), dp(ctx, 10), dp(ctx, 14), dp(ctx, 10));
 
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(0xF2181818);
@@ -183,7 +181,7 @@ public class MainHook implements IXposedHookLoadPackage {
         bg.setStroke(dp(ctx, 1), 0x33FFFFFF);
         panel.setBackground(bg);
 
-        // ---------- 标题行 ----------
+        // ---------- 标题行：散热风扇 + 当前转速 ----------
         LinearLayout head = new LinearLayout(ctx);
         head.setOrientation(LinearLayout.HORIZONTAL);
         head.setGravity(Gravity.CENTER_VERTICAL);
@@ -201,17 +199,48 @@ public class MainHook implements IXposedHookLoadPackage {
         rpmVal.setTypeface(Typeface.DEFAULT_BOLD);
         head.addView(rpmVal);
         panel.addView(head);
-        panel.addView(divider(ctx));
+
+        // ---------- 风扇总开关 ----------
+        LinearLayout swRow = new LinearLayout(ctx);
+        swRow.setOrientation(LinearLayout.HORIZONTAL);
+        swRow.setGravity(Gravity.CENTER_VERTICAL);
+        swRow.setPadding(0, dp(ctx, 9), 0, 0);
+
+        TextView swLabel = new TextView(ctx);
+        swLabel.setText("风扇开关");
+        swLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        swLabel.setTextColor(cText);
+        swRow.addView(swLabel, new LinearLayout.LayoutParams(0, -2, 1f));
+
+        final TextView swBtn = new TextView(ctx);
+        swBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
+        swBtn.setGravity(Gravity.CENTER);
+        swBtn.setPadding(dp(ctx, 12), dp(ctx, 5), dp(ctx, 12), dp(ctx, 5));
+        final int[] fanOn = {readSecure(ctx, K_FAN_SWITCH, 1)};
+        renderToggle(ctx, swBtn, fanOn[0] == 1);
+        swBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                fanOn[0] = fanOn[0] == 1 ? 0 : 1;
+                writeSecure(ctx, K_FAN_SWITCH, fanOn[0]);
+                writeSecure(ctx, K_FAN_SWITCH_STATE, fanOn[0]);
+                renderToggle(ctx, swBtn, fanOn[0] == 1);
+            }
+        });
+        LinearLayout.LayoutParams swlp = new LinearLayout.LayoutParams(-2, -2);
+        swlp.setMargins(dp(ctx, 8), 0, 0, 0);
+        swRow.addView(swBtn, swlp);
+        panel.addView(swRow);
 
         // ---------- 模式选择 ----------
-        TextView modeLabel = sectionLabel(ctx, "模式选择", cSub);
-        panel.addView(modeLabel);
+        panel.addView(sectionLabel(ctx, "模式选择", cSub));
 
         final LinearLayout modeRow = new LinearLayout(ctx);
         modeRow.setOrientation(LinearLayout.HORIZONTAL);
         String[] names = {"低噪音", "智能", "疾速"};
         final int[] values = {MODE_LOW, MODE_SMART, MODE_FAST};
         final TextView[] btns = new TextView[3];
+        final SeekBar[] seekRef = new SeekBar[1];
         final int curMode = readSecure(ctx, K_FAN_MODE, MODE_SMART);
         for (int i = 0; i < 3; i++) {
             final int idx = i;
@@ -225,6 +254,13 @@ public class MainHook implements IXposedHookLoadPackage {
                 public void onClick(View v) {
                     writeSecure(ctx, K_FAN_MODE, values[idx]);
                     styleModeBtns(ctx, btns, values, idx);
+                    // 只有疾速模式允许调节转速档位
+                    SeekBar s = seekRef[0];
+                    if (s != null) {
+                        boolean fast = values[idx] == MODE_FAST;
+                        s.setEnabled(fast);
+                        s.setAlpha(fast ? 1f : 0.35f);
+                    }
                 }
             });
             btns[i] = b;
@@ -236,16 +272,17 @@ public class MainHook implements IXposedHookLoadPackage {
         }
         panel.addView(modeRow);
         styleModeBtns(ctx, btns, values, nearestModeIndex(curMode));
-        panel.addView(divider(ctx));
 
         // ---------- 疾速转速调节 ----------
-        TextView fastLabel = sectionLabel(ctx, "疾速转速调节", cSub);
-        panel.addView(fastLabel);
+        panel.addView(sectionLabel(ctx, "疾速转速调节", cSub));
 
-        final SeekBar seek = new SeekBar(ctx);
+        SeekBar seek = new SeekBar(ctx);
         seek.setMax(100);
         seek.setProgress(readSecure(ctx, K_FAN_PROGRESS, 100));
         seek.setPadding(dp(ctx, 2), 0, dp(ctx, 2), 0);
+        boolean fastInit = nearestModeIndex(curMode) == 2;
+        seek.setEnabled(fastInit);
+        seek.setAlpha(fastInit ? 1f : 0.35f);
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar s, int p, boolean fromUser) {
@@ -259,12 +296,13 @@ public class MainHook implements IXposedHookLoadPackage {
             @Override public void onStopTrackingTouch(SeekBar s) { }
         });
         panel.addView(seek);
-        panel.addView(divider(ctx));
+        seekRef[0] = seek;
 
         // ---------- 自动启停 ----------
         LinearLayout stopRow = new LinearLayout(ctx);
         stopRow.setOrientation(LinearLayout.HORIZONTAL);
         stopRow.setGravity(Gravity.CENTER_VERTICAL);
+        stopRow.setPadding(0, dp(ctx, 9), 0, 0);
 
         TextView stopLabel = new TextView(ctx);
         stopLabel.setText("根据温度自动启停");
@@ -357,12 +395,6 @@ public class MainHook implements IXposedHookLoadPackage {
         btn.setTextColor(on ? 0xFF1A1A1A : 0xCCFFFFFF);
     }
 
-    private static View divider(Context ctx) {
-        View v = new View(ctx);
-        v.setBackgroundColor(0x22FFFFFF);
-        v.setLayoutParams(new LinearLayout.LayoutParams(-1, dp(ctx, 1)));
-        return v;
-    }
 
     /** 写 Settings.Secure；SystemUI 是 system uid，具备 WRITE_SECURE_SETTINGS */
     private static void writeSecure(Context ctx, String key, int value) {
