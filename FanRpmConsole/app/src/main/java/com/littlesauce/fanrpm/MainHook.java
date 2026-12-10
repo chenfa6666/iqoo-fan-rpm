@@ -72,7 +72,70 @@ public class MainHook implements IXposedHookLoadPackage {
             hookSettings(lp);
         } else if (PKG_GAMECUBE.equals(lp.packageName)) {
             hookGameCube(lp);
+        } else if (PKG_DESKTOP_UI.equals(lp.packageName)) {
+            hookDesktopUi(lp);
         }
+    }
+
+    // ==================================================== 电脑模式状态栏
+
+    private static final String PKG_DESKTOP_UI = "com.vivo.desktop.systemui";
+    private static final String CLS_DESK_STATUSBAR =
+            "com.vivo.desktop.systemui.statusbar.ui.view.PhoneStatusBarView";
+    /** desktop_status_bar.xml 里右侧图标行（status_bar_actions_container） */
+    private static final int ID_DESK_ACTIONS = 0x7f0a034b;
+
+    /**
+     * PhoneStatusBarView.onFinishInflate 结束时布局已完整，
+     * 往 status_bar_actions_container 的第 0 个位置插入，
+     * 即排在剪切板、通知、信号、电池、日期、时钟之前。
+     */
+    private void hookDesktopUi(XC_LoadPackage.LoadPackageParam lp) {
+        try {
+            XposedHelpers.findAndHookMethod(CLS_DESK_STATUSBAR, lp.classLoader,
+                    "onFinishInflate", new XC_MethodHook() {
+                        @Override
+                        protected void afterHookedMethod(MethodHookParam p) {
+                            try {
+                                injectDesktopStatusBar((ViewGroup) p.thisObject);
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                    });
+            XposedBridge.log("[FanRpm] desktop statusbar hooked");
+        } catch (Throwable t) {
+            XposedBridge.log("[FanRpm] desktop statusbar: " + t);
+        }
+    }
+
+    private static void injectDesktopStatusBar(ViewGroup root) {
+        View v = root.findViewById(ID_DESK_ACTIONS);
+        if (!(v instanceof ViewGroup)) {
+            XposedBridge.log("[FanRpm] desk: actions container not found");
+            return;
+        }
+        ViewGroup actions = (ViewGroup) v;
+        if (actions.findViewWithTag(TAG) != null) {
+            return;
+        }
+
+        final Context ctx = root.getContext();
+        TextView tv = new TextView(ctx);
+        tv.setTag(TAG);
+        tv.setText("-- RPM");
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9f);
+        tv.setTextColor(0xE6FFFFFF);
+        tv.setTypeface(Typeface.DEFAULT_BOLD);
+        tv.setGravity(Gravity.CENTER);
+        tv.setIncludeFontPadding(false);
+        tv.setSingleLine(true);
+        // 状态栏很窄，去掉背景，右侧留 6dp 与剪切板图标隔开
+        tv.setPadding(dp(ctx, 4), 0, dp(ctx, 6), 0);
+
+        actions.addView(tv, 0);
+        bind(tv);
+        XposedBridge.log("[FanRpm] desk: rpm inserted at index 0, children="
+                + actions.getChildCount());
     }
 
     // ==================================================== 游戏魔盒
